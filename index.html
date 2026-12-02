@@ -3,12 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>REVA Immobilier — Filiale Habiter.Biz</title>
   <meta name="description" content="ASSISE construit des maisons d'architecte, de la première pierre à la remise des clés." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261125b" />
+  <link rel="stylesheet" href="styles.css?v=20261130c" />
 </head>
 <body>
 
@@ -71,77 +70,21 @@
     <a href="#contact" class="btn btn-gold m-cta">Démarrer un projet</a>
   </nav>
 
-  <!-- ============ HERO : CONSTRUCTION 3D AU SCROLL ============ -->
+  <!-- ============ HERO : VIDÉO EN FOND + VOILE BLANC ============ -->
   <section id="top" class="hero">
-    <div class="hero-sticky">
-      <div class="scene-wrap" id="sceneWrap">
-        <canvas id="scene"></canvas>
-        <div class="scene-vignette"></div>
+    <video id="heroVideo" class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/hero/visite-poster.jpg"
+           data-src="assets/hero/visite.mp4" data-src-mobile="assets/hero/visite-mobile.mp4"></video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      
+      <h1>Votre future maison<br/><em>vous attend.</em></h1>
+      <p class="hero-lead">Ventes directes, biens en VEFA et terrains au Sénégal et à l'international. Un seul métier, la vente, pour vous offrir un service d'excellence.</p>
+      <div class="hero-actions">
+        <a href="ventes-directes.html" class="btn btn-green">Voir nos biens →</a>
+        <a href="#contact" class="btn btn-outline-green">Démarrer un projet</a>
       </div>
-      <div class="grain"></div>
-
-      <!-- Textes par étape -->
-      <div class="stage-texts">
-        <article class="stage-text left" data-stage="0">
-          <p class="kicker"><span>01</span> — Fondations</p>
-          <h1>Chaque maison<br/>commence <em>par<br/>le sol.</em></h1>
-          <p class="lead">Terrain implanté, acier posé, béton coulé : la première ligne est tracée. Faites défiler et regardez-la grandir.</p>
-        </article>
-        <article class="stage-text right" data-stage="1">
-          <p class="kicker"><span>02</span> — Structure</p>
-          <h2>Brique après brique,<br/><em>étage par étage.</em></h2>
-          <p class="lead">Une maçonnerie traditionnelle, montée rang après rang par nos compagnons, sur une ossature béton calculée au millimètre.</p>
-        </article>
-        <article class="stage-text left" data-stage="2">
-          <p class="kicker"><span>03</span> — Toiture &amp; finitions</p>
-          <h2>Bâtie jusqu'au<br/><em>moindre détail.</em></h2>
-          <p class="lead">Enduit à la chaux, bardage bois, toiture zinc à joint debout et menuiseries aluminium : rien n'est laissé au hasard.</p>
-        </article>
-        <article class="stage-text right" data-stage="3">
-          <p class="kicker"><span>04</span> — Intérieurs</p>
-          <h2>Entrez dans votre<br/><em>prochain chapitre.</em></h2>
-          <p class="lead">Des volumes ouverts, une lumière pensée pièce par pièce et une cuisine qui devient le cœur de la maison.</p>
-        </article>
-        <article class="stage-text left" data-stage="4">
-          <p class="kicker"><span>05</span> — Extérieurs</p>
-          <h2>Des espaces faits<br/><em>pour la lumière.</em></h2>
-          <p class="lead">Terrasse en pierre, piscine à débordement, jardin méditerranéen : la maison se prolonge dehors.</p>
-        </article>
-        <article class="stage-text left" data-stage="5">
-          <p class="kicker"><span>06</span> — Remise des clés</p>
-          <h2>Bienvenue<br/><em>chez vous.</em></h2>
-          <p class="lead">De la première pierre à la remise des clés. Une équipe, un interlocuteur, une promesse.</p>
-          <a href="#contact" class="btn btn-accent">Démarrer un projet →</a>
-        </article>
-      </div>
-
-      <!-- HUD -->
-      <div class="hud" id="hud">
-        <div class="hud-stats">
-          <div><small>Jour</small><b id="hudDay">001</b></div>
-          <div><small>Avancement</small><b id="hudPct">0%</b></div>
-          <div><small>Phase</small><b id="hudPhase">Fondations</b></div>
-          <div class="hide-sm"><small>Briques posées</small><b id="hudBricks">0</b></div>
-        </div>
-        <ol class="hud-steps" id="hudSteps">
-          <li class="active"><i></i>Fondations</li>
-          <li><i></i>Structure</li>
-          <li><i></i>Toiture</li>
-          <li><i></i>Intérieurs</li>
-          <li><i></i>Extérieurs</li>
-          <li><i></i>Clés</li>
-        </ol>
-        <div class="hud-plan">
-          <svg viewBox="0 0 160 110" class="plan">
-            <path id="planPath" pathLength="1" d="M8 8 H152 V102 H8 Z M8 58 H70 M70 8 V102 M70 40 H110 M110 40 V102 M110 70 H152 M30 58 V102 M70 85 H90 M125 8 V40 M8 30 H40" />
-          </svg>
-          <p><span>Plan — Villa T5</span><span>240 m²</span></p>
-          <div class="hud-progress"><span id="hudBar"></span></div>
-        </div>
-      </div>
-
-      <div class="scroll-hint" id="scrollHint"><span></span>Faites défiler</div>
     </div>
+    <a href="#services" class="hero-scroll" aria-label="Défiler vers la suite"><span></span></a>
   </section>
 
   <!-- ============ SERVICES : CARROUSEL 3D ============ -->
@@ -288,7 +231,7 @@
     </div>
   </footer>
 
-  <script type="module" src="main.js?v=20261125b"></script>
-  <script src="menu.js?v=20261125b" defer></script>
+  <script type="module" src="main.js?v=20261130c"></script>
+  <script src="menu.js?v=20261130c" defer></script>
 </body>
 </html>

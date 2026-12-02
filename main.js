@@ -1,9 +1,10 @@
 import * as THREE from './vendor/three.module.js';
 
 /* =========================================================================
-   ASSISE — Construction 3D pilotée par le scroll
-   s (0 → 6) : 0 Fondations · 1 Structure · 2 Toiture · 3 Intérieurs
-   4 Extérieurs · 5 Remise des clés
+   REVA — Accueil
+   Le hero est une vidéo en fond avec un voile blanc.
+   La scène 3D ci-dessous ne s'affiche pas : elle sert uniquement à générer
+   les visuels du carrousel, des biens et du contact (canvas hors écran).
    ========================================================================= */
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -27,7 +28,7 @@ function mulberry32(a) {
 const rnd = mulberry32(1989);
 
 /* ---------------- Renderer / scène ---------------- */
-const canvas = $('#scene');
+const canvas = document.createElement('canvas');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 const DPR = Math.min(devicePixelRatio, isMobile ? 1.5 : 2);
 renderer.setPixelRatio(DPR);
@@ -603,76 +604,14 @@ function snapshot({ s = 5.5, p, t, w = 640, h = 800, dusk, wire = false, type = 
 }
 
 /* =========================================================================
-   UI : scroll, textes, HUD
+   HERO : vidéo en fond (lecture auto, en boucle, sans son)
    ========================================================================= */
-const hero = $('.hero');
-const texts = [...document.querySelectorAll('.stage-text')];
-const steps = [...document.querySelectorAll('#hudSteps li')];
-const PHASES = ['Fondations', 'Structure', 'Toiture & finitions', 'Intérieurs', 'Extérieurs', 'Remise des clés'];
-const hud = { day: $('#hudDay'), pct: $('#hudPct'), phase: $('#hudPhase'), bricks: $('#hudBricks'), bar: $('#hudBar'), plan: $('#planPath'), el: $('#hud') };
-const sceneWrap = $('#sceneWrap'), scrollHint = $('#scrollHint');
-let target = 0, current = 0, lastStage = -1;
-
-function heroProgress() {
-  const r = hero.getBoundingClientRect();
-  return clamp(-r.top / (r.height - innerHeight));
-}
-
-function updateUI(s, p) {
-  const i = Math.min(Math.floor(s), STAGES - 1), f = s - i;
-  texts.forEach((el, k) => {
-    let op = 0;
-    if (k === i) {
-      const fin = k === 0 ? 1 : smooth(range(f, 0.04, 0.2));
-      const fout = k === STAGES - 1 ? 1 : 1 - smooth(range(f, 0.62, 0.8));
-      op = fin * fout;
-    }
-    const y = (1 - op) * 30;
-    el.style.opacity = op.toFixed(3);
-    el.style.filter = op < 0.99 ? `blur(${((1 - op) * 10).toFixed(1)}px)` : 'none';
-    el.style.transform = isMobile ? `translateY(${y}px)` : `translateY(calc(-50% + ${y}px))`;
-    el.style.pointerEvents = op > 0.5 ? 'auto' : 'none';
-  });
-  if (i !== lastStage) {
-    steps.forEach((li, k) => { li.classList.toggle('active', k === i); li.classList.toggle('done', k < i); });
-    hud.phase.textContent = PHASES[i]; lastStage = i;
-  }
-  const pct = Math.round(clamp(s / 5.2) * 100);
-  hud.pct.textContent = pct + '%';
-  hud.day.textContent = String(Math.max(1, Math.round(clamp(s / 5.2) * 240))).padStart(3, '0');
-  hud.bricks.textContent = placedBricks.toLocaleString('fr-FR');
-  hud.bar.style.width = p * 100 + '%';
-  hud.plan.style.strokeDashoffset = (1 - clamp(s / 2.2)).toFixed(3);
-  scrollHint.style.opacity = s < 0.15 ? 1 : 0;
-
-  // Étape 6 : la scène se réduit en carte
-  const k = easeInOut(range(s, 5.15, 5.75));
-  const sc = 1 - (isMobile ? 0.12 : 0.42) * k;
-  sceneWrap.style.transform = `translate(${(isMobile ? 0 : 19) * k}vw, ${(isMobile ? -14 : 0) * k}vh) scale(${sc})`;
-  sceneWrap.style.borderRadius = `${18 * k / sc}px`;
-  hud.el.style.opacity = 1 - k * 0.6;
-}
-
-addEventListener('scroll', () => { target = heroProgress(); }, { passive: true });
-addEventListener('resize', () => { resize(); target = heroProgress(); });
-
-const clock = new THREE.Clock();
-function loop() {
-  const dt = Math.min(clock.getDelta(), 0.05), time = clock.elapsedTime;
-  current += (target - current) * (1 - Math.pow(0.002, dt));
-  if (Math.abs(target - current) < 0.00005) current = target;
-  const s = current * (STAGES - 0.001);
-  const heroVisible = hero.getBoundingClientRect().bottom > 0;
-  if (heroVisible) {
-    applyState(s);
-    cameraAt(s); camera.position.copy(camP); camera.lookAt(camT);
-    jibGroup.rotation.y = Math.sin(time * 0.12) * 0.7 + 0.4;
-    jibGroup.userData.hook.rotation.y = time * 0.3;
-    causticTex.offset.set(time * 0.03, time * 0.017);
-    updateUI(s, current);
-    render();
-  }
-  requestAnimationFrame(loop);
+const video = $('#heroVideo');
+function startVideo() {
+  video.src = isMobile ? video.dataset.srcMobile : video.dataset.src;
+  video.muted = true;
+  const p = video.play();
+  if (p && p.catch) p.catch(() => {});                   // lecture auto bloquée : le poster reste affiché
 }
 
 /* =========================================================================
@@ -815,7 +754,8 @@ async function boot() {
   const bar = $('.loader-bar span'), pct = $('.loader-pct'), label = $('.loader-label');
   const jobs = [...SERVICES.map((x) => x.shot), ...LISTINGS.map((x) => ({ ...x.shot, w: 800, h: 600 })),
     { s: 5.5, p: V(4, 1.6, 22), t: V(0, 3, 0), w: 1400, h: 800 }];
-  const labels = ['Pose de la première pierre…', 'Montage des murs…', 'Pose de la toiture…', 'Allumage des lumières…'];
+  const labels = ['Ouverture de la porte…', 'Allumage des lumières…', 'Préparation de la visite…', 'Bienvenue…'];
+  startVideo();
   const out = [];
   for (let i = 0; i < jobs.length; i++) {
     out.push(snapshot(jobs[i]));
@@ -828,10 +768,8 @@ async function boot() {
   buildListings(out.slice(SERVICES.length, SERVICES.length + 3));
   $('#contactBg').style.backgroundImage = `url(${out[SERVICES.length + 3]})`;
 
-  renderer.setClearColor(0x000000, 1);
-  resize(); target = current = heroProgress();
+  renderer.dispose();                                     // la 3D n'est plus utilisée après les clichés
   setupReveals();
-  requestAnimationFrame(loop);
   requestAnimationFrame(carouselLoop);
   setTimeout(() => $('#loader').classList.add('done'), 250);
 }
