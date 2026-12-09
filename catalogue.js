@@ -4,7 +4,7 @@
    fiche rapide avec carte Google Maps, favoris, liens partageables.
    ===================================================================== */
 import { BIENS } from './data/store.js?v=20261206g';
-import { MSG_ICON, openAsk } from './demandes.js?v=20261207e';
+import { MSG_ICON, openAsk } from './demandes.js?v=20261209h';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -634,11 +634,20 @@ function cardHTML(b) {
       <a class="p-loc" href="${mapsUrl(b)}" target="_blank" rel="noopener" title="Ouvrir dans Google Maps">${I.pin}<span>${esc(b.quartier)}</span><u>Voir sur la carte ↗</u></a>
       ${b.extrait ? `<p class="p-extrait">${esc(b.extrait)}</p>` : ''}
       ${specsHTML(b)}
-      <div class="p-actions">
-        <button class="btn btn-green" type="button" data-open="${b.id}">Voir le bien</button>
-        <a class="ic-btn wa" href="${waUrl(b)}" target="_blank" rel="noopener" aria-label="WhatsApp">${I.wa}</a>
-        <button class="ic-btn qa-btn" type="button" aria-label="Contacter l’agence au sujet de ce bien" title="Contacter">${MSG_ICON}</button>
-      </div>
+      
+<div class="p-actions">
+    <button class="btn btn-green" type="button"
+            data-open="${b.id}">
+      Voir le bien
+    </button>
+
+    <button class="btn btn-gold qa-btn" type="button"
+            aria-label="Demander la réservation de ce bien"
+            title="Réservation">
+      Réservation
+    </button>
+</div>
+
     </div>
   </article>`;
 }
@@ -795,10 +804,18 @@ const QV = (() => {
         ${b.equip?.length ? `<p class="qv-h">Équipements & services</p><div class="amen">${b.equip.map((e) => `<span>${esc(e)}</span>`).join('')}</div>` : ''}
         <p class="qv-h">Localisation</p>
         <div class="qv-map"><iframe title="Carte : ${esc(b.quartier)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${mapsEmbed(b)}"></iframe><a href="${mapsUrl(b)}" target="_blank" rel="noopener">${I.ext} Itinéraire</a></div>
-        <div class="qv-cta">
-          <a class="btn btn-wa" href="${waUrl(b)}" target="_blank" rel="noopener">${I.wa} Demander une visite</a>
-          <button class="btn btn-green qa-btn" type="button">${MSG_ICON} Contacter</button>
-        </div>
+        
+<div class="qv-cta">
+  <a class="btn btn-wa" href="${waUrl(b)}"
+     target="_blank" rel="noopener">
+    ${I.wa} Demander une visite
+  </a>
+
+  <button class="btn btn-green qa-btn" type="button">
+    Réservation
+  </button>
+</div>
+
         <div class="qv-share">
           <span>Réf. ${esc(b.id)} · ${esc(b.statut)}</span>
           <span style="display:flex;gap:8px">

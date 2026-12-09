@@ -501,3 +501,57 @@ html.qa-lock, html.qa-lock body { overflow: hidden; }
   .qa-form { padding: 20px 18px 18px; }
 }
 .qa[hidden], .qa [hidden] { display: none !important; }
+
+/* ==========================================
+   REVA — Boutons de réservation
+   ========================================== */
+
+.p-card .p-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.p-card .p-actions .btn {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+
+.p-card .p-actions .qa-btn {
+  background: var(--gold);
+  color: var(--green-deep);
+}
+
+.p-card .p-actions .qa-btn:hover {
+  background: var(--gold-light);
+}
+
+.qv-cta .btn {
+  min-height: 46px;
+  font-size: 14px;
+  justify-content: center;
+  border-radius: 999px;
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 760px) {
+  .p-card .p-actions {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .p-card .p-actions .btn {
+    font-size: 12.5px;
+    padding: 10px 6px;
+  }
+}

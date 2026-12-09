@@ -3,7 +3,7 @@
    La demande est enregistrée dans Supabase (table "demandes", visible dans /admin).
    Si Supabase n'est pas disponible, un e-mail pré-rempli s'ouvre vers l'agence (aucune demande perdue).
    ===================================================================== */
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './supabase-config.js?v=20261207a';
+import { SUPABASE_ANON_KEY, SUPABASE_URL } from './supabase-config.js?v=20261207a';
 
 // e-mail de l'agence qui reçoit les demandes (adresse de test pour l'instant)
 export const AGENCY_EMAIL = 'mamefaatu@gmail.com';
@@ -48,8 +48,13 @@ function build() {
       <button class="qa-x" type="button" data-close aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div class="qa-bien"></div>
       <form class="qa-form" novalidate>
-        <h2 id="askTitle">Une question sur <em>ce bien ?</em></h2>
-        <p class="qa-lead">Écrivez-nous : un conseiller REVA vous répond rapidement.</p>
+        <h2 id="askTitle">Réserver <em>ce bien.</em></h2>
+
+<p class="qa-lead">
+  Envoyez votre demande de réservation.
+  Un conseiller REVA vous contactera pour confirmer
+  la disponibilité du bien et les modalités de réservation.
+</p>
         <fieldset class="qa-chips"><legend>Ce que vous souhaitez savoir</legend>
           ${SUJETS.map((s) => `<label><input type="checkbox" name="sujet" value="${esc(s)}" /><span>${esc(s)}</span></label>`).join('')}
         </fieldset>
@@ -64,7 +69,9 @@ function build() {
         </fieldset>
         <input class="qa-hp" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <p class="qa-err" role="alert"></p>
-        <button class="btn btn-green qa-send" type="submit">${MSG_ICON} Envoyer ma demande</button>
+       <button class="btn btn-green qa-send" type="submit">
+  ${MSG_ICON} Envoyer ma demande de réservation
+</button>
         <p class="qa-note">Vos coordonnées servent uniquement à répondre à votre demande.</p>
       </form>
       <div class="qa-done" hidden>
@@ -115,7 +122,11 @@ async function submit(e) {
     bien_ref: String(current.b.id), bien_titre: current.b.titre, bien_url: current.url,
     nom: v('nom'), telephone: v('telephone') || null, email: v('email') || null,
     contact_pref: f.querySelector('input[name=pref]:checked')?.value || null,
-    sujets: [...f.querySelectorAll('input[name=sujet]:checked')].map((c) => c.value),
+    sujets: [
+  'Demande de réservation',
+  ...[...f.querySelectorAll('input[name=sujet]:checked')]
+    .map((c) => c.value)
+],
     message: v('message') || null,
   };
   f.querySelectorAll('.bad').forEach((x) => x.classList.remove('bad'));
@@ -124,7 +135,6 @@ async function submit(e) {
   if (!d.telephone && !d.email) return bad('telephone', 'Indiquez un téléphone ou un e-mail pour que nous puissions vous répondre.');
   if (d.telephone && d.telephone.replace(/\D/g, '').length < 8) return bad('telephone', 'Numéro de téléphone incomplet.');
   if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return bad('email', 'Adresse e-mail invalide.');
-  if (!d.sujets.length && !d.message) { err.textContent = 'Cochez un sujet ou écrivez votre question.'; f.message.focus(); return; }
   err.textContent = '';
   localStorage.setItem('reva-contact', JSON.stringify({ nom: d.nom, telephone: d.telephone || '', email: d.email || '' }));
   const btn = f.querySelector('.qa-send'), label = btn.innerHTML;
