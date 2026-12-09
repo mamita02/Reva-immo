@@ -4,8 +4,8 @@
    Le lien WhatsApp reste disponible dans l'en-tête de l'assistant et en cas de panne.
    Si JavaScript ne charge pas, la bulle WhatsApp d'origine (.wa-fab) reste affichée.
    ===================================================================== */
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './supabase-config.js?v=20261207a';
 import { localAnswer } from './chatbot-local.js?v=20261209a';
+import { SUPABASE_ANON_KEY, SUPABASE_URL } from './supabase-config.js?v=20261207a';
 
 const CHAT_URL = SUPABASE_URL ? `${SUPABASE_URL}/functions/v1/chat` : '';
 const STORE_KEY = 'reva-chat-v1';
@@ -77,8 +77,8 @@ function cardHTML(b) {
 // ------------------------------------------------------------------ widget
 function init() {
   const fab0 = document.querySelector('.wa-fab');
-  const waHref = fab0?.getAttribute('href') || 'https://wa.me/221781752323';
-  const waUrl = (t) => `https://wa.me/221781752323?text=${encodeURIComponent(t)}`;
+  const waHref = fab0?.getAttribute('href') || 'https://wa.me/221771498250';
+  const waUrl = (t) => `https://wa.me/221771498250?text=${encodeURIComponent(t)}`;
   fab0?.remove();
 
   const css = document.createElement('link');

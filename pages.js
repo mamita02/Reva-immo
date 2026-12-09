@@ -5,9 +5,11 @@
                 calculée sur les biens comparables du catalogue
    - Diaspora : convertisseur devise → F CFA relié au catalogue,
                 horloges Dakar / diaspora, sélection de biens, prise de RDV
-   Aucun back-office : les demandes partent sur WhatsApp (ou par e-mail).
+   Vendez : demandes enregistrées dans Supabase (espace admin).
+   Diaspora : demandes par WhatsApp ou e-mail (inchangé).
    ===================================================================== */
 import { BIENS } from './data/store.js?v=20261206g';
+import { sendDemande } from './demandes.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -19,8 +21,8 @@ const _short = (n) => (n >= 1e9 ? `${+(n / 1e9).toFixed(2)} Md` : n >= 1e6 ? `${
 const fold = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 const median = (a) => { const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
-const PHONE = '221781752323';
-const MAIL = 'info@reva.sn';
+const PHONE = '221771498250';
+const MAIL = 'contact@reva.sn';
 const PAGE = document.body.dataset.page;
 const ALL = Object.entries(BIENS).flatMap(([cat, list]) => list.map((b) => ({ ...b, cat })));
 const byId = new Map(ALL.map((b) => [b.id, b]));
@@ -113,10 +115,27 @@ function wizard(form, { onStep, onSubmit }) {
     // passage automatique à l'étape suivante après un choix unique
     if (e.target.type === 'radio' && e.target.closest('.opts[data-auto]') && cur < steps.length - 1) setTimeout(() => next.click(), 260);
   });
-  form.addEventListener('submit', (e) => {
+  let submitting = false;
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!valid(steps[cur])) return;
-    onSubmit(Object.fromEntries(new FormData(form)));
+    if (submitting || cur !== steps.length - 1 || !valid(steps[cur])) return;
+
+    submitting = true;
+    const originalLabel = send.textContent;
+    const previousStates = [prev.disabled, next.disabled, send.disabled];
+    const data = Object.fromEntries(new FormData(form));
+    prev.disabled = next.disabled = send.disabled = true;
+    send.textContent = 'Envoi en cours…';
+    try {
+      await onSubmit(data);
+    } catch {
+      console.error('REVA : échec de transmission de la demande.');
+      toast('Impossible de confirmer la transmission. Veuillez réessayer ou contacter REVA.');
+    } finally {
+      submitting = false;
+      [prev.disabled, next.disabled, send.disabled] = previousStates;
+      send.textContent = originalLabel;
+    }
   });
   show(0);
   return { show };
@@ -182,7 +201,12 @@ function vendez() {
   const form = $('#wiz-vendre');
   const wiz = wizard(form, {
     onStep: (i) => { if (i === 2) renderEst(Object.fromEntries(new FormData(form))); },
-    onSubmit: (d) => {
+    onSubmit: async (d) => {
+      if (!String(d.type || '').trim() || !String(d.quartier || '').trim() ||
+          !Number.isFinite(Number(d.surface)) || Number(d.surface) <= 0) {
+        toast('Veuillez vérifier le type, le quartier et la surface du bien.');
+        return;
+      }
       const r = estimate(d);
       const msg = [
         'Bonjour REVA, je souhaite vendre mon bien.',
@@ -192,12 +216,45 @@ function vendez() {
         r ? `• Estimation indicative du site : ${short(r.low)} – ${short(r.high)} F CFA` : '',
         `• Délai : ${d.delai || '—'}`, '', `Nom : ${d.nom}`, `Téléphone : ${d.tel}`, d.email ? `E-mail : ${d.email}` : '', d.msg ? `\n${d.msg}` : '',
       ].filter(Boolean).join('\n');
-      openWA(msg);
+      const demande = {
+        bien_ref: null,
+        bien_titre: null,
+        bien_url: null,
+        nom: String(d.nom || '').trim(),
+        telephone: String(d.tel || '').trim(),
+        email: String(d.email || '').trim() || null,
+        contact_pref: null,
+        sujets: ['Estimation immobilière'],
+        message: msg,
+        traite: false,
+      };
+
+      if (demande.nom.length < 2 || demande.nom.length > 120 ||
+          demande.telephone.replace(/\D/g, '').length < 8 ||
+          demande.telephone.length > 40 ||
+          (demande.email && (demande.email.length > 160 ||
+            !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(demande.email))) ||
+          demande.message.length > 3000) {
+        toast('Veuillez vérifier vos coordonnées et la longueur de votre message.');
+        return;
+      }
+
+      // Confirmer uniquement après un enregistrement réussi dans Supabase.
+      await sendDemande(demande);
       doneScreen(form, {
-        title: 'Demande envoyée',
-        text: `Merci ${esc(d.nom.split(' ')[0])} ! Votre demande s'est ouverte dans WhatsApp : validez l'envoi. Un conseiller REVA vous rappelle sous 48 h pour fixer la visite d'estimation.`,
+        title: 'Demande enregistrée',
+        text: `Merci ${esc(demande.nom.split(' ')[0])} ! Votre demande d'estimation a bien été enregistrée. Un conseiller REVA vous contactera pour la suite.`,
         mail: mailto(`Estimation — ${d.type} à ${d.quartier}`, msg),
       });
+
+      // WhatsApp reste facultatif après l'enregistrement.
+      const waLink = document.createElement('a');
+      waLink.className = 'btn btn-outline';
+      waLink.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
+      waLink.target = '_blank';
+      waLink.rel = 'noopener noreferrer';
+      waLink.textContent = 'Contacter REVA sur WhatsApp';
+      form.querySelector('.acts').appendChild(waLink);
     },
   });
   return wiz;

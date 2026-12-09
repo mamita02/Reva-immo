@@ -42,11 +42,50 @@ const QUARTIERS = [...new Set(ALL.map((b) => b.quartier).filter(Boolean))].sort(
 const BUDGETS = [[0, 50e6, 'Moins de 50 M'], [50e6, 100e6, '50 à 100 M'], [100e6, 200e6, '100 à 200 M'], [200e6, 500e6, '200 à 500 M'], [500e6, Infinity, 'Plus de 500 M']];
 const CAROUSEL_MAX = 24;
 // sélection par défaut : 4 biens de chaque catégorie, alternés, avec un prix affiché
+
+// Sélection variée des trois catégories du catalogue
 const DEFAULT = (() => {
-  const pick = (c) => ALL.filter((b) => b.cat === c && b.prix).slice(0, 4);
-  const [v, f, t] = ['ventes', 'vefa', 'terrains'].map(pick);
-  return v.flatMap((x, i) => [x, f[i], t[i]]).filter(Boolean);
+  const shuffle = (list) => {
+    const arr = [...list];
+
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+
+    return arr;
+  };
+
+  const seen = new Set();
+
+  const pick = (cat) => {
+    return shuffle(
+      ALL.filter((b) => b.cat === cat && b.prix > 0)
+    ).filter((b) => {
+      if (seen.has(b.id)) return false;
+      if (cat === 'ventes' && fold(b.type) === 'terrain') {
+        return false;
+      }
+      return true;
+    }).slice(0, 4).map((b) => {
+      seen.add(b.id);
+      return b;
+    });
+  };
+
+  const terrains = pick('terrains');
+  const vefa = pick('vefa');
+  const ventes = pick('ventes');
+
+  const result = [];
+
+  for (let i = 0; i < 4; i++) {
+    result.push(ventes[i], vefa[i], terrains[i]);
+  }
+
+  return result.filter(Boolean);
 })();
+
 
 /* ---------- carrousel 3D des biens ---------- */
 // Les cadres sont espacés de 30° quel que soit leur nombre ; l'anneau boucle sur la liste filtrée.
