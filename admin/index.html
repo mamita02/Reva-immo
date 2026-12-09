@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="referrer" content="same-origin" />
+  <title>REVA — Espace administration</title>
+  <link rel="icon" href="../assets/logo-reva-dark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css?v=20261209a" />
+</head>
+<body>
+  <div class="demo-banner" id="demoBanner" hidden>
+    <b>Mode démonstration</b> — Supabase n'est pas encore connecté : les modifications restent dans ce navigateur et ne sont pas publiées.
+    Collez la clé « anon » dans <code>supabase-config.js</code> pour passer en mode réel.
+  </div>
+
+  <!-- ============ CONNEXION ============ -->
+  <main class="auth" id="auth" hidden>
+    <div class="auth-card">
+      <img src="../assets/logo-reva-dark.svg" alt="REVA Immobilier" class="auth-logo" />
+      <h1>Espace <em>administration</em></h1>
+
+      <form id="loginForm" class="stack" novalidate>
+        <label class="fld"><span>E-mail</span><input type="email" name="email" autocomplete="username" required /></label>
+        <label class="fld"><span>Mot de passe</span>
+          <span class="pw"><input type="password" name="password" autocomplete="current-password" required /><button type="button" class="pw-eye" aria-label="Afficher le mot de passe">Afficher</button></span>
+        </label>
+        <p class="form-err" role="alert"></p>
+        <button class="btn btn-gold btn-block" type="submit">Se connecter</button>
+        <button class="link" type="button" id="forgotBtn">Mot de passe oublié ?</button>
+      </form>
+
+      <form id="forgotForm" class="stack" novalidate hidden>
+        <p class="muted">Indiquez votre e-mail : vous recevrez un lien pour choisir un nouveau mot de passe.</p>
+        <label class="fld"><span>E-mail</span><input type="email" name="email" autocomplete="username" required /></label>
+        <p class="form-err" role="alert"></p>
+        <button class="btn btn-gold btn-block" type="submit">Envoyer le lien</button>
+        <button class="link" type="button" data-back>← Retour à la connexion</button>
+      </form>
+
+      <form id="newPwForm" class="stack" novalidate hidden>
+        <p class="muted">Choisissez votre nouveau mot de passe (8 caractères minimum).</p>
+        <label class="fld"><span>Nouveau mot de passe</span><input type="password" name="password" autocomplete="new-password" minlength="8" required /></label>
+        <label class="fld"><span>Confirmer</span><input type="password" name="confirm" autocomplete="new-password" minlength="8" required /></label>
+        <p class="form-err" role="alert"></p>
+        <button class="btn btn-gold btn-block" type="submit">Enregistrer le mot de passe</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- ============ APPLICATION ============ -->
+  <div class="app" id="app" hidden>
+    <aside class="side">
+      <a class="side-logo" href="#biens"><img src="../assets/logo-reva.svg" alt="REVA" /><span>Admin</span></a>
+      <nav class="side-nav">
+        <a href="#biens" data-view="biens"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Biens</a>
+        <a href="#demandes" data-view="demandes"><svg viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>Demandes<i class="nb" id="dNb" hidden></i></a>
+        <a href="#textes" data-view="textes"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>Textes du site</a>
+        <a href="#compte" data-view="compte"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Mon compte</a>
+      </nav>
+      <a class="side-site" href="../index.html" target="_blank" rel="noopener">Voir le site ↗</a>
+      <div class="side-user"><small>Connecté</small><b id="userEmail">—</b><button class="link" id="logoutBtn" type="button">Se déconnecter</button></div>
+    </aside>
+
+    <main class="main">
+      <!-- ---------- BIENS ---------- -->
+      <section class="view" id="view-biens" hidden>
+        <header class="v-head">
+          <div><p class="eyebrow">Catalogue</p><h1>Biens <span class="count" id="bCount"></span></h1></div>
+          <button class="btn btn-gold" id="addBien" type="button">+ Ajouter un bien</button>
+        </header>
+        <div class="toolbar">
+          <input type="search" id="bSearch" placeholder="Rechercher : titre, quartier, référence…" />
+          <select id="bCat"><option value="">Toutes les catégories</option><option value="ventes">Ventes directes</option><option value="vefa">VEFA</option><option value="terrains">Terrains</option></select>
+          <select id="bStatut"><option value="">Tous les statuts</option><option>Disponible</option><option>En attente</option><option>Vendu</option><option value="__hidden">Non publiés</option></select>
+        </div>
+        <div class="b-list" id="bList" aria-live="polite"></div>
+      </section>
+
+      <!-- ---------- DEMANDES ---------- -->
+      <section class="view" id="view-demandes" hidden>
+        <header class="v-head">
+          <div><p class="eyebrow">Messages des visiteurs</p><h1>Demandes <span class="count" id="qCount"></span></h1></div>
+          <button class="btn btn-line" id="qReload" type="button">Actualiser</button>
+        </header>
+        <div class="toolbar toolbar-2">
+          <input type="search" id="qSearch" placeholder="Rechercher : nom, bien, téléphone, message…" />
+          <select id="qFilter"><option value="todo">À traiter</option><option value="done">Traitées</option><option value="">Toutes</option></select>
+        </div>
+        <div class="q-list" id="qList" aria-live="polite"></div>
+      </section>
+
+      <!-- ---------- TEXTES ---------- -->
+      <section class="view" id="view-textes" hidden>
+        <header class="v-head">
+          <div><p class="eyebrow">Contenu</p><h1>Textes du site</h1></div>
+          <div class="v-actions">
+            <button class="btn btn-line" id="tCancel" type="button" disabled>Annuler</button>
+            <button class="btn btn-gold" id="tSave" type="button" disabled>Enregistrer</button>
+          </div>
+        </header>
+        <div class="t-pages" id="tPages" role="tablist"></div>
+        <p class="t-help">Cliquez sur un texte dans l'aperçu pour le modifier, ou utilisez la liste. <b>*texte*</b> = italique doré · <b>**texte**</b> = gras · <b>Entrée</b> = retour à la ligne.</p>
+        <div class="t-wrap">
+          <div class="t-fields">
+            <input type="search" id="tSearch" placeholder="Rechercher un texte…" />
+            <div id="tList"></div>
+          </div>
+          <div class="t-preview">
+            <div class="t-bar"><span id="tPageName">Aperçu</span>
+              <span class="t-sizes"><button type="button" data-w="100%" class="on">Ordinateur</button><button type="button" data-w="390px">Mobile</button></span>
+            </div>
+            <div class="t-frame"><iframe id="tFrame" data-admin-preview title="Aperçu de la page"></iframe></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- COMPTE ---------- -->
+      <section class="view" id="view-compte" hidden>
+        <header class="v-head"><div><p class="eyebrow">Sécurité</p><h1>Mon compte</h1></div></header>
+        <form id="pwForm" class="card stack narrow" novalidate>
+          <h2>Changer de mot de passe</h2>
+          <label class="fld"><span>Nouveau mot de passe</span><input type="password" name="password" autocomplete="new-password" minlength="8" required /></label>
+          <label class="fld"><span>Confirmer</span><input type="password" name="confirm" autocomplete="new-password" minlength="8" required /></label>
+          <p class="form-err" role="alert"></p>
+          <button class="btn btn-gold" type="submit">Enregistrer</button>
+        </form>
+        <div class="card stack narrow" style="margin-top:16px">
+          <h2>Session</h2>
+          <p class="muted">Connecté avec <b id="userEmail2">—</b></p>
+          <button class="btn btn-line" type="button" id="logoutBtn2">Se déconnecter</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============ ÉDITEUR DE BIEN ============ -->
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer-bg" data-close></div>
+    <form class="drawer-box" id="bienForm" novalidate>
+      <header class="d-head">
+        <div><p class="eyebrow" id="dKicker">Nouveau bien</p><h2 id="dTitle">Ajouter un bien</h2></div>
+        <button type="button" class="x" data-close aria-label="Fermer">✕</button>
+      </header>
+      <div class="d-body">
+        <fieldset>
+          <legend>Photos</legend>
+          <p class="hint">La première photo est la photo principale. Glissez les photos pour changer l'ordre.</p>
+          <div class="photos" id="photos"></div>
+          <label class="drop" id="drop">
+            <input type="file" id="fileIn" accept="image/*" multiple hidden />
+            <b>+ Ajouter des photos</b><span>Glissez-déposez ou cliquez · JPG, PNG, WebP · redimensionnées automatiquement</span>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Informations</legend>
+          <label class="fld"><span>Titre *</span><input name="titre" required maxlength="140" placeholder="Ex. Appartement F4 – Mermoz" /></label>
+          <div class="fld"><span>Afficher dans *</span>
+            <div class="checks">
+              <label><input type="checkbox" name="cat" value="ventes" /> Ventes directes</label>
+              <label><input type="checkbox" name="cat" value="vefa" /> Biens en VEFA</label>
+              <label><input type="checkbox" name="cat" value="terrains" /> Terrains</label>
+            </div>
+          </div>
+          <div class="grid3">
+            <label class="fld"><span>Type</span><input name="type" list="typesList" placeholder="Appartement" /></label>
+            <label class="fld"><span>Statut</span><select name="statut"><option>Disponible</option><option>En attente</option><option>Vendu</option></select></label>
+            <label class="fld" id="etapeFld"><span>Avancement (VEFA)</span><select name="etape"><option value="">—</option><option>Sur plan</option><option>En construction</option><option>En finition</option><option>Non précisé</option></select></label>
+          </div>
+          <div class="grid2">
+            <label class="fld"><span>Quartier</span><input name="quartier" list="quartiersList" placeholder="Mermoz" /></label>
+            <label class="fld"><span>Adresse / localisation</span><input name="adresse" placeholder="Mermoz, Dakar" /></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Prix et surfaces</legend>
+          <div class="grid3">
+            <label class="fld"><span>Prix (F CFA)</span><input name="prix" inputmode="numeric" data-num placeholder="Sur demande" /></label>
+            <label class="fld"><span>Prix au m² « dès » (F CFA)</span><input name="prix_m2" inputmode="numeric" data-num placeholder="Programmes VEFA" /></label>
+            <label class="fld"><span>Surface (m²)</span><input name="surface" inputmode="decimal" data-num="dec" /></label>
+          </div>
+          <label class="check"><input type="checkbox" name="lot" /> Afficher « dès » devant le prix (plusieurs lots)</label>
+          <div class="grid3">
+            <label class="fld"><span>Chambres</span><input name="chambres" inputmode="numeric" data-num /></label>
+            <label class="fld"><span>Salles de bain</span><input name="sdb" inputmode="numeric" data-num /></label>
+            <label class="fld"><span>Référence *</span><input name="ref" required pattern="[A-Za-z0-9-]+" maxlength="20" /></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Description</legend>
+          <label class="fld"><span>Description</span><textarea name="extrait" rows="4" maxlength="2000" placeholder="Quelques phrases qui donnent envie de visiter…"></textarea></label>
+          <div class="fld"><span>Équipements</span>
+            <div class="chips" id="equip"></div>
+            <div class="chip-add"><input id="equipIn" list="equipList" placeholder="Ex. Ascenseur, Piscine…" /><button type="button" class="btn btn-line btn-sm" id="equipAdd">Ajouter</button></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Publication</legend>
+          <label class="check"><input type="checkbox" name="publie" checked /> Visible sur le site</label>
+          <label class="fld"><span>Ordre d'affichage <small>(plus petit = affiché en premier)</small></span><input name="ordre" inputmode="numeric" data-num="int" /></label>
+        </fieldset>
+      </div>
+      <footer class="d-foot">
+        <button type="button" class="btn btn-danger-line" id="dDelete">Supprimer</button>
+        <span class="spacer"></span>
+        <p class="form-err" role="alert"></p>
+        <button type="button" class="btn btn-line" data-close>Annuler</button>
+        <button type="submit" class="btn btn-gold" id="dSave">Enregistrer</button>
+      </footer>
+    </form>
+  </div>
+
+  <datalist id="typesList"></datalist>
+  <datalist id="quartiersList"></datalist>
+  <datalist id="equipList"></datalist>
+
+  <div class="confirm" id="confirm" hidden>
+    <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="cTitle">
+      <h3 id="cTitle"></h3><p id="cText"></p>
+      <div class="confirm-actions"><button class="btn btn-line" data-no type="button">Annuler</button><button class="btn btn-danger" data-yes type="button">Confirmer</button></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="loading" id="loading"><span></span></div>
+
+  <script src="../vendor/supabase.js?v=2.120.0"></script>
+  <script type="module" src="admin.js?v=20261207a"></script>
+</body>
+</html>

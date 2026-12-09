@@ -3,7 +3,8 @@
    Filtres à facettes, tri, cartes avec galerie, visionneuse zoomable,
    fiche rapide avec carte Google Maps, favoris, liens partageables.
    ===================================================================== */
-import { BIENS } from './data/biens.js';
+import { BIENS } from './data/store.js?v=20261206g';
+import { openAsk, MSG_ICON } from './demandes.js?v=20261207e';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -457,7 +458,7 @@ function cardHTML(b) {
       <div class="p-actions">
         <button class="btn btn-green" type="button" data-open="${b.id}">Voir le bien</button>
         <a class="ic-btn wa" href="${waUrl(b)}" target="_blank" rel="noopener" aria-label="WhatsApp">${I.wa}</a>
-        <a class="ic-btn" href="tel:+${PHONE}" aria-label="Appeler">${I.phone}</a>
+        <button class="ic-btn qa-btn" type="button" aria-label="Contacter l’agence au sujet de ce bien" title="Contacter">${MSG_ICON}</button>
       </div>
     </div>
   </article>`;
@@ -548,6 +549,7 @@ function bindCard(card) {
   media.style.touchAction = 'pan-y';
 
   $('.fav', card).addEventListener('click', (e) => { e.stopPropagation(); toggleFav(b, e.currentTarget); });
+  $('.qa-btn', card).addEventListener('click', (e) => { e.stopPropagation(); openAsk(b, shareUrl(b)); });
 }
 
 function toggleFav(b, btn) {
@@ -616,7 +618,7 @@ const QV = (() => {
         <div class="qv-map"><iframe title="Carte : ${esc(b.quartier)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${mapsEmbed(b)}"></iframe><a href="${mapsUrl(b)}" target="_blank" rel="noopener">${I.ext} Itinéraire</a></div>
         <div class="qv-cta">
           <a class="btn btn-wa" href="${waUrl(b)}" target="_blank" rel="noopener">${I.wa} Demander une visite</a>
-          <a class="btn btn-green" href="tel:+${PHONE}">${I.phone} +221 78 175 23 23</a>
+          <button class="btn btn-green qa-btn" type="button">${MSG_ICON} Contacter</button>
         </div>
         <div class="qv-share">
           <span>Réf. ${esc(b.id)} · ${esc(b.statut)}</span>
@@ -635,6 +637,7 @@ const QV = (() => {
     $('.qv-main', box).addEventListener('click', (e) => { if (!e.target.closest('button')) Lightbox.open(b, i); });
     $('.fav', box).addEventListener('click', (e) => toggleFav(b, e.currentTarget));
     $('#qv-share').addEventListener('click', () => share(b));
+    $('.qa-btn', box).addEventListener('click', () => openAsk(b, shareUrl(b)));
     swipe($('.qv-main', box), (d) => setImg(i + d));
 
     root.classList.add('open');
@@ -654,7 +657,9 @@ const QV = (() => {
     im.src = src;
     const nEl = $('#qv-n', box); if (nEl) nEl.textContent = i + 1;
     $$('.qv-thumbs button', box).forEach((t, j) => t.classList.toggle('on', j === i));
-    $('.qv-thumbs button.on', box)?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    // recentre la miniature active sans faire défiler la fenêtre (scrollIntoView déplaçait toute la fiche)
+    const strip = $('.qv-thumbs', box), on = $('.qv-thumbs button.on', box);
+    if (strip && on) strip.scrollTo({ left: on.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' });
   }
   function close() {
     root.classList.remove('open');
@@ -740,7 +745,7 @@ const Lightbox = (() => {
     $('.lb-title', root).innerHTML = `<b>${i + 1} / ${n}</b>${esc(b.titre)}`;
     $('#lb-full').href = hi;
     $$('button', thumbs).forEach((t, j) => t.classList.toggle('on', j === i));
-    $('button.on', thumbs)?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    { const on = $('button.on', thumbs); if (on) thumbs.scrollTo({ left: on.offsetLeft - (thumbs.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' }); }
   }
   function apply() {
     clamp();

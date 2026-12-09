@@ -3,27 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="ASSISE construit des maisons d'architecte, de la première pierre à la remise des clés." />
+  <meta name="description" content="REVA, filiale d'Habiter.Biz, vend appartements, villas, biens en VEFA et terrains à Dakar et au Sénégal : recherche de biens, financement et accompagnement de la diaspora." />
+  <title>REVA Immobilier — Achat et vente de biens au Sénégal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261130c" />
+  <link rel="icon" href="assets/logo-reva-dark.svg" />
+  <link rel="stylesheet" href="styles.css?v=20261209a" />
 </head>
 <body>
 
-  <!-- ============ PRELOADER ============ -->
-  <div id="loader">
-    <div class="loader-inner">
-      <img class="loader-logo" src="assets/logo-reva.png" alt="REVA Immobilier" />
-      <p class="loader-label">Pose de la première pierre…</p>
-      <div class="loader-bar"><span></span></div>
-      <p class="loader-pct">0%</p>
-    </div>
-  </div>
-
   <!-- ============ NAV ============ -->
   <header class="nav">
-    <a href="#top" class="brand"><img src="assets/logo-reva.png" alt="REVA Immobilier" /></a>
+    <a href="#top" class="brand"><img src="assets/logo-reva.svg" alt="REVA Immobilier" width="90" height="54" /></a>
     <nav class="links">
       <a href="#top">Accueil</a>
       <div class="dd">
@@ -48,7 +40,7 @@
     </nav>
     <div class="nav-right">
       <span class="lang"><b>FR</b> / EN</span>
-      <a href="#contact" class="btn btn-gold">Démarrer un projet</a>
+      <a href="#contact" class="btn btn-gold">Être rappelé</a>
       <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </header>
@@ -67,7 +59,7 @@
     <a href="diaspora.html">Diaspora</a>
     <a href="#studio">Qui sommes-nous ?</a>
     <a href="#contact">Contact</a>
-    <a href="#contact" class="btn btn-gold m-cta">Démarrer un projet</a>
+    <a href="#contact" class="btn btn-gold m-cta">Être rappelé</a>
   </nav>
 
   <!-- ============ HERO : VIDÉO EN FOND + VOILE BLANC ============ -->
@@ -77,21 +69,29 @@
     <div class="hero-overlay"></div>
     <div class="hero-content">
       
-      <h1>Votre future maison<br/><em>vous attend.</em></h1>
-      <p class="hero-lead">Ventes directes, biens en VEFA et terrains au Sénégal et à l'international. Un seul métier, la vente, pour vous offrir un service d'excellence.</p>
+      <h1 data-edit="index.top.1">Votre future maison<br/><em>vous attend.</em></h1>
+      <p data-edit="index.top.2" class="hero-lead">Ventes directes, biens en VEFA et terrains au Sénégal et à l'international. Un seul métier, la vente, pour vous offrir un service d'excellence.</p>
       <div class="hero-actions">
-        <a href="ventes-directes.html" class="btn btn-green">Voir nos biens →</a>
-        <a href="#contact" class="btn btn-outline-green">Démarrer un projet</a>
+        <a data-edit="index.top.3" href="ventes-directes.html" class="btn btn-green">Voir nos biens →</a>
+        <a data-edit="index.top.4" href="vendez.html" class="btn btn-outline-green">Vendre mon bien</a>
       </div>
     </div>
-    <a href="#services" class="hero-scroll" aria-label="Défiler vers la suite"><span></span></a>
   </section>
+
+  <!-- ============ RECHERCHE : à cheval sur le bas du hero ============ -->
+  <form class="hs" id="heroSearch" role="search" aria-label="Rechercher un bien">
+    <label class="hs-f hs-q"><small>Rechercher</small><input name="q" type="search" placeholder="Quartier, type de bien, nom…" autocomplete="off" /></label>
+    <label class="hs-f"><small>Catégorie</small><select name="cat"><option value="">Toutes</option><option value="ventes">Ventes directes</option><option value="vefa">Biens en VEFA</option><option value="terrains">Terrains</option></select></label>
+    <label class="hs-f"><small>Quartier</small><select name="quartier"><option value="">Tous</option></select></label>
+    <label class="hs-f"><small>Budget</small><select name="budget"><option value="">Tous</option></select></label>
+    <button class="hs-go" type="submit">Rechercher →</button>
+  </form>
 
   <!-- ============ SERVICES : CARROUSEL 3D ============ -->
   <section id="services" class="services">
     <div class="services-sticky">
-      <p class="eyebrow center">Ce que nous faisons</p>
-      <h2 class="section-title center">Nos façons <em>de bâtir.</em></h2>
+      <h2 class="sr-only">Nos biens</h2>
+      <p class="sr-only" id="svcResult" aria-live="polite"></p>
       <div class="carousel" id="carousel">
         <div class="ring" id="ring"></div>
       </div>
@@ -101,20 +101,38 @@
         <span id="carouselIndex">01 / 12</span>
         <button class="round" id="next" aria-label="Suivant">→</button>
       </div>
+      <p data-edit="index.services.1" class="carousel-empty">Aucun bien ne correspond à ces critères.</p>
+      <div class="svc-links">
+        <a class="btn btn-gold" id="svcAll" href="ventes-directes.html">Voir tout le catalogue →</a>
+        <button class="svc-reset" id="svcReset" type="button" hidden>Effacer les filtres</button>
+      </div>
     </div>
   </section>
 
-  <!-- ============ BIENS ============ -->
-  <section id="biens" class="listings">
+  <!-- ============ FINANCEMENT ============ -->
+  <section id="financement" class="listings">
     <div class="container">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Biens disponibles</p>
-          <h2 class="section-title">Prêtes à <em>vivre.</em></h2>
+          <p data-edit="index.financement.1" class="eyebrow">Financement</p>
+          <h2 data-edit="index.financement.2" class="section-title">Financez <em>votre projet.</em></h2>
         </div>
-        <p class="muted">Des maisons livrées clés en main, construites par nos équipes et vendues sans intermédiaire.</p>
+        <p data-edit="index.financement.3" class="muted">Prêt bancaire ou achat à plusieurs : simulez votre projet et laissez REVA monter le dossier avec vous, à Dakar comme depuis l'étranger.</p>
       </div>
-      <div class="grid-listings" id="listings"></div>
+      <div class="hl-tabs" role="tablist" aria-label="Solutions de financement">
+        <button class="hl-tab on" role="tab" aria-selected="true" data-fin="pret">Prêt immobilier</button>
+        <button class="hl-tab" role="tab" aria-selected="false" data-fin="cofi">Co-financement</button>
+      </div>
+      <div class="hx">
+        <a class="hx-visual" id="hxLink" href="pret-immobilier.html" aria-label="En savoir plus">
+          <span class="hx-frame" id="hxFrame"><img alt="" /><img alt="" /></span>
+          <span class="hx-cap" id="hxCap"></span>
+        </a>
+        <ol class="hx-list" id="finList" aria-live="polite"></ol>
+      </div>
+      <div class="hl-more">
+        <a class="btn btn-gold" id="finMore" href="pret-immobilier.html">Découvrir le prêt immobilier →</a>
+      </div>
     </div>
   </section>
 
@@ -123,16 +141,16 @@
     <div class="studio-bg" id="studioBg"></div>
     <div class="container studio-inner">
       <div class="reveal">
-        <p class="eyebrow">Qui sommes-nous ?</p>
-        <h2 class="section-title">Un seul métier :<br/><em>la vente.</em></h2>
-        <p class="muted">Filiale d'Habiter.Biz, premier réseau sénégalais de l'immobilier, REVA est spécialisée dans la vente de biens au Sénégal et à l'international. Là où d'autres multiplient les services, location ou gestion, nous avons fait un choix : nous consacrer exclusivement à la vente, pour vous offrir un service d'excellence.</p>
-        <a href="https://www.reva.sn/qui-sommes-nous/" class="btn btn-gold studio-btn">En savoir plus →</a>
+        <p data-edit="index.studio.1" class="eyebrow">Qui sommes-nous ?</p>
+        <h2 data-edit="index.studio.2" class="section-title">Un seul métier :<br/><em>la vente.</em></h2>
+        <p data-edit="index.studio.3" class="muted">Filiale d'Habiter.Biz, premier réseau sénégalais de l'immobilier, REVA est spécialisée dans la vente de biens au Sénégal et à l'international. Là où d'autres multiplient les services, location ou gestion, nous avons fait un choix : nous consacrer exclusivement à la vente, pour vous offrir un service d'excellence.</p>
+        <a data-edit="index.studio.4" href="https://www.reva.sn/qui-sommes-nous/" class="btn btn-gold studio-btn">En savoir plus →</a>
       </div>
       <div class="stats">
-        <div class="stat reveal"><b data-count="340">0</b><span>Maisons livrées</span></div>
-        <div class="stat reveal"><b data-count="35">0</b><span>Années d'expérience</span></div>
-        <div class="stat reveal"><b data-count="98" data-suffix="%">0</b><span>Clients satisfaits</span></div>
-        <div class="stat reveal"><b data-count="10" data-suffix=" ans">0</b><span>Garantie décennale</span></div>
+        <div class="stat reveal"><b data-stat="ventes">0</b><span>Biens en vente directe</span></div>
+        <div class="stat reveal"><b data-stat="vefa">0</b><span>Biens en VEFA</span></div>
+        <div class="stat reveal"><b data-stat="terrains">0</b><span>Terrains</span></div>
+        <div class="stat reveal"><b data-count="100" data-suffix=" %">0</b><span>Dédiés à la vente</span></div>
       </div>
     </div>
   </section>
@@ -142,13 +160,13 @@
     <div class="contact-bg" id="contactBg"></div>
     <div class="container contact-inner">
       <div class="reveal">
-        <h2 class="huge">Construisons<br/><em>la vôtre.</em></h2>
-        <p class="muted">Parlez-nous de votre terrain, de vos envies et de votre budget. Un architecte vous rappelle sous 48 h.</p>
+        <h2 data-edit="index.contact.1" class="huge">Parlons de<br/><em>votre projet.</em></h2>
+        <p data-edit="index.contact.2" class="muted">Acheter, vendre, financer ou investir depuis l'étranger : laissez-nous vos coordonnées, un conseiller REVA vous rappelle pour en parler.</p>
         <ul class="contact-info">
-          <li><small>Adresse</small>Fann Résidence, Immeuble Nelly, 2ème étage, Dakar</li>
-          <li><small>Email</small><a href="mailto:info@reva.sn">info@reva.sn</a><br/><a href="mailto:contact@reva.sn">contact@reva.sn</a></li>
-          <li><small>Téléphone</small><a href="tel:+221338212082">+221 33 821 20 82</a></li>
-          <li><small>Mobile</small><a href="tel:+221781752323">+221 78 175 23 23</a></li>
+          <li><small data-edit="index.contact.3">Adresse</small><span data-edit="index.contact.4" class="addr">Fann Résidence, Immeuble Nelly, 2ème étage, Dakar</span></li>
+          <li><small data-edit="index.contact.5">Email</small><a data-edit="index.contact.6" href="mailto:info@reva.sn">info@reva.sn</a><br/><a data-edit="index.contact.7" href="mailto:contact@reva.sn">contact@reva.sn</a></li>
+          <li><small data-edit="index.contact.8">Téléphone</small><a data-edit="index.contact.9" href="tel:+221338212082">+221 33 821 20 82</a></li>
+          <li><small data-edit="index.contact.10">Mobile</small><a data-edit="index.contact.11" href="tel:+221781752323">+221 78 175 23 23</a></li>
         </ul>
       </div>
       <form class="form reveal" id="form">
@@ -160,22 +178,22 @@
         <div class="row">
           <label>Projet
             <select name="projet">
-              <option>Maison neuve</option><option>Rénovation</option><option>Extension</option>
-              <option>Piscine &amp; extérieurs</option><option>Achat d'un bien</option>
+              <option>Acheter un bien</option><option>Vendre mon bien</option><option>Acheter depuis la diaspora</option>
+              <option>Co-financement</option><option>Prêt immobilier</option>
             </select>
           </label>
           <label>Budget
             <select name="budget">
-              <option>&lt; 100 M XOF</option><option>100 – 250 M XOF</option><option>250 – 500 M XOF</option><option>&gt; 500 M XOF</option>
+              <option>Moins de 50 M F CFA</option><option>50 à 100 M F CFA</option><option>100 à 250 M F CFA</option><option>250 à 500 M F CFA</option><option>Plus de 500 M F CFA</option>
             </select>
           </label>
         </div>
-        <label>Message<textarea name="message" rows="3" placeholder="Terrain, surface, délais…"></textarea></label>
+        <label>Message<textarea name="message" rows="3" placeholder="Type de bien, quartier, délais…"></textarea></label>
         <div class="form-actions">
           <button class="btn btn-gold" type="submit">Être rappelé →</button>
-          <a class="btn btn-ghost" href="#contact">Visiter un chantier</a>
+          <a class="btn btn-ghost" href="https://wa.me/221781752323?text=Bonjour%20REVA%2C%20je%20souhaite%20%C3%AAtre%20accompagn%C3%A9(e)%20pour%20mon%20projet%20immobilier." target="_blank" rel="noopener">Écrire sur WhatsApp</a>
         </div>
-        <p class="form-ok" id="formOk">Merci ! Nous revenons vers vous sous 48 h.</p>
+        <p class="form-ok" id="formOk">Merci ! Un conseiller REVA revient vers vous rapidement.</p>
       </form>
     </div>
   </section>
@@ -184,8 +202,8 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="f-brand">
-        <img src="assets/logo-reva.png" alt="REVA Immobilier" />
-        <p>Filiale d'Habiter.Biz, premier réseau sénégalais de l'immobilier. Spécialiste exclusif de la vente de biens au Sénégal et à l'international.</p>
+        <img src="assets/logo-reva.svg" alt="REVA Immobilier" width="90" height="54" />
+        <p data-edit="footer.1">Filiale d'Habiter.Biz, premier réseau sénégalais de l'immobilier. Spécialiste exclusif de la vente de biens au Sénégal et à l'international.</p>
         <div class="socials">
           <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.2V10H7v4h3v6h4v-6h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg></a>
           <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7.5A4.5 4.5 0 1 0 16.5 12 4.5 4.5 0 0 0 12 7.5zm0 7.4A2.9 2.9 0 1 1 14.9 12 2.9 2.9 0 0 1 12 14.9zM17 6a1 1 0 1 0 1 1 1 1 0 0 0-1-1zm4 2.2A5.6 5.6 0 0 0 15.8 3H8.2A5.6 5.6 0 0 0 3 8.2v7.6A5.6 5.6 0 0 0 8.2 21h7.6a5.6 5.6 0 0 0 5.2-5.2zM19.3 15.8a3.6 3.6 0 0 1-3.5 3.5H8.2a3.6 3.6 0 0 1-3.5-3.5V8.2a3.6 3.6 0 0 1 3.5-3.5h7.6a3.6 3.6 0 0 1 3.5 3.5z"/></svg></a>
@@ -194,7 +212,7 @@
         </div>
       </div>
       <div>
-        <h4>Navigation</h4>
+        <h4 data-edit="footer.2">Navigation</h4>
         <ul>
           <li><a href="#top">Accueil</a></li>
           <li><a href="vendez.html">Vendez</a></li>
@@ -205,7 +223,7 @@
         </ul>
       </div>
       <div>
-        <h4>Achetez</h4>
+        <h4 data-edit="footer.3">Achetez</h4>
         <ul>
           <li><a href="ventes-directes.html">Ventes directes</a></li>
           <li><a href="biens-en-vefa.html">Biens en VEFA</a></li>
@@ -215,23 +233,29 @@
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h4 data-edit="footer.4">Contact</h4>
         <ul class="f-contact">
-          <li>Fann Résidence, Immeuble Nelly,<br/>2ème étage, Dakar</li>
-          <li><a href="tel:+221338212082">+221 33 821 20 82</a></li>
-          <li><a href="tel:+221781752323">+221 78 175 23 23</a></li>
-          <li><a href="mailto:info@reva.sn">info@reva.sn</a></li>
+          <li data-edit="footer.5">Fann Résidence, Immeuble Nelly,<br/>2ème étage, Dakar</li>
+          <li><a data-edit="footer.6" href="tel:+221338212082">+221 33 821 20 82</a></li>
+          <li><a data-edit="footer.7" href="tel:+221781752323">+221 78 175 23 23</a></li>
+          <li><a data-edit="footer.8" href="mailto:info@reva.sn">info@reva.sn</a></li>
         </ul>
-        <a href="#contact" class="btn btn-gold">Estimer mon bien</a>
+        <a href="vendez.html" class="btn btn-gold">Vendre mon bien</a>
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© 2026 REVA Immobilier — Filiale Habiter.Biz. Tous droits réservés.</span>
+      <span data-edit="footer.9">© 2026 REVA Immobilier — Filiale Habiter.Biz. Tous droits réservés.</span>
       <span><a href="#">Mentions légales</a> · <a href="#">Confidentialité</a> · <a href="#">CGV</a></span>
     </div>
   </footer>
 
-  <script type="module" src="main.js?v=20261130c"></script>
-  <script src="menu.js?v=20261130c" defer></script>
+  <!-- ============ WHATSAPP ============ -->
+  <a class="wa-fab" href="https://wa.me/221781752323?text=Bonjour%20REVA%2C%20je%20vous%20contacte%20depuis%20votre%20site." target="_blank" rel="noopener" aria-label="Écrire à REVA sur WhatsApp (+221 78 175 23 23)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+  </a>
+
+  <script type="module" src="main.js?v=20261206g"></script>
+  <script src="menu.js?v=20261206a" defer></script>
+  <script type="module" src="site-texts.js?v=20261206g"></script>
 </body>
 </html>

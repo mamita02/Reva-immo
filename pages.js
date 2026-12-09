@@ -7,7 +7,7 @@
                 horloges Dakar / diaspora, sélection de biens, prise de RDV
    Aucun back-office : les demandes partent sur WhatsApp (ou par e-mail).
    ===================================================================== */
-import { BIENS } from './data/biens.js';
+import { BIENS } from './data/store.js?v=20261206g';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -275,53 +275,96 @@ function diaspora() {
   rate.addEventListener('input', update);
   setCur(cur);
 
-  /* ---------- carte Dakar <-> diaspora avec heures locales ---------- */
-  // projection simple : x = (lon + 80) * 10, y = (58 - lat) * 10 (viewBox 1000 x 470)
-  const P = (lon, lat) => [(lon + 80) * 10, (58 - lat) * 10];
-  const HOME = { city: 'Dakar', tz: 'Africa/Dakar', at: P(-17.44, 14.69) };
-  const CITIES = [
-    { city: 'Paris', tz: 'Europe/Paris', at: P(2.35, 48.86), side: 't' },
-    { city: 'Milan', tz: 'Europe/Rome', at: P(9.19, 45.46), side: 'r' },
-    { city: 'Madrid', tz: 'Europe/Madrid', at: P(-3.7, 40.42), side: 'l' },
-    { city: 'Montréal', tz: 'America/Toronto', at: P(-73.57, 45.5), side: 't' },
-    { city: 'New York', tz: 'America/New_York', at: P(-74, 40.71), side: 'b' },
+  /* ---------- carte : la diaspora converge vers le Sénégal (drapeaux + heures locales) ---------- */
+  const V = (w, h, body) => `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${body}</svg>`;
+  const vert = (...c) => V(3, 2, c.map((col, i) => `<rect x="${i}" width="1" height="2" fill="${col}"/>`).join(''));
+  const horiz = (...c) => V(3, 3, c.map((col, i) => `<rect y="${i}" width="3" height="1" fill="${col}"/>`).join(''));
+  const star = (cx, cy, r, attrs) => { const p = []; for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + (k * Math.PI) / 5, rr = k % 2 ? r * 0.4 : r; p.push(`${(cx + rr * Math.cos(a)).toFixed(2)},${(cy + rr * Math.sin(a)).toFixed(2)}`); } return `<polygon points="${p.join(' ')}" ${attrs}/>`; };
+  const FLAG = {
+    fr: vert('#0055a4', '#fff', '#ef4135'),
+    it: vert('#009246', '#fff', '#ce2b37'),
+    be: vert('#000', '#fdda24', '#ef3340'),
+    ci: vert('#f77f00', '#fff', '#009e60'),
+    sn: V(3, 2, '<rect width="1" height="2" fill="#00853f"/><rect x="1" width="1" height="2" fill="#fdef42"/><rect x="2" width="1" height="2" fill="#e31b23"/>' + star(1.5, 1.03, 0.4, 'fill="#00853f"')),
+    de: horiz('#000', '#dd0000', '#ffce00'),
+    es: V(3, 2, '<rect width="3" height="2" fill="#aa151b"/><rect y=".5" width="3" height="1" fill="#f1bf00"/>'),
+    ch: V(3, 2, '<rect width="3" height="2" fill="#da291c"/><rect x="1.32" y=".45" width=".36" height="1.1" fill="#fff"/><rect x=".95" y=".82" width="1.1" height=".36" fill="#fff"/>'),
+    ma: V(3, 2, '<rect width="3" height="2" fill="#c1272d"/>' + star(1.5, 1.05, 0.5, 'fill="none" stroke="#006233" stroke-width=".09" stroke-linejoin="round"')),
+    gb: V(60, 30, '<rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#c8102e" stroke-width="6"/>'),
+    us: V(38, 20, '<rect width="38" height="20" fill="#fff"/>' + Array.from({ length: 7 }, (_, k) => `<rect y="${((k * 2 * 20) / 13).toFixed(2)}" width="38" height="${(20 / 13).toFixed(2)}" fill="#b22234"/>`).join('') + '<rect width="15.2" height="10.77" fill="#3c3b6e"/>' + Array.from({ length: 12 }, (_, k) => `<circle cx="${1.9 + (k % 4) * 3.8}" cy="${1.8 + Math.floor(k / 4) * 3.6}" r=".7" fill="#fff"/>`).join('')),
+    ca: V(4, 2, '<rect width="4" height="2" fill="#fff"/><rect width="1" height="2" fill="#d52b1e"/><rect x="3" width="1" height="2" fill="#d52b1e"/><path d="M2 .35l.17.33.2-.1-.07.42.22-.2.05.15.25-.05-.08.27.12.06-.37.3.05.15-.33-.04v.33h-.04v-.33l-.33.04.05-.15-.37-.3.12-.06-.08-.27.25.05.05-.15.22.2-.07-.42.2.1z" fill="#d52b1e"/>'),
+  };
+  const HOME = { name: 'Sénégal', city: 'Dakar', flag: 'sn', tz: 'Africa/Dakar' };
+  // ring : 0 = cercle extérieur, 1 = cercle intérieur ; a = angle en degrés (180 = gauche, 0 = droite)
+  const COUNTRIES = [
+    { name: 'Canada', flag: 'ca', tz: 'America/Toronto', ring: 0, a: 172 },
+    { name: 'États-Unis', flag: 'us', tz: 'America/New_York', ring: 0, a: 149 },
+    { name: 'Royaume-Uni', flag: 'gb', tz: 'Europe/London', ring: 0, a: 126 },
+    { name: 'Belgique', flag: 'be', tz: 'Europe/Brussels', ring: 0, a: 103 },
+    { name: 'Allemagne', flag: 'de', tz: 'Europe/Berlin', ring: 0, a: 77 },
+    { name: 'Suisse', flag: 'ch', tz: 'Europe/Zurich', ring: 0, a: 54 },
+    { name: 'Italie', flag: 'it', tz: 'Europe/Rome', ring: 0, a: 31 },
+    { name: "Côte d'Ivoire", flag: 'ci', tz: 'Africa/Abidjan', ring: 0, a: 8 },
+    { name: 'Maroc', flag: 'ma', tz: 'Africa/Casablanca', ring: 1, a: 142 },
+    { name: 'France', flag: 'fr', tz: 'Europe/Paris', ring: 1, a: 90 },
+    { name: 'Espagne', flag: 'es', tz: 'Europe/Madrid', ring: 1, a: 38 },
   ];
+  // deux mises en page : large (ordinateur) et haute (mobile)
+  const LAYOUTS = {
+    wide: { w: 1000, h: 560, home: [500, 430], rings: [[425, 330], [235, 200]] },
+    tall: { w: 400, h: 600, home: [200, 470], rings: [[168, 380], [92, 205]] },
+  };
   const map = $('.d-map');
+  const svg = $('#d-svg');
   const NS = 'http://www.w3.org/2000/svg';
   const el = (tag, attrs) => { const n = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v)); return n; };
-  const [hx, hy] = HOME.at;
-  CITIES.forEach((c, i) => {
-    const [x, y] = c.at;
-    const mx = (hx + x) / 2, my = (hy + y) / 2, dx = x - hx, len = Math.hypot(dx, y - hy);
-    const cx = mx + (dx > 0 ? -1 : 1) * len * 0.08, cy = my - Math.abs(dx / len) * len * 0.28 - 30;
-    const d = `M${hx},${hy} Q${cx.toFixed(1)},${cy.toFixed(1)} ${x},${y}`;
-    const path = el('path', { d, class: 'd-arc' });
-    $('#d-arcs').append(path);
-    setTimeout(() => path.classList.add('in'), 500 + i * 180);
-    const dot = el('circle', { r: 3.2, class: 'd-dot' });
-    dot.append(el('animateMotion', { dur: `${3.2 + i * 0.5}s`, repeatCount: 'indefinite', begin: `${i * 0.6}s`, keyPoints: i % 2 ? '1;0' : '0;1', keyTimes: '0;1', calcMode: 'linear', path: d }));
-    $('#d-arcs').append(dot);
-  });
-  [HOME, ...CITIES].forEach((c, i) => {
-    const [x, y] = c.at;
-    const g = $('#d-cities');
-    g.append(el('circle', { cx: x, cy: y, r: i ? 9 : 14, class: 'd-ring', style: `animation-delay:${i * 0.4}s` }));
-    g.append(el('circle', { cx: x, cy: y, r: i ? 4 : 6, class: 'd-pt' }));
-    const pin = document.createElement('div');
-    pin.className = `d-pin${i ? '' : ' home'}`;
-    pin.style.left = `${x / 10}%`;
-    pin.style.top = `${(y / 470) * 100}%`;
-    pin.innerHTML = `<div class="d-tag ${i ? c.side : 'b'}" style="animation-delay:${0.6 + i * 0.15}s"><small>${c.city}</small><b data-tz="${c.tz}">--:--</b>${i ? '' : '<span data-open></span>'}</div>`;
-    map.append(pin);
-  });
-  map.insertAdjacentHTML('afterend', `<div class="d-legend">${CITIES.map((c) => `<div><small>${c.city}</small><b data-tz="${c.tz}">--:--</b></div>`).join('')}</div>`);
+  const mq = matchMedia('(max-width: 760px)');
   const tick = () => {
     const now = new Date();
     $$('[data-tz]').forEach((n) => (n.textContent = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: n.dataset.tz }).format(now)));
     const h = parseInt(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: 'Africa/Dakar' }).format(now), 10);
-    $$('[data-open]').forEach((n) => (n.textContent = h >= 9 && h < 19 ? '● Conseillers disponibles' : 'Laissez-nous un message'));
+    $$('[data-open]').forEach((n) => (n.textContent = h >= 9 && h < 19 ? 'Conseillers disponibles' : 'Laissez-nous un message'));
   };
-  tick();
+  const drawMap = () => {
+    const L = mq.matches ? LAYOUTS.tall : LAYOUTS.wide;
+    svg.setAttribute('viewBox', `0 0 ${L.w} ${L.h}`);
+    ['#d-bg', '#d-mrect'].forEach((s) => { $(s).setAttribute('width', L.w); $(s).setAttribute('height', L.h); });
+    map.style.aspectRatio = `${L.w} / ${L.h}`;
+    $('#d-arcs').replaceChildren();
+    $('#d-cities').replaceChildren();
+    $$('.d-pin', map).forEach((n) => n.parentNode.removeChild(n));
+    const [hx, hy] = L.home;
+    const pin = (x, y, cls, html) => {
+      const n = document.createElement('div');
+      n.className = `d-pin ${cls}`;
+      n.style.left = `${(x / L.w) * 100}%`;
+      n.style.top = `${(y / L.h) * 100}%`;
+      n.innerHTML = html;
+      map.append(n);
+    };
+    COUNTRIES.forEach((c, i) => {
+      const [rx, ry] = L.rings[c.ring], t = (c.a * Math.PI) / 180;
+      const x = hx + rx * Math.cos(t), y = hy - ry * Math.sin(t);
+      // arc courbé vers le haut et l'extérieur, qui arrive sur le Sénégal
+      const mx = (x + hx) / 2, my = (y + hy) / 2, dx = hx - x, dy = hy - y, len = Math.hypot(dx, dy) || 1;
+      const k = c.ring ? 0.16 : 0.24, sgn = x < hx ? -1 : 1;
+      const cx = mx + sgn * Math.abs(dy) * k * 0.5 + (Math.abs(dx) < 1 ? len * 0.1 : 0), cy = my - Math.abs(dx) * k;
+      const d = `M${x.toFixed(1)},${y.toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${hx},${hy}`;
+      const path = el('path', { d, class: 'd-arc', style: `animation-delay:${(-i * 0.37).toFixed(2)}s` });
+      $('#d-arcs').append(path);
+      setTimeout(() => path.classList.add('in'), 400 + i * 110);
+      const dot = el('circle', { r: mq.matches ? 2.6 : 3.4, class: 'd-dot' });
+      dot.append(el('animateMotion', { dur: `${3 + (i % 4) * 0.6}s`, repeatCount: 'indefinite', begin: `${((i * 0.45) % 3).toFixed(2)}s`, path: d }));
+      $('#d-arcs').append(dot);
+      $('#d-cities').append(el('circle', { cx: x, cy: y, r: 7, class: 'd-ring', style: `animation-delay:${(i * 0.3).toFixed(1)}s` }), el('circle', { cx: x, cy: y, r: 3, class: 'd-pt' }));
+      pin(x, y, 'cty', `<div class="d-lab" style="animation-delay:${(0.5 + i * 0.08).toFixed(2)}s"><i class="flag">${FLAG[c.flag]}</i><span>${esc(c.name)}</span><b data-tz="${c.tz}">--:--</b></div>`);
+    });
+    $('#d-cities').append(el('circle', { cx: hx, cy: hy, r: 70, fill: 'url(#glow)' }), el('circle', { cx: hx, cy: hy, r: 12, class: 'd-ring', style: 'animation-delay:.2s' }), el('circle', { cx: hx, cy: hy, r: 5.5, class: 'd-pt home' }));
+    pin(hx, hy, 'home', `<div class="d-home"><i class="flag">${FLAG[HOME.flag]}</i><strong>${HOME.name}</strong><p><small>${HOME.city}</small> <b data-tz="${HOME.tz}">--:--</b> · <span data-open></span></p></div>`);
+    tick();
+  };
+  drawMap();
+  mq.addEventListener('change', drawMap);
   setInterval(tick, 30000);
 
   /* ---------- sélection de biens (VEFA + ventes avec prix) ---------- */

@@ -17,7 +17,14 @@ export const BIENS = {
     "assets/biens/25619-2.webp",
     "assets/biens/25619-3.webp",
     "assets/biens/25619-4.webp",
-    "assets/biens/25619-5.webp"
+    "assets/biens/25619-5.webp",
+    "assets/biens/25619-6.webp",
+    "assets/biens/25619-7.webp",
+    "assets/biens/25619-8.webp",
+    "assets/biens/25619-9.webp",
+    "assets/biens/25619-10.webp",
+    "assets/biens/25619-11.webp",
+    "assets/biens/25619-12.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -42,7 +49,11 @@ export const BIENS = {
     "assets/biens/25608-2.webp",
     "assets/biens/25608-3.webp",
     "assets/biens/25608-4.webp",
-    "assets/biens/25608-5.webp"
+    "assets/biens/25608-5.webp",
+    "assets/biens/25608-6.webp",
+    "assets/biens/25608-7.webp",
+    "assets/biens/25608-8.webp",
+    "assets/biens/25608-9.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -83,7 +94,15 @@ export const BIENS = {
     "assets/biens/25576-2.webp",
     "assets/biens/25576-3.webp",
     "assets/biens/25576-4.webp",
-    "assets/biens/25576-5.webp"
+    "assets/biens/25576-5.webp",
+    "assets/biens/25576-6.webp",
+    "assets/biens/25576-7.webp",
+    "assets/biens/25576-8.webp",
+    "assets/biens/25576-9.webp",
+    "assets/biens/25576-10.webp",
+    "assets/biens/25576-11.webp",
+    "assets/biens/25576-12.webp",
+    "assets/biens/25576-13.webp"
    ],
    "equip": [
     "Ascenseur"
@@ -107,7 +126,10 @@ export const BIENS = {
     "assets/biens/25562-2.webp",
     "assets/biens/25562-3.webp",
     "assets/biens/25562-4.webp",
-    "assets/biens/25562-5.webp"
+    "assets/biens/25562-5.webp",
+    "assets/biens/25562-6.webp",
+    "assets/biens/25562-7.webp",
+    "assets/biens/25562-8.webp"
    ],
    "equip": [
     "Ascenseur"
@@ -130,7 +152,11 @@ export const BIENS = {
     "assets/biens/25548-2.webp",
     "assets/biens/25548-3.webp",
     "assets/biens/25548-4.webp",
-    "assets/biens/25548-5.webp"
+    "assets/biens/25548-5.webp",
+    "assets/biens/25548-6.webp",
+    "assets/biens/25548-7.webp",
+    "assets/biens/25548-8.webp",
+    "assets/biens/25548-9.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -157,7 +183,18 @@ export const BIENS = {
     "assets/biens/25527-2.webp",
     "assets/biens/25527-3.webp",
     "assets/biens/25527-4.webp",
-    "assets/biens/25527-5.webp"
+    "assets/biens/25527-5.webp",
+    "assets/biens/25527-6.webp",
+    "assets/biens/25527-7.webp",
+    "assets/biens/25527-8.webp",
+    "assets/biens/25527-9.webp",
+    "assets/biens/25527-10.webp",
+    "assets/biens/25527-11.webp",
+    "assets/biens/25527-12.webp",
+    "assets/biens/25527-13.webp",
+    "assets/biens/25527-14.webp",
+    "assets/biens/25527-15.webp",
+    "assets/biens/25527-16.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -185,7 +222,21 @@ export const BIENS = {
     "assets/biens/25506-2.webp",
     "assets/biens/25506-3.webp",
     "assets/biens/25506-4.webp",
-    "assets/biens/25506-5.webp"
+    "assets/biens/25506-5.webp",
+    "assets/biens/25506-6.webp",
+    "assets/biens/25506-7.webp",
+    "assets/biens/25506-8.webp",
+    "assets/biens/25506-9.webp",
+    "assets/biens/25506-10.webp",
+    "assets/biens/25506-11.webp",
+    "assets/biens/25506-12.webp",
+    "assets/biens/25506-13.webp",
+    "assets/biens/25506-14.webp",
+    "assets/biens/25506-15.webp",
+    "assets/biens/25506-16.webp",
+    "assets/biens/25506-17.webp",
+    "assets/biens/25506-18.webp",
+    "assets/biens/25506-19.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -212,7 +263,15 @@ export const BIENS = {
     "assets/biens/25491-2.webp",
     "assets/biens/25491-3.webp",
     "assets/biens/25491-4.webp",
-    "assets/biens/25491-5.webp"
+    "assets/biens/25491-5.webp",
+    "assets/biens/25491-6.webp",
+    "assets/biens/25491-7.webp",
+    "assets/biens/25491-8.webp",
+    "assets/biens/25491-9.webp",
+    "assets/biens/25491-10.webp",
+    "assets/biens/25491-11.webp",
+    "assets/biens/25491-12.webp",
+    "assets/biens/25491-13.webp"
    ],
    "extrait": "Située dans le quartier prisé de Ouest-Foire, cette spacieuse villa…",
    "lien": "https://www.reva.sn/property/villa-r4-a-vendre-a-ouest-foire/"
@@ -233,7 +292,15 @@ export const BIENS = {
     "assets/biens/25475-2.webp",
     "assets/biens/25475-3.webp",
     "assets/biens/25475-4.webp",
-    "assets/biens/25475-5.webp"
+    "assets/biens/25475-5.webp",
+    "assets/biens/25475-6.webp",
+    "assets/biens/25475-7.webp",
+    "assets/biens/25475-8.webp",
+    "assets/biens/25475-9.webp",
+    "assets/biens/25475-10.webp",
+    "assets/biens/25475-11.webp",
+    "assets/biens/25475-12.webp",
+    "assets/biens/25475-13.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -258,7 +325,15 @@ export const BIENS = {
     "assets/biens/25457-2.webp",
     "assets/biens/25457-3.webp",
     "assets/biens/25457-4.webp",
-    "assets/biens/25457-5.webp"
+    "assets/biens/25457-5.webp",
+    "assets/biens/25457-6.webp",
+    "assets/biens/25457-7.webp",
+    "assets/biens/25457-8.webp",
+    "assets/biens/25457-9.webp",
+    "assets/biens/25457-10.webp",
+    "assets/biens/25457-11.webp",
+    "assets/biens/25457-12.webp",
+    "assets/biens/25457-13.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -285,7 +360,12 @@ export const BIENS = {
     "assets/biens/25445-2.webp",
     "assets/biens/25445-3.webp",
     "assets/biens/25445-4.webp",
-    "assets/biens/25445-5.webp"
+    "assets/biens/25445-5.webp",
+    "assets/biens/25445-6.webp",
+    "assets/biens/25445-7.webp",
+    "assets/biens/25445-8.webp",
+    "assets/biens/25445-9.webp",
+    "assets/biens/25445-10.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -311,7 +391,10 @@ export const BIENS = {
     "assets/biens/25419-2.webp",
     "assets/biens/25419-3.webp",
     "assets/biens/25419-4.webp",
-    "assets/biens/25419-5.webp"
+    "assets/biens/25419-5.webp",
+    "assets/biens/25419-6.webp",
+    "assets/biens/25419-7.webp",
+    "assets/biens/25419-8.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -339,7 +422,13 @@ export const BIENS = {
     "assets/biens/25406-2.webp",
     "assets/biens/25406-3.webp",
     "assets/biens/25406-4.webp",
-    "assets/biens/25406-5.webp"
+    "assets/biens/25406-5.webp",
+    "assets/biens/25406-6.webp",
+    "assets/biens/25406-7.webp",
+    "assets/biens/25406-8.webp",
+    "assets/biens/25406-9.webp",
+    "assets/biens/25406-10.webp",
+    "assets/biens/25406-11.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -366,7 +455,13 @@ export const BIENS = {
     "assets/biens/25393-2.webp",
     "assets/biens/25393-3.webp",
     "assets/biens/25393-4.webp",
-    "assets/biens/25393-5.webp"
+    "assets/biens/25393-5.webp",
+    "assets/biens/25393-6.webp",
+    "assets/biens/25393-7.webp",
+    "assets/biens/25393-8.webp",
+    "assets/biens/25393-9.webp",
+    "assets/biens/25393-10.webp",
+    "assets/biens/25393-11.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -392,7 +487,13 @@ export const BIENS = {
     "assets/biens/25379-2.webp",
     "assets/biens/25379-3.webp",
     "assets/biens/25379-4.webp",
-    "assets/biens/25379-5.webp"
+    "assets/biens/25379-5.webp",
+    "assets/biens/25379-6.webp",
+    "assets/biens/25379-7.webp",
+    "assets/biens/25379-8.webp",
+    "assets/biens/25379-9.webp",
+    "assets/biens/25379-10.webp",
+    "assets/biens/25379-11.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -419,7 +520,15 @@ export const BIENS = {
     "assets/biens/25329-2.webp",
     "assets/biens/25329-3.webp",
     "assets/biens/25329-4.webp",
-    "assets/biens/25329-5.webp"
+    "assets/biens/25329-5.webp",
+    "assets/biens/25329-6.webp",
+    "assets/biens/25329-7.webp",
+    "assets/biens/25329-8.webp",
+    "assets/biens/25329-9.webp",
+    "assets/biens/25329-10.webp",
+    "assets/biens/25329-11.webp",
+    "assets/biens/25329-12.webp",
+    "assets/biens/25329-13.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -444,7 +553,14 @@ export const BIENS = {
     "assets/biens/25308-2.webp",
     "assets/biens/25308-3.webp",
     "assets/biens/25308-4.webp",
-    "assets/biens/25308-5.webp"
+    "assets/biens/25308-5.webp",
+    "assets/biens/25308-6.webp",
+    "assets/biens/25308-7.webp",
+    "assets/biens/25308-8.webp",
+    "assets/biens/25308-9.webp",
+    "assets/biens/25308-10.webp",
+    "assets/biens/25308-11.webp",
+    "assets/biens/25308-12.webp"
    ],
    "equip": [
     "Ascenseur"
@@ -468,7 +584,12 @@ export const BIENS = {
     "assets/biens/25304-2.webp",
     "assets/biens/25304-3.webp",
     "assets/biens/25304-4.webp",
-    "assets/biens/25304-5.webp"
+    "assets/biens/25304-5.webp",
+    "assets/biens/25304-6.webp",
+    "assets/biens/25304-7.webp",
+    "assets/biens/25304-8.webp",
+    "assets/biens/25304-9.webp",
+    "assets/biens/25304-10.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -512,7 +633,9 @@ export const BIENS = {
     "assets/biens/25279-2.webp",
     "assets/biens/25279-3.webp",
     "assets/biens/25279-4.webp",
-    "assets/biens/25279-5.webp"
+    "assets/biens/25279-5.webp",
+    "assets/biens/25279-6.webp",
+    "assets/biens/25279-7.webp"
    ],
    "extrait": "Situé au rez-de-chaussée, cet appartement F4 de 150m2 bénéficie d’une…",
    "lien": "https://www.reva.sn/property/appartement-f4-a-vendre-a-sacre-coeur-1/"
@@ -533,7 +656,18 @@ export const BIENS = {
     "assets/biens/25186-2.webp",
     "assets/biens/25186-3.webp",
     "assets/biens/25186-4.webp",
-    "assets/biens/25186-5.webp"
+    "assets/biens/25186-5.webp",
+    "assets/biens/25186-6.webp",
+    "assets/biens/25186-7.webp",
+    "assets/biens/25186-8.webp",
+    "assets/biens/25186-9.webp",
+    "assets/biens/25186-10.webp",
+    "assets/biens/25186-11.webp",
+    "assets/biens/25186-12.webp",
+    "assets/biens/25186-13.webp",
+    "assets/biens/25186-14.webp",
+    "assets/biens/25186-15.webp",
+    "assets/biens/25186-16.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -561,7 +695,15 @@ export const BIENS = {
     "assets/biens/25170-2.webp",
     "assets/biens/25170-3.webp",
     "assets/biens/25170-4.webp",
-    "assets/biens/25170-5.webp"
+    "assets/biens/25170-5.webp",
+    "assets/biens/25170-6.webp",
+    "assets/biens/25170-7.webp",
+    "assets/biens/25170-8.webp",
+    "assets/biens/25170-9.webp",
+    "assets/biens/25170-10.webp",
+    "assets/biens/25170-11.webp",
+    "assets/biens/25170-12.webp",
+    "assets/biens/25170-13.webp"
    ],
    "equip": [
     "Ascenseur"
@@ -585,7 +727,12 @@ export const BIENS = {
     "assets/biens/25153-2.webp",
     "assets/biens/25153-3.webp",
     "assets/biens/25153-4.webp",
-    "assets/biens/25153-5.webp"
+    "assets/biens/25153-5.webp",
+    "assets/biens/25153-6.webp",
+    "assets/biens/25153-7.webp",
+    "assets/biens/25153-8.webp",
+    "assets/biens/25153-9.webp",
+    "assets/biens/25153-10.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -611,7 +758,17 @@ export const BIENS = {
     "assets/biens/25134-2.webp",
     "assets/biens/25134-3.webp",
     "assets/biens/25134-4.webp",
-    "assets/biens/25134-5.webp"
+    "assets/biens/25134-5.webp",
+    "assets/biens/25134-6.webp",
+    "assets/biens/25134-7.webp",
+    "assets/biens/25134-8.webp",
+    "assets/biens/25134-9.webp",
+    "assets/biens/25134-10.webp",
+    "assets/biens/25134-11.webp",
+    "assets/biens/25134-12.webp",
+    "assets/biens/25134-13.webp",
+    "assets/biens/25134-14.webp",
+    "assets/biens/25134-15.webp"
    ],
    "extrait": "Situés à Diamniadio, ces deux appartements F4 entièrement meublés, au…",
    "lien": "https://www.reva.sn/property/2-appartements-f4-a-vendre-a-diamniadio/"
@@ -632,7 +789,11 @@ export const BIENS = {
     "assets/biens/25122-2.webp",
     "assets/biens/25122-3.webp",
     "assets/biens/25122-4.webp",
-    "assets/biens/25122-5.webp"
+    "assets/biens/25122-5.webp",
+    "assets/biens/25122-6.webp",
+    "assets/biens/25122-7.webp",
+    "assets/biens/25122-8.webp",
+    "assets/biens/25122-9.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -657,7 +818,12 @@ export const BIENS = {
     "assets/biens/25110-2.webp",
     "assets/biens/25110-3.webp",
     "assets/biens/25110-4.webp",
-    "assets/biens/25110-5.webp"
+    "assets/biens/25110-5.webp",
+    "assets/biens/25110-6.webp",
+    "assets/biens/25110-7.webp",
+    "assets/biens/25110-8.webp",
+    "assets/biens/25110-9.webp",
+    "assets/biens/25110-10.webp"
    ],
    "extrait": "Une belle villa R+1 de 359m2 à vendre. Située à…",
    "lien": "https://www.reva.sn/property/villa-r1-a-vendre-a-la-sipres/"
@@ -676,7 +842,9 @@ export const BIENS = {
     "assets/biens/25100-2.webp",
     "assets/biens/25100-3.webp",
     "assets/biens/25100-4.webp",
-    "assets/biens/25100-5.webp"
+    "assets/biens/25100-5.webp",
+    "assets/biens/25100-6.webp",
+    "assets/biens/25100-7.webp"
    ],
    "extrait": "Ce restaurant, idéalement situé près de la lagune de Somone,…",
    "lien": "https://www.reva.sn/property/restaurant-a-vendre-a-la-lagune-de-somone/"
@@ -697,7 +865,15 @@ export const BIENS = {
     "assets/biens/25085-2.webp",
     "assets/biens/25085-3.webp",
     "assets/biens/25085-4.webp",
-    "assets/biens/25085-5.webp"
+    "assets/biens/25085-5.webp",
+    "assets/biens/25085-6.webp",
+    "assets/biens/25085-7.webp",
+    "assets/biens/25085-8.webp",
+    "assets/biens/25085-9.webp",
+    "assets/biens/25085-10.webp",
+    "assets/biens/25085-11.webp",
+    "assets/biens/25085-12.webp",
+    "assets/biens/25085-13.webp"
    ],
    "equip": [
     "Concierge"
@@ -721,7 +897,15 @@ export const BIENS = {
     "assets/biens/25001-2.webp",
     "assets/biens/25001-3.webp",
     "assets/biens/25001-4.webp",
-    "assets/biens/25001-5.webp"
+    "assets/biens/25001-5.webp",
+    "assets/biens/25001-6.webp",
+    "assets/biens/25001-7.webp",
+    "assets/biens/25001-8.webp",
+    "assets/biens/25001-9.webp",
+    "assets/biens/25001-10.webp",
+    "assets/biens/25001-11.webp",
+    "assets/biens/25001-12.webp",
+    "assets/biens/25001-13.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -796,7 +980,14 @@ export const BIENS = {
     "assets/biens/24925-2.webp",
     "assets/biens/24925-3.webp",
     "assets/biens/24925-4.webp",
-    "assets/biens/24925-5.webp"
+    "assets/biens/24925-5.webp",
+    "assets/biens/24925-6.webp",
+    "assets/biens/24925-7.webp",
+    "assets/biens/24925-8.webp",
+    "assets/biens/24925-9.webp",
+    "assets/biens/24925-10.webp",
+    "assets/biens/24925-11.webp",
+    "assets/biens/24925-12.webp"
    ],
    "equip": [
     "Ascenseur"
@@ -858,7 +1049,14 @@ export const BIENS = {
     "assets/biens/24876-2.webp",
     "assets/biens/24876-3.webp",
     "assets/biens/24876-4.webp",
-    "assets/biens/24876-5.webp"
+    "assets/biens/24876-5.webp",
+    "assets/biens/24876-6.webp",
+    "assets/biens/24876-7.webp",
+    "assets/biens/24876-8.webp",
+    "assets/biens/24876-9.webp",
+    "assets/biens/24876-10.webp",
+    "assets/biens/24876-11.webp",
+    "assets/biens/24876-12.webp"
    ],
    "equip": [
     "Ascenseur"
@@ -879,7 +1077,13 @@ export const BIENS = {
     "assets/biens/24863-2.webp",
     "assets/biens/24863-3.webp",
     "assets/biens/24863-4.webp",
-    "assets/biens/24863-5.webp"
+    "assets/biens/24863-5.webp",
+    "assets/biens/24863-6.webp",
+    "assets/biens/24863-7.webp",
+    "assets/biens/24863-8.webp",
+    "assets/biens/24863-9.webp",
+    "assets/biens/24863-10.webp",
+    "assets/biens/24863-11.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -907,7 +1111,11 @@ export const BIENS = {
     "assets/biens/24837-2.webp",
     "assets/biens/24837-3.webp",
     "assets/biens/24837-4.webp",
-    "assets/biens/24837-5.webp"
+    "assets/biens/24837-5.webp",
+    "assets/biens/24837-6.webp",
+    "assets/biens/24837-7.webp",
+    "assets/biens/24837-8.webp",
+    "assets/biens/24837-9.webp"
    ],
    "extrait": "Villa R+2 à vendre aux Almadies derrière Philip Morris, après…",
    "lien": "https://www.reva.sn/property/villa-r2-a-vendre-aux-almadies/"
@@ -928,7 +1136,16 @@ export const BIENS = {
     "assets/biens/24821-2.webp",
     "assets/biens/24821-3.webp",
     "assets/biens/24821-4.webp",
-    "assets/biens/24821-5.webp"
+    "assets/biens/24821-5.webp",
+    "assets/biens/24821-6.webp",
+    "assets/biens/24821-7.webp",
+    "assets/biens/24821-8.webp",
+    "assets/biens/24821-9.webp",
+    "assets/biens/24821-10.webp",
+    "assets/biens/24821-11.webp",
+    "assets/biens/24821-12.webp",
+    "assets/biens/24821-13.webp",
+    "assets/biens/24821-14.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -949,7 +1166,23 @@ export const BIENS = {
     "assets/biens/24792-2.webp",
     "assets/biens/24792-3.webp",
     "assets/biens/24792-4.webp",
-    "assets/biens/24792-5.webp"
+    "assets/biens/24792-5.webp",
+    "assets/biens/24792-6.webp",
+    "assets/biens/24792-7.webp",
+    "assets/biens/24792-8.webp",
+    "assets/biens/24792-9.webp",
+    "assets/biens/24792-10.webp",
+    "assets/biens/24792-11.webp",
+    "assets/biens/24792-12.webp",
+    "assets/biens/24792-13.webp",
+    "assets/biens/24792-14.webp",
+    "assets/biens/24792-15.webp",
+    "assets/biens/24792-16.webp",
+    "assets/biens/24792-17.webp",
+    "assets/biens/24792-18.webp",
+    "assets/biens/24792-19.webp",
+    "assets/biens/24792-20.webp",
+    "assets/biens/24792-21.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -979,7 +1212,13 @@ export const BIENS = {
     "assets/biens/24777-2.webp",
     "assets/biens/24777-3.webp",
     "assets/biens/24777-4.webp",
-    "assets/biens/24777-5.webp"
+    "assets/biens/24777-5.webp",
+    "assets/biens/24777-6.webp",
+    "assets/biens/24777-7.webp",
+    "assets/biens/24777-8.webp",
+    "assets/biens/24777-9.webp",
+    "assets/biens/24777-10.webp",
+    "assets/biens/24777-11.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -1004,7 +1243,12 @@ export const BIENS = {
     "assets/biens/24765-2.webp",
     "assets/biens/24765-3.webp",
     "assets/biens/24765-4.webp",
-    "assets/biens/24765-5.webp"
+    "assets/biens/24765-5.webp",
+    "assets/biens/24765-6.webp",
+    "assets/biens/24765-7.webp",
+    "assets/biens/24765-8.webp",
+    "assets/biens/24765-9.webp",
+    "assets/biens/24765-10.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -1032,7 +1276,16 @@ export const BIENS = {
     "assets/biens/24749-2.webp",
     "assets/biens/24749-3.webp",
     "assets/biens/24749-4.webp",
-    "assets/biens/24749-5.webp"
+    "assets/biens/24749-5.webp",
+    "assets/biens/24749-6.webp",
+    "assets/biens/24749-7.webp",
+    "assets/biens/24749-8.webp",
+    "assets/biens/24749-9.webp",
+    "assets/biens/24749-10.webp",
+    "assets/biens/24749-11.webp",
+    "assets/biens/24749-12.webp",
+    "assets/biens/24749-13.webp",
+    "assets/biens/24749-14.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -1062,7 +1315,18 @@ export const BIENS = {
     "assets/biens/24731-2.webp",
     "assets/biens/24731-3.webp",
     "assets/biens/24731-4.webp",
-    "assets/biens/24731-5.webp"
+    "assets/biens/24731-5.webp",
+    "assets/biens/24731-6.webp",
+    "assets/biens/24731-7.webp",
+    "assets/biens/24731-8.webp",
+    "assets/biens/24731-9.webp",
+    "assets/biens/24731-10.webp",
+    "assets/biens/24731-11.webp",
+    "assets/biens/24731-12.webp",
+    "assets/biens/24731-13.webp",
+    "assets/biens/24731-14.webp",
+    "assets/biens/24731-15.webp",
+    "assets/biens/24731-16.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -1104,7 +1368,8 @@ export const BIENS = {
     "assets/biens/24701-2.webp",
     "assets/biens/24701-3.webp",
     "assets/biens/24701-4.webp",
-    "assets/biens/24701-5.webp"
+    "assets/biens/24701-5.webp",
+    "assets/biens/24701-6.webp"
    ],
    "extrait": "Un appartement de 100m² à vendre dans la résidence Espace…",
    "lien": "https://www.reva.sn/property/appartement-f3-a-vendre-aux-mamelles/"
@@ -1122,7 +1387,12 @@ export const BIENS = {
     "assets/biens/24684-2.webp",
     "assets/biens/24684-3.webp",
     "assets/biens/24684-4.webp",
-    "assets/biens/24684-5.webp"
+    "assets/biens/24684-5.webp",
+    "assets/biens/24684-6.webp",
+    "assets/biens/24684-7.webp",
+    "assets/biens/24684-8.webp",
+    "assets/biens/24684-9.webp",
+    "assets/biens/24684-10.webp"
    ],
    "extrait": "Des appartements F3, spacieux à vendre à la Résidence MAKATI…",
    "lien": "https://www.reva.sn/property/appartements-f3-a-vendre-a-ouest-foire/"
@@ -1160,7 +1430,12 @@ export const BIENS = {
     "assets/biens/24662-2.webp",
     "assets/biens/24662-3.webp",
     "assets/biens/24662-4.webp",
-    "assets/biens/24662-5.webp"
+    "assets/biens/24662-5.webp",
+    "assets/biens/24662-6.webp",
+    "assets/biens/24662-7.webp",
+    "assets/biens/24662-8.webp",
+    "assets/biens/24662-9.webp",
+    "assets/biens/24662-10.webp"
    ],
    "extrait": "Appartement F3 à vendre à liberté 6 Extension. Un immeuble…",
    "lien": "https://www.reva.sn/property/appartement-f3-a-vendre-a-liberte-6-extension/"
@@ -1178,7 +1453,17 @@ export const BIENS = {
     "assets/biens/24644-2.webp",
     "assets/biens/24644-3.webp",
     "assets/biens/24644-4.webp",
-    "assets/biens/24644-5.webp"
+    "assets/biens/24644-5.webp",
+    "assets/biens/24644-6.webp",
+    "assets/biens/24644-7.webp",
+    "assets/biens/24644-8.webp",
+    "assets/biens/24644-9.webp",
+    "assets/biens/24644-10.webp",
+    "assets/biens/24644-11.webp",
+    "assets/biens/24644-12.webp",
+    "assets/biens/24644-13.webp",
+    "assets/biens/24644-14.webp",
+    "assets/biens/24644-15.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -1204,7 +1489,12 @@ export const BIENS = {
     "assets/biens/24631-2.webp",
     "assets/biens/24631-3.webp",
     "assets/biens/24631-4.webp",
-    "assets/biens/24631-5.webp"
+    "assets/biens/24631-5.webp",
+    "assets/biens/24631-6.webp",
+    "assets/biens/24631-7.webp",
+    "assets/biens/24631-8.webp",
+    "assets/biens/24631-9.webp",
+    "assets/biens/24631-10.webp"
    ],
    "equip": [
     "Ascenseur"
@@ -1323,7 +1613,11 @@ export const BIENS = {
     "assets/biens/24549-2.webp",
     "assets/biens/24549-3.webp",
     "assets/biens/24549-4.webp",
-    "assets/biens/24549-5.webp"
+    "assets/biens/24549-5.webp",
+    "assets/biens/24549-6.webp",
+    "assets/biens/24549-7.webp",
+    "assets/biens/24549-8.webp",
+    "assets/biens/24549-9.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -1348,7 +1642,20 @@ export const BIENS = {
     "assets/biens/24528-2.webp",
     "assets/biens/24528-3.webp",
     "assets/biens/24528-4.webp",
-    "assets/biens/24528-5.webp"
+    "assets/biens/24528-5.webp",
+    "assets/biens/24528-6.webp",
+    "assets/biens/24528-7.webp",
+    "assets/biens/24528-8.webp",
+    "assets/biens/24528-9.webp",
+    "assets/biens/24528-10.webp",
+    "assets/biens/24528-11.webp",
+    "assets/biens/24528-12.webp",
+    "assets/biens/24528-13.webp",
+    "assets/biens/24528-14.webp",
+    "assets/biens/24528-15.webp",
+    "assets/biens/24528-16.webp",
+    "assets/biens/24528-17.webp",
+    "assets/biens/24528-18.webp"
    ],
    "extrait": "Découvrez cette magnifique villa R+1, bâtie sur une surface de…",
    "lien": "https://www.reva.sn/property/villa-a-vendre-a-somone/"
@@ -1369,7 +1676,16 @@ export const BIENS = {
     "assets/biens/24512-2.webp",
     "assets/biens/24512-3.webp",
     "assets/biens/24512-4.webp",
-    "assets/biens/24512-5.webp"
+    "assets/biens/24512-5.webp",
+    "assets/biens/24512-6.webp",
+    "assets/biens/24512-7.webp",
+    "assets/biens/24512-8.webp",
+    "assets/biens/24512-9.webp",
+    "assets/biens/24512-10.webp",
+    "assets/biens/24512-11.webp",
+    "assets/biens/24512-12.webp",
+    "assets/biens/24512-13.webp",
+    "assets/biens/24512-14.webp"
    ],
    "extrait": "2 magnifiques appartements F4 neufs à vendre. Situés à LIBERTE…",
    "lien": "https://www.reva.sn/property/appartements-f4-neufs-a-vendre/"
@@ -1392,7 +1708,15 @@ export const BIENS = {
     "assets/biens/25429-2.webp",
     "assets/biens/25429-3.webp",
     "assets/biens/25429-4.webp",
-    "assets/biens/25429-5.webp"
+    "assets/biens/25429-5.webp",
+    "assets/biens/25429-6.webp",
+    "assets/biens/25429-7.webp",
+    "assets/biens/25429-8.webp",
+    "assets/biens/25429-9.webp",
+    "assets/biens/25429-10.webp",
+    "assets/biens/25429-11.webp",
+    "assets/biens/25429-12.webp",
+    "assets/biens/25429-13.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -1450,7 +1774,9 @@ export const BIENS = {
     "assets/biens/25362-2.webp",
     "assets/biens/25362-3.webp",
     "assets/biens/25362-4.webp",
-    "assets/biens/25362-5.webp"
+    "assets/biens/25362-5.webp",
+    "assets/biens/25362-6.webp",
+    "assets/biens/25362-7.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -1550,7 +1876,12 @@ export const BIENS = {
     "assets/biens/25232-2.webp",
     "assets/biens/25232-3.webp",
     "assets/biens/25232-4.webp",
-    "assets/biens/25232-5.webp"
+    "assets/biens/25232-5.webp",
+    "assets/biens/25232-6.webp",
+    "assets/biens/25232-7.webp",
+    "assets/biens/25232-8.webp",
+    "assets/biens/25232-9.webp",
+    "assets/biens/25232-10.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -1577,7 +1908,12 @@ export const BIENS = {
     "assets/biens/25078-2.webp",
     "assets/biens/25078-3.webp",
     "assets/biens/25078-4.webp",
-    "assets/biens/25078-5.webp"
+    "assets/biens/25078-5.webp",
+    "assets/biens/25078-6.webp",
+    "assets/biens/25078-7.webp",
+    "assets/biens/25078-8.webp",
+    "assets/biens/25078-9.webp",
+    "assets/biens/25078-10.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -1620,7 +1956,9 @@ export const BIENS = {
     "assets/biens/25057-2.webp",
     "assets/biens/25057-3.webp",
     "assets/biens/25057-4.webp",
-    "assets/biens/25057-5.webp"
+    "assets/biens/25057-5.webp",
+    "assets/biens/25057-6.webp",
+    "assets/biens/25057-7.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -1649,7 +1987,24 @@ export const BIENS = {
     "assets/biens/25033-2.webp",
     "assets/biens/25033-3.webp",
     "assets/biens/25033-4.webp",
-    "assets/biens/25033-5.webp"
+    "assets/biens/25033-5.webp",
+    "assets/biens/25033-6.webp",
+    "assets/biens/25033-7.webp",
+    "assets/biens/25033-8.webp",
+    "assets/biens/25033-9.webp",
+    "assets/biens/25033-10.webp",
+    "assets/biens/25033-11.webp",
+    "assets/biens/25033-12.webp",
+    "assets/biens/25033-13.webp",
+    "assets/biens/25033-14.webp",
+    "assets/biens/25033-15.webp",
+    "assets/biens/25033-16.webp",
+    "assets/biens/25033-17.webp",
+    "assets/biens/25033-18.webp",
+    "assets/biens/25033-19.webp",
+    "assets/biens/25033-20.webp",
+    "assets/biens/25033-21.webp",
+    "assets/biens/25033-22.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -1696,7 +2051,10 @@ export const BIENS = {
     "assets/biens/25017-2.webp",
     "assets/biens/25017-3.webp",
     "assets/biens/25017-4.webp",
-    "assets/biens/25017-5.webp"
+    "assets/biens/25017-5.webp",
+    "assets/biens/25017-6.webp",
+    "assets/biens/25017-7.webp",
+    "assets/biens/25017-8.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -1772,7 +2130,17 @@ export const BIENS = {
     "assets/biens/24644-2.webp",
     "assets/biens/24644-3.webp",
     "assets/biens/24644-4.webp",
-    "assets/biens/24644-5.webp"
+    "assets/biens/24644-5.webp",
+    "assets/biens/24644-6.webp",
+    "assets/biens/24644-7.webp",
+    "assets/biens/24644-8.webp",
+    "assets/biens/24644-9.webp",
+    "assets/biens/24644-10.webp",
+    "assets/biens/24644-11.webp",
+    "assets/biens/24644-12.webp",
+    "assets/biens/24644-13.webp",
+    "assets/biens/24644-14.webp",
+    "assets/biens/24644-15.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -1820,7 +2188,17 @@ export const BIENS = {
     "assets/biens/24397-2.webp",
     "assets/biens/24397-3.webp",
     "assets/biens/24397-4.webp",
-    "assets/biens/24397-5.webp"
+    "assets/biens/24397-5.webp",
+    "assets/biens/24397-6.webp",
+    "assets/biens/24397-7.webp",
+    "assets/biens/24397-8.webp",
+    "assets/biens/24397-9.webp",
+    "assets/biens/24397-10.webp",
+    "assets/biens/24397-11.webp",
+    "assets/biens/24397-12.webp",
+    "assets/biens/24397-13.webp",
+    "assets/biens/24397-14.webp",
+    "assets/biens/24397-15.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -1848,7 +2226,17 @@ export const BIENS = {
     "assets/biens/24379-2.webp",
     "assets/biens/24379-3.webp",
     "assets/biens/24379-4.webp",
-    "assets/biens/24379-5.webp"
+    "assets/biens/24379-5.webp",
+    "assets/biens/24379-6.webp",
+    "assets/biens/24379-7.webp",
+    "assets/biens/24379-8.webp",
+    "assets/biens/24379-9.webp",
+    "assets/biens/24379-10.webp",
+    "assets/biens/24379-11.webp",
+    "assets/biens/24379-12.webp",
+    "assets/biens/24379-13.webp",
+    "assets/biens/24379-14.webp",
+    "assets/biens/24379-15.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -1872,7 +2260,11 @@ export const BIENS = {
     "assets/biens/24348-2.webp",
     "assets/biens/24348-3.webp",
     "assets/biens/24348-4.webp",
-    "assets/biens/24348-5.webp"
+    "assets/biens/24348-5.webp",
+    "assets/biens/24348-6.webp",
+    "assets/biens/24348-7.webp",
+    "assets/biens/24348-8.webp",
+    "assets/biens/24348-9.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -1896,7 +2288,9 @@ export const BIENS = {
     "assets/biens/24325-2.webp",
     "assets/biens/24325-3.webp",
     "assets/biens/24325-4.webp",
-    "assets/biens/24325-5.webp"
+    "assets/biens/24325-5.webp",
+    "assets/biens/24325-6.webp",
+    "assets/biens/24325-7.webp"
    ],
    "equip": [
     "Salle de sport",
@@ -1918,7 +2312,13 @@ export const BIENS = {
     "assets/biens/24098-2.webp",
     "assets/biens/24098-3.webp",
     "assets/biens/24098-4.webp",
-    "assets/biens/24098-5.webp"
+    "assets/biens/24098-5.webp",
+    "assets/biens/24098-6.webp",
+    "assets/biens/24098-7.webp",
+    "assets/biens/24098-8.webp",
+    "assets/biens/24098-9.webp",
+    "assets/biens/24098-10.webp",
+    "assets/biens/24098-11.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -1942,7 +2342,15 @@ export const BIENS = {
     "assets/biens/24081-2.webp",
     "assets/biens/24081-3.webp",
     "assets/biens/24081-4.webp",
-    "assets/biens/24081-5.webp"
+    "assets/biens/24081-5.webp",
+    "assets/biens/24081-6.webp",
+    "assets/biens/24081-7.webp",
+    "assets/biens/24081-8.webp",
+    "assets/biens/24081-9.webp",
+    "assets/biens/24081-10.webp",
+    "assets/biens/24081-11.webp",
+    "assets/biens/24081-12.webp",
+    "assets/biens/24081-13.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -1965,7 +2373,13 @@ export const BIENS = {
     "assets/biens/24027-2.webp",
     "assets/biens/24027-3.webp",
     "assets/biens/24027-4.webp",
-    "assets/biens/24027-5.webp"
+    "assets/biens/24027-5.webp",
+    "assets/biens/24027-6.webp",
+    "assets/biens/24027-7.webp",
+    "assets/biens/24027-8.webp",
+    "assets/biens/24027-9.webp",
+    "assets/biens/24027-10.webp",
+    "assets/biens/24027-11.webp"
    ],
    "equip": [
     "Salle de sport",
@@ -1988,7 +2402,9 @@ export const BIENS = {
     "assets/biens/24018-2.webp",
     "assets/biens/24018-3.webp",
     "assets/biens/24018-4.webp",
-    "assets/biens/24018-5.webp"
+    "assets/biens/24018-5.webp",
+    "assets/biens/24018-6.webp",
+    "assets/biens/24018-7.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -2014,7 +2430,12 @@ export const BIENS = {
     "assets/biens/24002-2.webp",
     "assets/biens/24002-3.webp",
     "assets/biens/24002-4.webp",
-    "assets/biens/24002-5.webp"
+    "assets/biens/24002-5.webp",
+    "assets/biens/24002-6.webp",
+    "assets/biens/24002-7.webp",
+    "assets/biens/24002-8.webp",
+    "assets/biens/24002-9.webp",
+    "assets/biens/24002-10.webp"
    ],
    "extrait": "BOLLY TAYSIIR est une résidence R+14 qui associe luxe et…",
    "lien": "https://www.reva.sn/property/residence-bolly-taysiir/",
@@ -2034,7 +2455,20 @@ export const BIENS = {
     "assets/biens/23890-2.webp",
     "assets/biens/23890-3.webp",
     "assets/biens/23890-4.webp",
-    "assets/biens/23890-5.webp"
+    "assets/biens/23890-5.webp",
+    "assets/biens/23890-6.webp",
+    "assets/biens/23890-7.webp",
+    "assets/biens/23890-8.webp",
+    "assets/biens/23890-9.webp",
+    "assets/biens/23890-10.webp",
+    "assets/biens/23890-11.webp",
+    "assets/biens/23890-12.webp",
+    "assets/biens/23890-13.webp",
+    "assets/biens/23890-14.webp",
+    "assets/biens/23890-15.webp",
+    "assets/biens/23890-16.webp",
+    "assets/biens/23890-17.webp",
+    "assets/biens/23890-18.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -2079,7 +2513,21 @@ export const BIENS = {
     "assets/biens/23796-2.webp",
     "assets/biens/23796-3.webp",
     "assets/biens/23796-4.webp",
-    "assets/biens/23796-5.webp"
+    "assets/biens/23796-5.webp",
+    "assets/biens/23796-6.webp",
+    "assets/biens/23796-7.webp",
+    "assets/biens/23796-8.webp",
+    "assets/biens/23796-9.webp",
+    "assets/biens/23796-10.webp",
+    "assets/biens/23796-11.webp",
+    "assets/biens/23796-12.webp",
+    "assets/biens/23796-13.webp",
+    "assets/biens/23796-14.webp",
+    "assets/biens/23796-15.webp",
+    "assets/biens/23796-16.webp",
+    "assets/biens/23796-17.webp",
+    "assets/biens/23796-18.webp",
+    "assets/biens/23796-19.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -2102,7 +2550,15 @@ export const BIENS = {
     "assets/biens/23503-2.webp",
     "assets/biens/23503-3.webp",
     "assets/biens/23503-4.webp",
-    "assets/biens/23503-5.webp"
+    "assets/biens/23503-5.webp",
+    "assets/biens/23503-6.webp",
+    "assets/biens/23503-7.webp",
+    "assets/biens/23503-8.webp",
+    "assets/biens/23503-9.webp",
+    "assets/biens/23503-10.webp",
+    "assets/biens/23503-11.webp",
+    "assets/biens/23503-12.webp",
+    "assets/biens/23503-13.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -2127,7 +2583,12 @@ export const BIENS = {
     "assets/biens/23487-2.webp",
     "assets/biens/23487-3.webp",
     "assets/biens/23487-4.webp",
-    "assets/biens/23487-5.webp"
+    "assets/biens/23487-5.webp",
+    "assets/biens/23487-6.webp",
+    "assets/biens/23487-7.webp",
+    "assets/biens/23487-8.webp",
+    "assets/biens/23487-9.webp",
+    "assets/biens/23487-10.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -2151,7 +2612,8 @@ export const BIENS = {
     "assets/biens/23477-2.webp",
     "assets/biens/23477-3.webp",
     "assets/biens/23477-4.webp",
-    "assets/biens/23477-5.webp"
+    "assets/biens/23477-5.webp",
+    "assets/biens/23477-6.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -2220,7 +2682,13 @@ export const BIENS = {
     "assets/biens/23398-2.webp",
     "assets/biens/23398-3.webp",
     "assets/biens/23398-4.webp",
-    "assets/biens/23398-5.webp"
+    "assets/biens/23398-5.webp",
+    "assets/biens/23398-6.webp",
+    "assets/biens/23398-7.webp",
+    "assets/biens/23398-8.webp",
+    "assets/biens/23398-9.webp",
+    "assets/biens/23398-10.webp",
+    "assets/biens/23398-11.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -2294,7 +2762,13 @@ export const BIENS = {
     "assets/biens/23366-2.webp",
     "assets/biens/23366-3.webp",
     "assets/biens/23366-4.webp",
-    "assets/biens/23366-5.webp"
+    "assets/biens/23366-5.webp",
+    "assets/biens/23366-6.webp",
+    "assets/biens/23366-7.webp",
+    "assets/biens/23366-8.webp",
+    "assets/biens/23366-9.webp",
+    "assets/biens/23366-10.webp",
+    "assets/biens/23366-11.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -2321,7 +2795,10 @@ export const BIENS = {
    "imgs": [
     "assets/biens/23337-1.webp",
     "assets/biens/23337-2.webp",
-    "assets/biens/23337-3.webp"
+    "assets/biens/23337-3.webp",
+    "assets/biens/23337-4.webp",
+    "assets/biens/23337-5.webp",
+    "assets/biens/23337-6.webp"
    ],
    "extrait": "Résidence de 7 étages constitués de deux blocs. Bloc A…",
    "lien": "https://www.reva.sn/property/residence-dn-fall/",
@@ -2339,7 +2816,23 @@ export const BIENS = {
     "assets/biens/23123-2.webp",
     "assets/biens/23123-3.webp",
     "assets/biens/23123-4.webp",
-    "assets/biens/23123-5.webp"
+    "assets/biens/23123-5.webp",
+    "assets/biens/23123-6.webp",
+    "assets/biens/23123-7.webp",
+    "assets/biens/23123-8.webp",
+    "assets/biens/23123-9.webp",
+    "assets/biens/23123-10.webp",
+    "assets/biens/23123-11.webp",
+    "assets/biens/23123-12.webp",
+    "assets/biens/23123-13.webp",
+    "assets/biens/23123-14.webp",
+    "assets/biens/23123-15.webp",
+    "assets/biens/23123-16.webp",
+    "assets/biens/23123-17.webp",
+    "assets/biens/23123-18.webp",
+    "assets/biens/23123-19.webp",
+    "assets/biens/23123-20.webp",
+    "assets/biens/23123-21.webp"
    ],
    "equip": [
     "Parking 15 places",
@@ -2396,7 +2889,9 @@ export const BIENS = {
     "assets/biens/23110-2.webp",
     "assets/biens/23110-3.webp",
     "assets/biens/23110-4.webp",
-    "assets/biens/23110-5.webp"
+    "assets/biens/23110-5.webp",
+    "assets/biens/23110-6.webp",
+    "assets/biens/23110-7.webp"
    ],
    "equip": [
     "Ascenseur",
@@ -2425,7 +2920,8 @@ export const BIENS = {
     "assets/biens/23088-2.webp",
     "assets/biens/23088-3.webp",
     "assets/biens/23088-4.webp",
-    "assets/biens/23088-5.webp"
+    "assets/biens/23088-5.webp",
+    "assets/biens/23088-6.webp"
    ],
    "equip": [
     "Caméras de surveillance",

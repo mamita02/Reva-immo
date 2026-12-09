@@ -11,15 +11,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261125b" />
-  <link rel="stylesheet" href="catalogue.css?v=20261125b" />
-  <link rel="stylesheet" href="pages.css?v=20261125b" />
+  <link rel="icon" href="assets/logo-reva-dark.svg" />
+  <link rel="stylesheet" href="styles.css?v=20261209a" />
+  <link rel="stylesheet" href="catalogue.css?v=20261207e" />
+  <link rel="stylesheet" href="pages.css?v=20261206e" />
 </head>
 <body class="cat" data-page="diaspora">
 
   <!-- ============ NAV ============ -->
   <header class="nav">
-    <a href="index.html" class="brand"><img src="assets/logo-reva.png" alt="REVA Immobilier" /></a>
+    <a href="index.html" class="brand"><img src="assets/logo-reva.svg" alt="REVA Immobilier" width="90" height="54" /></a>
     <nav class="links">
       <a href="index.html">Accueil</a>
       <div class="dd">
@@ -69,24 +70,24 @@
   <section class="d-hero">
     <div class="container d-head">
       <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>/</span><b>Diaspora</b></nav>
-      <p class="d-kicker">Sénégalais de l'extérieur</p>
-      <h1>Où que vous soyez,<br/><em>Dakar est à un appel.</em></h1>
-      <p class="d-lead">Visites vidéo en direct, documents vérifiés, paiement via le notaire et signature par procuration : achetez au Sénégal sans vous déplacer.</p>
+      <p data-edit="diaspora.d-hero.1" class="d-kicker">Sénégalais de l'extérieur</p>
+      <h1 data-edit="diaspora.d-hero.2">Où que vous soyez,<br/><em>Dakar est à un appel.</em></h1>
+      <p data-edit="diaspora.d-hero.3" class="d-lead">Visites vidéo en direct, documents vérifiés, paiement via le notaire et signature par procuration : achetez au Sénégal sans vous déplacer.</p>
       <div class="hero-cta d-cta">
-        <a href="#rdv" class="btn btn-gold btn-lg">Prendre rendez-vous en visio</a>
-        <a href="#budget" class="btn btn-line btn-lg">Convertir mon budget ↓</a>
+        <a data-edit="diaspora.d-hero.4" href="#rdv" class="btn btn-gold btn-lg">Prendre rendez-vous en visio</a>
+        <a data-edit="diaspora.d-hero.5" href="#budget" class="btn btn-line btn-lg">Convertir mon budget ↓</a>
       </div>
     </div>
 
-    <div class="d-map" aria-label="Heures locales à Dakar et dans la diaspora">
-      <svg viewBox="0 0 1000 470" preserveAspectRatio="xMidYMid meet" id="d-svg">
+    <div class="d-map" aria-label="La diaspora sénégalaise dans le monde, reliée à Dakar : pays et heures locales">
+      <svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet" id="d-svg">
         <defs>
-          <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="rgba(227,201,146,.22)"/></pattern>
-          <radialGradient id="fade" cx="55%" cy="55%" r="65%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
-          <mask id="m"><rect width="1000" height="470" fill="url(#fade)"/></mask>
-          <linearGradient id="arc" x1="0" x2="1"><stop offset="0" stop-color="#c8a76a" stop-opacity=".15"/><stop offset=".5" stop-color="#e3c992"/><stop offset="1" stop-color="#c8a76a" stop-opacity=".15"/></linearGradient>
+          <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="rgba(227,201,146,.2)"/></pattern>
+          <radialGradient id="fade" cx="50%" cy="70%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+          <mask id="m"><rect id="d-mrect" width="1000" height="560" fill="url(#fade)"/></mask>
+          <radialGradient id="glow"><stop offset="0" stop-color="#e3c992" stop-opacity=".55"/><stop offset="1" stop-color="#e3c992" stop-opacity="0"/></radialGradient>
         </defs>
-        <rect width="1000" height="470" fill="url(#dots)" mask="url(#m)"/>
+        <rect id="d-bg" width="1000" height="560" fill="url(#dots)" mask="url(#m)"/>
         <g id="d-arcs"></g>
         <g id="d-cities"></g>
       </svg>
@@ -95,18 +96,18 @@
 
   <!-- ============ AVANTAGES ============ -->
   <section class="perks"><div class="container">
-    <article class="perk rv"><span class="ico">◉</span><div><h3>Visites vidéo en direct</h3><p>Un conseiller visite le bien avec vous en visio et répond à vos questions en temps réel.</p></div></article>
-    <article class="perk rv"><span class="ico">✦</span><div><h3>Documents vérifiés</h3><p>Titre foncier, état des droits réels, permis : nous contrôlons le dossier avant toute offre.</p></div></article>
-    <article class="perk rv"><span class="ico">⌂</span><div><h3>Suivi de chantier</h3><p>Pour les biens en VEFA, des photos et vidéos régulières de l'avancement des travaux.</p></div></article>
+    <article class="perk rv"><span class="ico">◉</span><div><h3 data-edit="diaspora.perks.1">Visites vidéo en direct</h3><p data-edit="diaspora.perks.2">Un conseiller visite le bien avec vous en visio et répond à vos questions en temps réel.</p></div></article>
+    <article class="perk rv"><span class="ico">✦</span><div><h3 data-edit="diaspora.perks.3">Documents vérifiés</h3><p data-edit="diaspora.perks.4">Titre foncier, état des droits réels, permis : nous contrôlons le dossier avant toute offre.</p></div></article>
+    <article class="perk rv"><span class="ico">⌂</span><div><h3 data-edit="diaspora.perks.5">Suivi de chantier</h3><p data-edit="diaspora.perks.6">Pour les biens en VEFA, des photos et vidéos régulières de l'avancement des travaux.</p></div></article>
   </div></section>
 
   <!-- ============ CONVERTISSEUR ============ -->
   <section class="sec dark" id="budget" style="margin-top:80px;scroll-margin-top:70px">
     <div class="container">
       <div class="sec-head rv">
-        <p class="eyebrow">Votre budget</p>
-        <h2>Que pouvez-vous acheter <em>avec votre budget ?</em></h2>
-        <p>Saisissez votre budget dans votre devise : nous le convertissons en francs CFA et vous montrons combien de biens du catalogue REVA y correspondent.</p>
+        <p data-edit="diaspora.budget.1" class="eyebrow">Votre budget</p>
+        <h2 data-edit="diaspora.budget.2">Que pouvez-vous acheter <em>avec votre budget ?</em></h2>
+        <p data-edit="diaspora.budget.3">Saisissez votre budget dans votre devise : nous le convertissons en francs CFA et vous montrons combien de biens du catalogue REVA y correspondent.</p>
       </div>
       <div class="conv rv">
         <div class="conv-in">
@@ -118,10 +119,10 @@
           <div class="rate"><span id="c-rate-l"></span><input id="c-rate" aria-label="Taux de change" /><span>F CFA</span></div>
         </div>
         <div class="conv-out">
-          <small>Soit environ</small>
+          <small data-edit="diaspora.budget.4">Soit environ</small>
           <p class="fcfa" id="c-fcfa">—</p>
           <div class="match" id="c-match"></div>
-          <p class="note">L'euro a une parité fixe avec le franc CFA (1 € = 655,957 F CFA). Les taux des autres devises sont indicatifs : mettez-les à jour avec celui de votre banque. Les biens « prix sur demande » ne sont pas comptés.</p>
+          <p data-edit="diaspora.budget.5" class="note">L'euro a une parité fixe avec le franc CFA (1 € = 655,957 F CFA). Les taux des autres devises sont indicatifs : mettez-les à jour avec celui de votre banque. Les biens « prix sur demande » ne sont pas comptés.</p>
         </div>
       </div>
     </div>
@@ -131,16 +132,16 @@
   <section class="sec">
     <div class="container">
       <div class="sec-head center rv">
-        <p class="eyebrow">Votre parcours</p>
-        <h2>Acheter à distance, <em>étape par étape.</em></h2>
-        <p>Vous gardez la main sur chaque décision ; nous nous occupons de tout sur place.</p>
+        <p data-edit="diaspora.sec.1" class="eyebrow">Votre parcours</p>
+        <h2 data-edit="diaspora.sec.2">Acheter à distance, <em>étape par étape.</em></h2>
+        <p data-edit="diaspora.sec.3">Vous gardez la main sur chaque décision ; nous nous occupons de tout sur place.</p>
       </div>
       <div class="feats five" id="parcours">
-        <article class="feat rv"><div class="ico" style="font-family:var(--serif);font-style:italic;font-size:24px">1</div><h3>Rendez-vous visio</h3><p>Nous définissons ensemble votre projet : habiter, investir, préparer un retour, budget et quartiers.</p></article>
-        <article class="feat rv"><div class="ico" style="font-family:var(--serif);font-style:italic;font-size:24px">2</div><h3>Sélection</h3><p>Nous vous envoyons des biens adaptés, avec photos réelles, vidéos et analyse du quartier.</p></article>
-        <article class="feat rv"><div class="ico" style="font-family:var(--serif);font-style:italic;font-size:24px">3</div><h3>Visite vidéo</h3><p>Visite en direct à l'heure qui vous convient, ou par un proche de confiance sur place.</p></article>
-        <article class="feat rv"><div class="ico" style="font-family:var(--serif);font-style:italic;font-size:24px">4</div><h3>Vérifications</h3><p>Contrôle des documents de propriété et préparation du compromis avec le notaire.</p></article>
-        <article class="feat rv"><div class="ico" style="font-family:var(--serif);font-style:italic;font-size:24px">5</div><h3>Signature</h3><p>Signature lors de votre séjour ou par procuration notariée ; paiement via le notaire.</p></article>
+        <article class="feat rv"><div class="ico" style="font-family:var(--serif);font-style:italic;font-size:24px">1</div><h3 data-edit="diaspora.sec.4">Rendez-vous visio</h3><p data-edit="diaspora.sec.5">Nous définissons ensemble votre projet : habiter, investir, préparer un retour, budget et quartiers.</p></article>
+        <article class="feat rv"><div class="ico" style="font-family:var(--serif);font-style:italic;font-size:24px">2</div><h3 data-edit="diaspora.sec.6">Sélection</h3><p data-edit="diaspora.sec.7">Nous vous envoyons des biens adaptés, avec photos réelles, vidéos et analyse du quartier.</p></article>
+        <article class="feat rv"><div class="ico" style="font-family:var(--serif);font-style:italic;font-size:24px">3</div><h3 data-edit="diaspora.sec.8">Visite vidéo</h3><p data-edit="diaspora.sec.9">Visite en direct à l'heure qui vous convient, ou par un proche de confiance sur place.</p></article>
+        <article class="feat rv"><div class="ico" style="font-family:var(--serif);font-style:italic;font-size:24px">4</div><h3 data-edit="diaspora.sec.10">Vérifications</h3><p data-edit="diaspora.sec.11">Contrôle des documents de propriété et préparation du compromis avec le notaire.</p></article>
+        <article class="feat rv"><div class="ico" style="font-family:var(--serif);font-style:italic;font-size:24px">5</div><h3 data-edit="diaspora.sec.12">Signature</h3><p data-edit="diaspora.sec.13">Signature lors de votre séjour ou par procuration notariée ; paiement via le notaire.</p></article>
       </div>
     </div>
   </section>
@@ -150,9 +151,9 @@
     <div class="container split">
       <div class="rv">
         <div class="sec-head" style="margin-bottom:0">
-          <p class="eyebrow">Sécurité avant tout</p>
-          <h2>Investir de loin, <em>sans mauvaise surprise.</em></h2>
-          <p>Acheter à distance demande de la confiance. Voici comment nous protégeons votre projet.</p>
+          <p data-edit="diaspora.sec.14" class="eyebrow">Sécurité avant tout</p>
+          <h2 data-edit="diaspora.sec.15">Investir de loin, <em>sans mauvaise surprise.</em></h2>
+          <p data-edit="diaspora.sec.16">Acheter à distance demande de la confiance. Voici comment nous protégeons votre projet.</p>
         </div>
         <ul class="checklist">
           <li><i>✓</i><div><b>Vérification de la propriété</b><span>Nous contrôlons le titre foncier, le bail ou la délibération et l'identité du vendeur avant toute offre.</span></div></li>
@@ -163,7 +164,7 @@
       </div>
       <div class="split-media rv">
         <img src="assets/biens/25429-3.webp" alt="Résidence en VEFA à Mermoz" loading="lazy" />
-        <div class="tag"><small>VEFA</small><b>Acheter sur plan : payez par étapes selon l'avancement des travaux.</b></div>
+        <div class="tag"><small data-edit="diaspora.sec.17">VEFA</small><b>Acheter sur plan : payez par étapes selon l'avancement des travaux.</b></div>
       </div>
     </div>
   </section>
@@ -173,10 +174,10 @@
     <div class="container">
       <div class="sec-head rv" style="display:flex;justify-content:space-between;align-items:flex-end;gap:30px;max-width:none;flex-wrap:wrap">
         <div style="max-width:640px">
-          <p class="eyebrow">Sélection diaspora</p>
-          <h2>Des biens prêts <em>à visiter en vidéo.</em></h2>
+          <p data-edit="diaspora.sec.18" class="eyebrow">Sélection diaspora</p>
+          <h2 data-edit="diaspora.sec.19">Des biens prêts <em>à visiter en vidéo.</em></h2>
         </div>
-        <a class="btn btn-outline" href="biens-en-vefa.html">Voir tous les biens en VEFA →</a>
+        <a data-edit="diaspora.sec.20" class="btn btn-outline" href="biens-en-vefa.html">Voir tous les biens en VEFA →</a>
       </div>
       <div class="picks" id="picks" data-ids="25429,25371,25122"></div>
     </div>
@@ -186,13 +187,13 @@
   <section class="sec" id="rdv" style="padding-top:0;scroll-margin-top:70px">
     <div class="container wiz-wrap">
       <div class="wiz-side rv">
-        <p class="eyebrow" style="color:var(--gold-dark)">Rendez-vous visio</p>
-        <h2>Parlons de votre <em>projet au pays.</em></h2>
-        <p>Indiquez votre projet et vos disponibilités : nous vous proposons un créneau adapté à votre fuseau horaire, en visio, WhatsApp ou par téléphone.</p>
+        <p data-edit="diaspora.rdv.1" class="eyebrow" style="color:var(--gold-dark)">Rendez-vous visio</p>
+        <h2 data-edit="diaspora.rdv.2">Parlons de votre <em>projet au pays.</em></h2>
+        <p data-edit="diaspora.rdv.3">Indiquez votre projet et vos disponibilités : nous vous proposons un créneau adapté à votre fuseau horaire, en visio, WhatsApp ou par téléphone.</p>
         <div class="contact-lines">
-          <a href="https://wa.me/221781752323" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span><small>WhatsApp (international)</small>+221 78 175 23 23</span></a>
-          <a href="tel:+221338212082"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><small>Bureau Dakar</small>+221 33 821 20 82</span></a>
-          <a href="mailto:info@reva.sn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><small>E-mail</small>info@reva.sn</span></a>
+          <a href="https://wa.me/221781752323" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span><small data-edit="diaspora.rdv.4">WhatsApp (international)</small>+221 78 175 23 23</span></a>
+          <a href="tel:+221338212082"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><small data-edit="diaspora.rdv.5">Bureau Dakar</small>+221 33 821 20 82</span></a>
+          <a href="mailto:info@reva.sn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><small data-edit="diaspora.rdv.6">E-mail</small>info@reva.sn</span></a>
         </div>
       </div>
 
@@ -276,15 +277,15 @@
   <section class="sec" style="padding-top:0">
     <div class="container">
       <div class="sec-head center rv">
-        <p class="eyebrow">Questions fréquentes</p>
-        <h2>Acheter depuis l'étranger, <em>vos questions.</em></h2>
+        <p data-edit="diaspora.sec.21" class="eyebrow">Questions fréquentes</p>
+        <h2 data-edit="diaspora.sec.22">Acheter depuis l'étranger, <em>vos questions.</em></h2>
       </div>
       <div class="faq rv">
-        <details open><summary>Puis-je acheter sans venir au Sénégal ?</summary><div class="a">Oui. Les visites se font en vidéo et la signature peut être réalisée par un mandataire grâce à une <b>procuration notariée</b> (établie devant un notaire ou au consulat du Sénégal de votre pays de résidence).</div></details>
-        <details><summary>Comment envoyer l'argent en toute sécurité ?</summary><div class="a">Les paiements se font <b>par virement sur le compte du notaire</b> chargé de la vente, ou selon l'échéancier du contrat pour un bien en VEFA. Ne versez jamais d'argent en espèces ou sur un compte personnel.</div></details>
-        <details><summary>Qu'est-ce qu'un titre foncier et pourquoi est-ce important ?</summary><div class="a">Le titre foncier est le document qui établit la <b>propriété pleine et définitive</b> d'un bien au Sénégal. C'est la forme la plus sûre. Nous vérifions systématiquement la situation juridique du bien avant toute offre.</div></details>
-        <details><summary>Qu'est-ce que la VEFA ?</summary><div class="a">La Vente en l'État Futur d'Achèvement permet d'acheter un logement sur plan et de <b>payer par étapes</b>, au fil des travaux. Nous vous envoyons des nouvelles du chantier jusqu'à la livraison. <a href="biens-en-vefa.html" style="color:var(--gold-dark);text-decoration:underline">Voir les biens en VEFA</a>.</div></details>
-        <details><summary>Puis-je obtenir un prêt en tant que Sénégalais de l'extérieur ?</summary><div class="a">Certaines banques proposent des offres dédiées à la diaspora. Nous pouvons vous orienter selon votre pays de résidence et vos revenus : parlez-en lors du rendez-vous.</div></details>
+        <details open><summary data-edit="diaspora.sec.23">Puis-je acheter sans venir au Sénégal ?</summary><div data-edit="diaspora.sec.24" class="a">Oui. Les visites se font en vidéo et la signature peut être réalisée par un mandataire grâce à une <b>procuration notariée</b> (établie devant un notaire ou au consulat du Sénégal de votre pays de résidence).</div></details>
+        <details><summary data-edit="diaspora.sec.25">Comment envoyer l'argent en toute sécurité ?</summary><div data-edit="diaspora.sec.26" class="a">Les paiements se font <b>par virement sur le compte du notaire</b> chargé de la vente, ou selon l'échéancier du contrat pour un bien en VEFA. Ne versez jamais d'argent en espèces ou sur un compte personnel.</div></details>
+        <details><summary data-edit="diaspora.sec.27">Qu'est-ce qu'un titre foncier et pourquoi est-ce important ?</summary><div data-edit="diaspora.sec.28" class="a">Le titre foncier est le document qui établit la <b>propriété pleine et définitive</b> d'un bien au Sénégal. C'est la forme la plus sûre. Nous vérifions systématiquement la situation juridique du bien avant toute offre.</div></details>
+        <details><summary data-edit="diaspora.sec.29">Qu'est-ce que la VEFA ?</summary><div class="a">La Vente en l'État Futur d'Achèvement permet d'acheter un logement sur plan et de <b>payer par étapes</b>, au fil des travaux. Nous vous envoyons des nouvelles du chantier jusqu'à la livraison. <a href="biens-en-vefa.html" style="color:var(--gold-dark);text-decoration:underline">Voir les biens en VEFA</a>.</div></details>
+        <details><summary data-edit="diaspora.sec.30">Puis-je obtenir un prêt en tant que Sénégalais de l'extérieur ?</summary><div data-edit="diaspora.sec.31" class="a">Certaines banques proposent des offres dédiées à la diaspora. Nous pouvons vous orienter selon votre pays de résidence et vos revenus : parlez-en lors du rendez-vous.</div></details>
       </div>
     </div>
   </section>
@@ -294,13 +295,13 @@
     <div class="container">
       <div class="cta-box rv">
         <div>
-          <h2>Votre projet au pays<br/><em>commence ici.</em></h2>
-          <p>Un conseiller REVA dédié à la diaspora vous accompagne de la première visio à la remise des clés.</p>
+          <h2 data-edit="diaspora.cta-band.1">Votre projet au pays<br/><em>commence ici.</em></h2>
+          <p data-edit="diaspora.cta-band.2">Un conseiller REVA dédié à la diaspora vous accompagne de la première visio à la remise des clés.</p>
         </div>
         <div class="acts">
-          <a class="btn btn-gold" href="#rdv">Prendre rendez-vous →</a>
-          <a class="btn btn-line" href="https://wa.me/221781752323?text=Bonjour%20REVA%2C%20je%20vis%20%C3%A0%20l'%C3%A9tranger%20et%20j'ai%20un%20projet%20immobilier%20au%20S%C3%A9n%C3%A9gal." target="_blank" rel="noopener">WhatsApp · +221 78 175 23 23</a>
-          <a class="btn btn-line" href="ventes-directes.html">Parcourir les biens</a>
+          <a data-edit="diaspora.cta-band.3" class="btn btn-gold" href="#rdv">Prendre rendez-vous →</a>
+          <a data-edit="diaspora.cta-band.4" class="btn btn-line" href="https://wa.me/221781752323?text=Bonjour%20REVA%2C%20je%20vis%20%C3%A0%20l'%C3%A9tranger%20et%20j'ai%20un%20projet%20immobilier%20au%20S%C3%A9n%C3%A9gal." target="_blank" rel="noopener">WhatsApp · +221 78 175 23 23</a>
+          <a data-edit="diaspora.cta-band.5" class="btn btn-line" href="ventes-directes.html">Parcourir les biens</a>
         </div>
       </div>
     </div>
@@ -310,8 +311,8 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="f-brand">
-        <img src="assets/logo-reva.png" alt="REVA Immobilier" />
-        <p>Filiale d'Habiter.Biz, premier réseau sénégalais de l'immobilier. Spécialiste exclusif de la vente de biens au Sénégal et à l'international.</p>
+        <img src="assets/logo-reva.svg" alt="REVA Immobilier" width="90" height="54" />
+        <p data-edit="footer.1">Filiale d'Habiter.Biz, premier réseau sénégalais de l'immobilier. Spécialiste exclusif de la vente de biens au Sénégal et à l'international.</p>
         <div class="socials">
           <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.2V10H7v4h3v6h4v-6h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg></a>
           <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7.5A4.5 4.5 0 1 0 16.5 12 4.5 4.5 0 0 0 12 7.5zm0 7.4A2.9 2.9 0 1 1 14.9 12 2.9 2.9 0 0 1 12 14.9zM17 6a1 1 0 1 0 1 1 1 1 0 0 0-1-1zm4 2.2A5.6 5.6 0 0 0 15.8 3H8.2A5.6 5.6 0 0 0 3 8.2v7.6A5.6 5.6 0 0 0 8.2 21h7.6a5.6 5.6 0 0 0 5.2-5.2zM19.3 15.8a3.6 3.6 0 0 1-3.5 3.5H8.2a3.6 3.6 0 0 1-3.5-3.5V8.2a3.6 3.6 0 0 1 3.5-3.5h7.6a3.6 3.6 0 0 1 3.5 3.5z"/></svg></a>
@@ -320,7 +321,7 @@
         </div>
       </div>
       <div>
-        <h4>Navigation</h4>
+        <h4 data-edit="footer.2">Navigation</h4>
         <ul>
           <li><a href="index.html">Accueil</a></li>
           <li><a href="vendez.html">Vendez</a></li>
@@ -331,7 +332,7 @@
         </ul>
       </div>
       <div>
-        <h4>Achetez</h4>
+        <h4 data-edit="footer.3">Achetez</h4>
         <ul>
           <li><a href="ventes-directes.html">Ventes directes</a></li>
           <li><a href="biens-en-vefa.html">Biens en VEFA</a></li>
@@ -341,25 +342,31 @@
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h4 data-edit="footer.4">Contact</h4>
         <ul class="f-contact">
-          <li>Fann Résidence, Immeuble Nelly,<br/>2ème étage, Dakar</li>
-          <li><a href="tel:+221338212082">+221 33 821 20 82</a></li>
-          <li><a href="tel:+221781752323">+221 78 175 23 23</a></li>
-          <li><a href="mailto:info@reva.sn">info@reva.sn</a></li>
+          <li data-edit="footer.5">Fann Résidence, Immeuble Nelly,<br/>2ème étage, Dakar</li>
+          <li><a data-edit="footer.6" href="tel:+221338212082">+221 33 821 20 82</a></li>
+          <li><a data-edit="footer.7" href="tel:+221781752323">+221 78 175 23 23</a></li>
+          <li><a data-edit="footer.8" href="mailto:info@reva.sn">info@reva.sn</a></li>
         </ul>
         <a href="vendez.html#estimation" class="btn btn-gold">Estimer mon bien</a>
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© 2026 REVA Immobilier — Filiale Habiter.Biz. Tous droits réservés.</span>
+      <span data-edit="footer.9">© 2026 REVA Immobilier — Filiale Habiter.Biz. Tous droits réservés.</span>
       <span><a href="#">Mentions légales</a> · <a href="#">Confidentialité</a> · <a href="#">CGV</a></span>
     </div>
   </footer>
 
+  <!-- ============ WHATSAPP ============ -->
+  <a class="wa-fab" href="https://wa.me/221781752323?text=Bonjour%20REVA%2C%20je%20vous%20contacte%20depuis%20votre%20site." target="_blank" rel="noopener" aria-label="Écrire à REVA sur WhatsApp (+221 78 175 23 23)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+  </a>
+
   <div class="toast" id="toast" role="status"></div>
 
-  <script type="module" src="pages.js?v=20261125b"></script>
+  <script type="module" src="pages.js?v=20261206g"></script>
   <script src="menu.js?v=20261125b" defer></script>
+  <script type="module" src="site-texts.js?v=20261206g"></script>
 </body>
 </html>

@@ -532,3 +532,42 @@
   .k-total { font-size: 11.5px; padding: 10px 16px; }
   .p-sky-l span:nth-child(2) { display: none; }
 }
+
+/* =====================================================================
+   CARTE DIASPORA v2 — les pays (drapeaux) convergent vers le Sénégal
+   ===================================================================== */
+.d-hero { background: radial-gradient(45% 40% at 50% 88%, rgba(200,167,106,.16), transparent 70%), linear-gradient(180deg, #081b1d 0%, #0a2326 60%, #0c2a2c 100%); }
+.d-map { width: min(1180px, 96vw); margin: 30px auto 0; aspect-ratio: 1000 / 560; }
+.d-arc { stroke: #c8a76a; stroke-opacity: .7; stroke-width: 1.3; stroke-dasharray: 5 7; stroke-linecap: round; animation: dash 1.4s linear infinite; }
+.d-dot { fill: #f3dfb0; filter: drop-shadow(0 0 4px #e3c992) drop-shadow(0 0 10px rgba(227,201,146,.8)); }
+.d-pt { fill: #e3c992; }
+.d-pt.home { fill: #f3dfb0; filter: drop-shadow(0 0 8px #e3c992); }
+.flag { display: inline-block; flex: none; width: 24px; height: 16px; border-radius: 2px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.25), 0 4px 10px rgba(0,0,0,.4); line-height: 0; }
+.d-map .flag svg, .flag svg { position: static; inset: auto; width: 100%; height: 100%; display: block; overflow: hidden; }
+.d-pin.cty { translate: -50% 0; }
+.d-lab { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 8px; row-gap: 2px; white-space: nowrap;
+  opacity: 0; animation: pop .8s var(--ease) forwards; }
+.d-lab span { font-family: var(--serif); font-size: 15px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: #e3c992; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+.d-lab b { grid-column: 2; font-weight: 500; font-size: 11px; letter-spacing: .08em; color: #9fb0ac; font-variant-numeric: tabular-nums; }
+.d-pin.home { translate: -50% 0; }
+.d-home { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); text-align: center; white-space: nowrap; opacity: 0; animation: pop 1s .3s var(--ease) forwards; }
+.d-home .flag { width: 42px; height: 28px; vertical-align: middle; margin-right: 14px; translate: 0 -6px; }
+.d-home strong { font-family: var(--serif); font-weight: 500; font-size: clamp(34px, 4.6vw, 62px); letter-spacing: .14em; text-transform: uppercase; color: #f3dfb0; line-height: 1;
+  text-shadow: 0 0 30px rgba(227,201,146,.35); }
+.d-home p { margin-top: 10px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #9fb0ac; }
+.d-home p b { color: var(--white); font-weight: 500; font-size: 14px; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.d-home p span { color: #e3c992; }
+.d-hero { padding-bottom: 150px; }
+@media (max-width: 760px) {
+  .d-hero { padding-bottom: 110px; }
+  .d-map { width: 100vw; margin-top: 10px; }
+  .d-lab { grid-template-columns: auto; justify-items: center; bottom: 9px; row-gap: 3px; }
+  .d-lab .flag { width: 20px; height: 13px; }
+  .d-lab span { font-size: 9.5px; letter-spacing: .08em; }
+  .d-lab b { grid-column: 1; font-size: 9px; }
+  .d-home { top: 16px; }
+  .d-home .flag { width: 30px; height: 20px; margin-right: 10px; translate: 0 -4px; }
+  .d-home strong { font-size: 30px; }
+  .d-home p { font-size: 9.5px; margin-top: 8px; }
+  .d-home p b { font-size: 12px; }
+}
