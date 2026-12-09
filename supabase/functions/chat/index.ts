@@ -6,17 +6,19 @@
 //
 // Secrets / variables (Supabase > Edge Functions > Secrets) :
 //   GEMINI_API_KEY   (obligatoire) clé créée sur aistudio.google.com
-//   GEMINI_MODEL     (facultatif)  défaut : gemini-2.5-flash
+//   GEMINI_MODEL     (facultatif)  défaut : gemini-3.5-flash-lite (avec modèles de secours)
 //   ALLOWED_ORIGINS  (facultatif)  sites autorisés, séparés par des virgules
 // SUPABASE_URL et SUPABASE_ANON_KEY sont fournis automatiquement par Supabase.
 // =====================================================================
 
 const GEMINI_KEY = Deno.env.get("GEMINI_API_KEY") ?? "";
-const MODEL = Deno.env.get("GEMINI_MODEL") ?? "gemini-2.5-flash";
+// modèle choisi (secret GEMINI_MODEL), puis modèles de secours si Google ne le reconnaît pas
+const MODELS = [...new Set([Deno.env.get("GEMINI_MODEL") ?? "", "gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-flash-latest", "gemini-2.5-flash"].filter(Boolean))];
+let workingModel = "";
 const SB_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const SB_KEY = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
 const ORIGINS = (Deno.env.get("ALLOWED_ORIGINS") ??
-  "https://mamita02.github.io,https://reva.sn,https://www.reva.sn,http://localhost:8765,http://127.0.0.1:8765")
+  "https://mamita02.github.io,https://reva.sn,https://www.reva.sn")
   .split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean);
 
 const MAX_MSG = 600;        // caractères max par message du visiteur
@@ -117,19 +119,37 @@ function cors(origin: string) {
 const json = (body: unknown, status: number, origin: string) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors(origin), "Content-Type": "application/json" } });
 
-async function gemini(system: string, contents: unknown[], thinkingOff = true): Promise<Response> {
-  const generationConfig: Record<string, unknown> = { temperature: 0.4, maxOutputTokens: 1024 };
-  if (thinkingOff) generationConfig.thinkingConfig = { thinkingBudget: 0 };
-  return await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
+// message d'erreur de Google, lisible (ne contient jamais la clé)
+function errMsg(t: string): string {
+  try { const e = JSON.parse(t).error; return `${e.status ?? ""} ${e.message ?? ""}`.trim().slice(0, 300); } catch { return t.slice(0, 300); }
+}
+
+// Variantes de requête, de la plus complète à la plus simple : les réglages acceptés changent
+// selon les générations de modèles (ex. « thinking »). Sur une erreur 400, on passe à la suivante.
+const VARIANTS = ["budget0", "levelLow", "plain", "noConfig", "inlineSystem"] as const;
+type Variant = typeof VARIANTS[number];
+const workingVariant = new Map<string, number>();
+
+async function gemini(model: string, system: string, contents: { role: string; parts: { text: string }[] }[], v: Variant): Promise<Response> {
+  const body: Record<string, unknown> = { contents };
+  if (v === "inlineSystem") {
+    // consignes placées dans le premier message plutôt que dans systemInstruction
+    body.contents = contents.map((c, i) => i === 0 ? { role: c.role, parts: [{ text: `${system}\n\n---\nQuestion du visiteur :\n${c.parts[0].text}` }] } : c);
+  } else body.systemInstruction = { parts: [{ text: system }] };
+  if (v === "budget0") body.generationConfig = { temperature: 0.4, maxOutputTokens: 1024, thinkingConfig: { thinkingBudget: 0 } };
+  if (v === "levelLow") body.generationConfig = { maxOutputTokens: 2048, thinkingConfig: { thinkingLevel: "low" } };
+  if (v === "plain") body.generationConfig = { maxOutputTokens: 2048 };
+  return await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY },
-    body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents, generationConfig }),
+    body: JSON.stringify(body),
   });
 }
 
 Deno.serve(async (req) => {
   const origin = (req.headers.get("origin") ?? "").replace(/\/$/, "");
-  const allowed = ORIGINS.includes(origin);
+  // site public autorisé, ou tests en local (localhost / 127.0.0.1, n'importe quel port)
+  const allowed = ORIGINS.includes(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
   if (req.method === "OPTIONS") return new Response(null, { status: allowed ? 204 : 403, headers: cors(allowed ? origin : "") });
   if (!allowed) return json({ error: "origine non autorisée" }, 403, "");
   if (req.method !== "POST") return json({ error: "méthode" }, 405, origin);
@@ -153,16 +173,50 @@ Deno.serve(async (req) => {
   const system = `${CONSIGNES}\n\nINFOS AGENCE :\n${AGENCE}\n\nPage consultée par le visiteur : ${page || "inconnue"}\n\nCATALOGUE (biens publiés, une ligne par bien) :\n${cat}`;
 
   try {
-    let r = await gemini(system, msgs, true);
-    if (r.status === 400) { // modèle qui ne gère pas le réglage « thinking » : on réessaie sans
-      const t = await r.text();
-      if (/thinking/i.test(t)) r = await gemini(system, msgs, false);
-      else { console.error("Gemini 400", t); return json({ error: "gemini" }, 502, origin); }
+    // essaie le modèle qui a marché la dernière fois, sinon la liste dans l'ordre
+    const order = workingModel ? [workingModel, ...MODELS.filter((m) => m !== workingModel)] : MODELS;
+    let r: Response | null = null;
+    let detail = "", used = "";
+    const tried: string[] = [];
+    let busy = false;
+    r = null;
+    for (const model of order) {
+      used = model;
+      const start = workingVariant.get(model) ?? 0;
+      for (let i = start; i < VARIANTS.length; i++) {
+        // Google surchargé (503/500) : on patiente un peu et on réessaie, 2 fois maximum
+        for (let attempt = 0; ; attempt++) {
+          r = await gemini(model, system, msgs, VARIANTS[i]);
+          if ((r.status !== 503 && r.status !== 500) || attempt >= 2) break;
+          await r.body?.cancel();
+          console.warn("Gemini", model, r.status, "surchargé → nouvel essai");
+          await new Promise((ok) => setTimeout(ok, 1200 * (attempt + 1)));
+        }
+        if (r.status !== 400) { if (r.ok) workingVariant.set(model, i); break; }
+        detail = `400 ${errMsg(await r.text())}`;
+        tried.push(`${model}/${VARIANTS[i]}: ${detail}`);
+        console.warn("Gemini", model, VARIANTS[i], detail, "→ variante suivante");
+        r = null;
+      }
+      if (!r) { console.error("Gemini", model, "aucune variante acceptée", detail); continue; } // modèle suivant
+      if (r.status === 503 || r.status === 500) { // toujours surchargé : on tente le modèle suivant
+        busy = true; tried.push(`${model}: ${r.status} surchargé`); await r.body?.cancel(); r = null; continue;
+      }
+      if (r.status === 404) { tried.push(`${model}: 404 introuvable`); console.error("Gemini", `404 modèle ${model} introuvable`); if (!detail) detail = `404 modèle ${model} introuvable`; r = null; continue; }
+      break;
     }
+    const BUSY = "Notre assistant est très sollicité en ce moment 🙏 Réessayez dans quelques instants, ou écrivez directement à un conseiller sur WhatsApp au +221 78 175 23 23.";
+    if (!r && busy) return json({ error: "surcharge", reply: BUSY, tried }, 503, origin);
+    if (!r) return json({ error: "gemini", detail, tried }, 502, origin);
     if (r.status === 429) return json({ error: "quota", reply: "Notre assistant est très sollicité en ce moment. Un conseiller peut vous répondre directement sur WhatsApp au +221 78 175 23 23." }, 429, origin);
-    if (!r.ok) { console.error("Gemini", r.status, await r.text()); return json({ error: "gemini" }, 502, origin); }
+    if (!r.ok) {
+      detail = `${r.status} ${errMsg(await r.text())}`;
+      console.error("Gemini", detail);
+      return json({ error: "gemini", detail }, 502, origin);
+    }
+    workingModel = used;
     const data = await r.json();
-    const reply = (data?.candidates?.[0]?.content?.parts ?? []).map((p: { text?: string }) => p.text ?? "").join("").trim();
+    const reply = (data?.candidates?.[0]?.content?.parts ?? []).filter((p: { thought?: boolean }) => !p.thought).map((p: { text?: string }) => p.text ?? "").join("").trim();
     if (!reply) return json({ error: "vide", reply: "Je n'ai pas pu formuler de réponse. Pouvez-vous reformuler votre question ?" }, 200, origin);
     return json({ reply }, 200, origin);
   } catch (e) {

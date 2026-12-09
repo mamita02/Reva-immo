@@ -5,6 +5,7 @@
    Si JavaScript ne charge pas, la bulle WhatsApp d'origine (.wa-fab) reste affichée.
    ===================================================================== */
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './supabase-config.js?v=20261207a';
+import { localAnswer } from './chatbot-local.js?v=20261209a';
 
 const CHAT_URL = SUPABASE_URL ? `${SUPABASE_URL}/functions/v1/chat` : '';
 const STORE_KEY = 'reva-chat-v1';
@@ -49,7 +50,7 @@ function renderText(text, map) {
     return b ? `<b>${esc(b.titre)}</b>` : `réf. ${ref}`;
   });
   s = s.replace(/\[([^\]]{1,80})\]\(([^)\s]{1,120})\)/g, (m, label, url) => {
-    const ok = /^[a-z0-9-]+\.html(#[\w-]+)?$/i.test(url) || /^https:\/\/wa\.me\/\d+/.test(url);
+    const ok = /^[a-z0-9-]+\.html(\?[\w%=|.&+-]*)?(#[\w-]+)?$/i.test(url) || /^https:\/\/wa\.me\/\d+/.test(url);
     return ok ? `<a href="${url}"${url.startsWith('https') ? ' target="_blank" rel="noopener"' : ''}>${label}</a>` : label;
   });
   s = s.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
@@ -121,6 +122,7 @@ function init() {
   try { history = JSON.parse(sessionStorage.getItem(STORE_KEY) || '[]'); } catch { history = []; }
   const save = () => { try { sessionStorage.setItem(STORE_KEY, JSON.stringify(history.slice(-30))); } catch {} };
   let busy = false;
+  let aiPauseUntil = 0;
 
   const scroll = () => requestAnimationFrame(() => { log.scrollTop = log.scrollHeight; });
 
@@ -165,9 +167,18 @@ function init() {
     addUser(text);
     history.push({ role: 'user', text }); save();
     typing(true);
+    // réponse de secours, sans IA (catalogue + questions fréquentes)
+    const local = async (why) => {
+      console.info('Assistant REVA : réponse de secours (' + why + ')');
+      const a = localAnswer(text, await biens());
+      typing(false);
+      history.push({ role: 'assistant', text: a.text }); save();
+      await addBot(a.text, { chips: a.chips, extra: a.wa ? fallback('') : '' });
+    };
     try {
-      if (!CHAT_URL) throw new Error('non configuré');
-      const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 30000);
+      if (!CHAT_URL) return await local('IA non configurée');
+      if (Date.now() < aiPauseUntil) return await local('IA en pause après une surcharge');
+      const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 45000);
       const r = await fetch(CHAT_URL, {
         method: 'POST', signal: ctrl.signal,
         headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY },
@@ -175,16 +186,18 @@ function init() {
       });
       clearTimeout(t);
       const data = await r.json().catch(() => ({}));
-      typing(false);
-      if (data.reply) {
+      if (data.tried) console.warn('Assistant REVA — essais Gemini :\n' + data.tried.join('\n'));
+      if (r.ok && data.reply) {
+        typing(false);
         history.push({ role: 'assistant', text: data.reply }); save();
-        await addBot(data.reply, r.ok ? {} : { extra: fallback('') });
-      } else throw new Error(data.error || `HTTP ${r.status}`);
+        await addBot(data.reply);
+        return;
+      }
+      if (r.status === 429 || r.status === 503) aiPauseUntil = Date.now() + 60000; // on laisse souffler Google 1 min
+      await local(`${data.error || 'HTTP ' + r.status}${data.detail ? ' — ' + data.detail : ''}`);
     } catch (e) {
-      console.warn('Assistant REVA indisponible :', e);
-      typing(false);
-      history.pop(); save(); // la question pourra être reposée
-      await addBot("Désolé, l'assistant est momentanément indisponible.", { extra: fallback('Un conseiller peut vous répondre directement :') });
+      aiPauseUntil = Date.now() + 30000;
+      await local(String(e));
     } finally {
       busy = false; sendBtn.disabled = false;
     }

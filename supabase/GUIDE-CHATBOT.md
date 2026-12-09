@@ -61,8 +61,8 @@ Si le message « l'assistant est momentanément indisponible » s'affiche :
 
 | Secret | Valeur par défaut | À quoi ça sert |
 |---|---|---|
-| `GEMINI_MODEL` | `gemini-2.5-flash` | Changer de modèle Gemini (ex. un modèle plus récent proposé par AI Studio) |
-| `ALLOWED_ORIGINS` | `https://mamita02.github.io,https://reva.sn,https://www.reva.sn,http://localhost:8765` | Adresses autorisées à utiliser l'assistant. **À compléter si le site change de domaine.** |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Changer de modèle Gemini (ex. un modèle plus récent proposé par AI Studio) |
+| `ALLOWED_ORIGINS` | `https://mamita02.github.io,https://reva.sn,https://www.reva.sn` (+ localhost, tous ports, pour les tests) | Adresses autorisées à utiliser l'assistant. **À compléter si le site change de domaine.** |
 
 ## Bon à savoir
 
@@ -77,3 +77,17 @@ Si le message « l'assistant est momentanément indisponible » s'affiche :
   (Edge Functions → chat → Code → coller → Deploy).
 - **Les biens** sont lus automatiquement dans la table `biens` (biens publiés), avec un rafraîchissement
   toutes les 5 minutes : un bien ajouté dans /admin est connu de l'assistant sans rien faire.
+
+## Assistant de secours (sans IA)
+
+Quand Gemini est surchargé (erreur 503), a atteint son quota (429) ou ne répond pas, le site répond
+**tout seul**, sans Google ni Supabase, grâce à `chatbot-local.js` :
+
+- **recherche de biens** : type (appartement, villa, terrain, studio…), quartier, budget (en F CFA ou en €),
+  nombre de chambres (« F4 », « 3 chambres »), VEFA / sur plan → fiches des biens + lien vers le catalogue filtré ;
+- **questions fréquentes** : diaspora, financement, achat à plusieurs, vendre son bien, titre foncier / notaire,
+  visite, adresse et contact ;
+- WhatsApp n'est proposé qu'en dernier recours (demande non comprise, aucun bien trouvé, organiser une visite).
+
+Après une surcharge, l'IA est mise en pause 1 minute (le secours répond directement, sans attente),
+puis le site réessaie Gemini. Les réponses de secours se modifient dans `chatbot-local.js` (bloc `FAQ`).
