@@ -571,3 +571,45 @@
   .d-home p { font-size: 9.5px; margin-top: 8px; }
   .d-home p b { font-size: 12px; }
 }
+
+/* VENDEZ — Illustrations des avantages */
+
+.perks .perk {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.perks .perk img.perk-illustration {
+  display: block;
+  width: 90px !important;
+  height: 90px !important;
+  max-width: 90px !important;
+  max-height: 90px !important;
+  min-width: 0;
+  flex: 0 0 90px;
+  object-fit: contain;
+  background: transparent;
+  border: none;
+  mix-blend-mode: multiply;
+}
+
+.perks .perk > div {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  .perks .perk {
+    gap: 15px;
+  }
+
+  .perks .perk img.perk-illustration {
+    width: 70px !important;
+    height: 70px !important;
+    max-width: 70px !important;
+    max-height: 70px !important;
+    flex: 0 0 70px;
+  }
+}

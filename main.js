@@ -281,16 +281,16 @@ function setupSearch() {
 /* ---------- Financement : liste éditoriale + grande photo en arche ---------- */
 const FIN = {
   pret: { page: 'pret-immobilier.html', label: 'Découvrir le prêt immobilier', rows: [
-    { t: 'Simuler ma mensualité', d: 'Prix, apport, taux et durée : votre mensualité calculée en direct.', tag: 'Simulateur', img: 'assets/biens/25527-1.webp', href: 'pret-immobilier.html#simulateur' },
-    { t: 'Connaître ma capacité d’emprunt', d: 'À partir de vos revenus, le budget d’achat à viser.', tag: 'Simulateur', img: 'assets/biens/25608-1.webp', href: 'pret-immobilier.html#simulateur' },
-    { t: 'Un dossier bien monté', d: 'Nous réunissons les pièces et présentons un dossier complet à la banque.', tag: 'Accompagnement', img: 'assets/biens/25429-1.webp', href: 'pret-immobilier.html' },
-    { t: 'Résidents et diaspora', d: 'Salarié, entrepreneur ou Sénégalais de l’extérieur : un dossier adapté.', tag: 'Dakar & étranger', img: 'assets/biens/25562-2.webp', href: 'pret-immobilier.html' },
+    { t: 'Simuler ma mensualité', d: 'Prix, apport, taux et durée : votre mensualité calculée en direct.', tag: 'Simulateur', img: 'assets/financement/Simuler_ma_ mensualité.png', href: 'pret-immobilier.html#simulateur' },
+    { t: 'Connaître ma capacité d’emprunt', d: 'À partir de vos revenus, le budget d’achat à viser.', tag: 'Simulateur', img: 'assets/financement/Capacité_demprunt.png', href: 'pret-immobilier.html#simulateur' },
+    { t: 'Un dossier bien monté', d: 'Nous réunissons les pièces et présentons un dossier complet à la banque.', tag: 'Accompagnement', img: 'assets/financement/Un_dossier_bien_ monté.png', href: 'pret-immobilier.html' },
+    { t: 'Résidents et diaspora', d: 'Salarié, entrepreneur ou Sénégalais de l’extérieur : un dossier adapté.', tag: 'Dakar & étranger', img: 'assets/financement/Résidents_et_diaspora.png', href: 'pret-immobilier.html' },
   ] },
   cofi: { page: 'co-financement.html', label: 'Découvrir le co-financement', rows: [
-    { t: 'L’achat en indivision', d: 'Chacun devient propriétaire d’une part du bien, à hauteur de son apport.', tag: 'Le plus simple', img: 'assets/biens/25619-1.webp', href: 'co-financement.html' },
-    { t: 'La société civile immobilière', d: 'Une société achète le bien ; chaque co-acquéreur détient des parts.', tag: 'Le plus encadré', img: 'assets/biens/24905-1.webp', href: 'co-financement.html' },
-    { t: 'Apports + prêt bancaire', d: 'Les proches réunissent l’apport, un co-acquéreur emprunte le reste.', tag: 'Le plus souple', img: 'assets/biens/25506-1.webp', href: 'co-financement.html' },
-    { t: 'Simuler la répartition', d: 'Qui met combien, qui possède quoi : la part de chacun calculée.', tag: 'Simulateur', img: 'assets/biens/25110-1.webp', href: 'co-financement.html#repartition' },
+    { t: 'L’achat en indivision', d: 'Chacun devient propriétaire d’une part du bien, à hauteur de son apport.', tag: 'Le plus simple', img: 'assets/financement/Achat_en_ indivision.png', href: 'co-financement.html' },
+    { t: 'La société civile immobilière', d: 'Une société achète le bien ; chaque co-acquéreur détient des parts.', tag: 'Le plus encadré', img: 'assets/financement/Société_civile_ immobilière.png', href: 'co-financement.html' },
+    { t: 'Apports + prêt bancaire', d: 'Les proches réunissent l’apport, un co-acquéreur emprunte le reste.', tag: 'Le plus souple', img: 'assets/financement/Apports_et_prêt bancaire.png', href: 'co-financement.html' },
+    { t: 'Simuler la répartition', d: 'Qui met combien, qui possède quoi : la part de chacun calculée.', tag: 'Simulateur', img: 'assets/financement/Simulation_de_la_répartition.png', href: 'co-financement.html#repartition' },
   ] },
 };
 function buildFinance() {

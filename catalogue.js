@@ -195,72 +195,251 @@ function sorted(list) {
 /* =====================================================================
    HERO
    ===================================================================== */
+
 function buildHero() {
   const col = $('#collage');
+
   if (col) {
-    // photos du hero : assets/hero/<page>-1.webp, -2.webp, -3.webp (remplaçables librement)
-    col.innerHTML = CONF.hero.map((id, i) => {
-      const b = byId.get(id);
-      return `<figure class="f${i + 1}" data-depth="${[18, 10, 26][i]}"${b ? ` data-open="${b.id}" style="cursor:pointer"` : ''}><img src="assets/hero/${CAT}-${i + 1}.webp" alt="${esc(b?.titre || 'REVA Immobilier')}" ${i ? '' : 'fetchpriority="high"'} /></figure>`;
-    }).join('');
-    const f = byId.get(CONF.feature) || ALL.find((b) => b.prix);
-    if (f) {
-      col.insertAdjacentHTML('beforeend', `<div class="float-card" data-open="${f.id}" role="button" tabindex="0"><small>À la une</small><b>${esc(f.titre)}</b><span>${f.prix ? fmt(f.prix) + ' F CFA' : f.prixM2 ? 'dès ' + fmt(f.prixM2) + ' F CFA / m²' : 'Prix sur demande'}</span></div>`);
+
+    // VENDEZ DIRECTES : images illustratives
+    if (CAT === 'ventes') {
+
+      const photos = [
+        {
+          src: 'assets/hero/ventes1.webp',
+          alt: 'Illustration d’un immeuble résidentiel'
+        },
+        {
+          src: 'assets/hero/ventes2.webp',
+          alt: 'Illustration d’une villa avec piscine'
+        },
+        {
+          src: 'assets/hero/ventes3.webp',
+          alt: 'Illustration d’un intérieur d’appartement'
+        }
+      ];
+
+      col.innerHTML = photos.map((photo, i) => `
+        <figure class="f${i + 1}"
+                data-depth="${[18, 10, 26][i]}">
+          <img
+            src="${photo.src}"
+            alt="${photo.alt}"
+            ${i === 0 ? 'fetchpriority="high"' : ''}
+          />
+        </figure>
+      `).join('');
+
+      col.insertAdjacentHTML('beforeend', `
+        <div class="float-card">
+          <small>REVA Immobilier</small>
+          <b>Appartements, villas et studios</b>
+          <span>Visuels d’illustration</span>
+        </div>
+      `);
+
+    } else {
+
+      // VEFA et terrains : fonctionnement original
+      col.innerHTML = CONF.hero.map((id, i) => {
+        const b = byId.get(id);
+
+        return `
+          <figure
+            class="f${i + 1}"
+            data-depth="${[18, 10, 26][i]}"
+            ${b ? `data-open="${b.id}" style="cursor:pointer"` : ''}
+          >
+            <img
+              src="assets/hero/${CAT}-${i + 1}.webp"
+              alt="${esc(b?.titre || 'REVA Immobilier')}"
+              ${i ? '' : 'fetchpriority="high"'}
+            />
+          </figure>
+        `;
+      }).join('');
+
+      const f = byId.get(CONF.feature) ||
+                ALL.find((b) => b.prix);
+
+      if (f) {
+        col.insertAdjacentHTML('beforeend', `
+          <div class="float-card"
+               data-open="${f.id}"
+               role="button"
+               tabindex="0">
+            <small>À la une</small>
+            <b>${esc(f.titre)}</b>
+            <span>
+              ${f.prix
+                ? fmt(f.prix) + ' F CFA'
+                : f.prixM2
+                  ? 'dès ' + fmt(f.prixM2) + ' F CFA / m²'
+                  : 'Prix sur demande'}
+            </span>
+          </div>
+        `);
+      }
     }
-    // léger effet de profondeur au mouvement de la souris
+
+    // Effet de profondeur au mouvement de la souris
     const hero = $('.c-hero');
+
     hero.addEventListener('pointermove', (e) => {
       if (e.pointerType !== 'mouse') return;
+
       const r = hero.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      $$('figure', col).forEach((fg) => { const d = +fg.dataset.depth; fg.style.transform = `translate3d(${-x * d}px, ${-y * d}px, 0) rotateY(${x * 4}deg) rotateX(${-y * 4}deg)`; });
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+
+      $$('figure', col).forEach((fg) => {
+        const d = +fg.dataset.depth;
+
+        fg.style.transform =
+          `translate3d(${-x * d}px, ${-y * d}px, 0)
+           rotateY(${x * 4}deg)
+           rotateX(${-y * 4}deg)`;
+      });
     });
-    hero.addEventListener('pointerleave', () => $$('figure', col).forEach((fg) => (fg.style.transform = '')));
+
+    hero.addEventListener('pointerleave', () => {
+      $$('figure', col).forEach((fg) => {
+        fg.style.transform = '';
+      });
+    });
   }
 
-  // chiffres
-  const quartiers = new Set(ALL.map((b) => b.quartier));
-  const prices = ALL.filter((b) => b.prix && b.statut !== 'Vendu').map((b) => b.prix);
+  // Chiffres du catalogue
+  const quartiers = new Set(
+    ALL.map((b) => b.quartier)
+  );
+
+  const prices = ALL.filter(
+    (b) => b.prix && b.statut !== 'Vendu'
+  ).map((b) => b.prix);
+
   const stats = {
-    count: ALL.filter((b) => b.statut !== 'Vendu').length,
+    count: ALL.filter(
+      (b) => b.statut !== 'Vendu'
+    ).length,
+
     quartiers: quartiers.size,
-    min: prices.length ? short(Math.min(...prices)) : '—',
-    chantier: ALL.filter((b) => b.etape === 'En construction').length,
-    surface: ALL.reduce((s, b) => s + (b.surface || 0), 0),
+
+    min: prices.length
+      ? short(Math.min(...prices))
+      : '—',
+
+    chantier: ALL.filter(
+      (b) => b.etape === 'En construction'
+    ).length,
+
+    surface: ALL.reduce(
+      (s, b) => s + (b.surface || 0), 0
+    ),
   };
+
   $$('[data-stat]').forEach((el) => {
     const k = el.dataset.stat;
     const v = stats[k];
-    if (typeof v === 'number') countUp(el, v, k === 'surface' ? (n) => (n >= 10000 ? `${+(n / 10000).toFixed(1)} ha` : `${fmt(n)} m²`) : fmt);
-    else el.textContent = v;
+
+    if (typeof v === 'number') {
+      countUp(
+        el,
+        v,
+        k === 'surface'
+          ? (n) => n >= 10000
+            ? `${+(n / 10000).toFixed(1)} ha`
+            : `${fmt(n)} m²`
+          : fmt
+      );
+    } else {
+      el.textContent = v;
+    }
   });
 
-  // étapes VEFA
+  // Étapes VEFA
   $$('.steps-pills [data-etape]').forEach((btn) => {
-    const n = ALL.filter((b) => b.etape === btn.dataset.etape).length;
+
+    const n = ALL.filter(
+      (b) => b.etape === btn.dataset.etape
+    ).length;
+
     btn.querySelector('b').textContent = n;
-    btn.addEventListener('click', () => { resetState(); S.etapes.add(btn.dataset.etape); applyState(); scrollToShop(); });
+
+    btn.addEventListener('click', () => {
+      resetState();
+      S.etapes.add(btn.dataset.etape);
+      applyState();
+      scrollToShop();
+    });
   });
 
-  // recherche rapide
+  // Recherche rapide
   const qf = $('#quick');
+
   if (qf) {
-    const types = [...new Set(ALL.map((b) => b.type))];
-    qf.type.innerHTML = '<option value="">Tous les types</option>' + types.map((t) => `<option>${esc(t)}</option>`).join('');
-    qf.budget.innerHTML = '<option value="">Sans limite</option>' + PRICE_STEPS.slice(1, -1).filter((p) => prices.some((x) => x <= p) && p <= Math.max(...prices, 0) * 1.5).map((p) => `<option value="${PRICE_STEPS.indexOf(p)}">Jusqu'à ${short(p)} F CFA</option>`).join('');
-    $('#quick-list').innerHTML = [...quartiers].sort().map((q) => `<option value="${esc(q)}">`).join('');
+
+    const types = [...new Set(
+      ALL.map((b) => b.type)
+    )];
+
+    qf.type.innerHTML =
+      '<option value="">Tous les types</option>' +
+      types.map(
+        (t) => `<option>${esc(t)}</option>`
+      ).join('');
+
+    qf.budget.innerHTML =
+      '<option value="">Sans limite</option>' +
+      PRICE_STEPS.slice(1, -1)
+        .filter(
+          (p) =>
+            prices.some((x) => x <= p) &&
+            p <= Math.max(...prices, 0) * 1.5
+        )
+        .map(
+          (p) =>
+            `<option value="${PRICE_STEPS.indexOf(p)}">
+              Jusqu'à ${short(p)} F CFA
+            </option>`
+        ).join('');
+
+    $('#quick-list').innerHTML =
+      [...quartiers].sort().map(
+        (q) => `<option value="${esc(q)}"></option>`
+      ).join('');
+
     qf.addEventListener('submit', (e) => {
       e.preventDefault();
+
       resetState();
+
       const txt = qf.q.value.trim();
-      const exact = [...quartiers].find((q) => fold(q) === fold(txt));
-      if (exact) S.quartiers.add(exact); else S.q = txt;
-      if (qf.type.value) S.types.add(qf.type.value);
-      if (qf.budget.value) { S.p = [0, +qf.budget.value]; }
-      applyState(); scrollToShop();
+
+      const exact = [...quartiers].find(
+        (q) => fold(q) === fold(txt)
+      );
+
+      if (exact) {
+        S.quartiers.add(exact);
+      } else {
+        S.q = txt;
+      }
+
+      if (qf.type.value) {
+        S.types.add(qf.type.value);
+      }
+
+      if (qf.budget.value) {
+        S.p = [0, +qf.budget.value];
+      }
+
+      applyState();
+      scrollToShop();
     });
   }
 }
+
 function countUp(el, to, f) {
   const t0 = performance.now(), d = 1400;
   const tick = (t) => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = f(Math.round(to * e)); if (k < 1) requestAnimationFrame(tick); };

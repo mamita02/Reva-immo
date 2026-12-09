@@ -25,7 +25,7 @@
     burger.setAttribute('aria-expanded', 'false');
     burger.addEventListener('click', open);
     if (close) close.addEventListener('click', shut);
-    // un lien du menu referme le menu (utile pour les ancres #contact, #studio…)
+    // un lien du menu referme le menu (utile pour les ancres #contact, qui-sommes-nous.html…)
     menu.addEventListener('click', function (e) { if (e.target.closest('a')) shut(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
     // repasse en grand écran : on referme
