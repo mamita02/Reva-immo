@@ -4,13 +4,13 @@
    fiche rapide avec carte Google Maps, favoris, liens partageables.
    ===================================================================== */
 import { BIENS } from './data/store.js?v=20261206g';
-import { MSG_ICON, openAsk } from './demandes.js?v=20261209h';
+import { MSG_ICON, openAsk } from './demandes.js?v=20261209i';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-const PHONE = '221771498250';
+const PHONE = '221781752323';
 const PAGE_SIZE = 12;
 
 /* ---------- configuration par page ---------- */

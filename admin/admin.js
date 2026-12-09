@@ -8,7 +8,7 @@
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../supabase-config.js?v=20261207a';
 import { BIENS as LOCAL } from '../data/biens.js?v=20261206c';
 import { toRows } from '../data/rows.js?v=20261206g';
-import { fromHTML, applyText } from '../site-texts.js?v=20261206g';
+import { fromHTML, applyText } from '../site-texts.js?v=20261209j';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];

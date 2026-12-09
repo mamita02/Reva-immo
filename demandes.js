@@ -1,12 +1,8 @@
-/* =====================================================================
-   « Une question sur ce bien ? » — formulaire de demande d'informations.
-   La demande est enregistrée dans Supabase (table "demandes", visible dans /admin).
-   Si Supabase n'est pas disponible, un e-mail pré-rempli s'ouvre vers l'agence (aucune demande perdue).
-   ===================================================================== */
+/* REVA — Demandes et simulations : stockage Supabase, notification automatique côté serveur. */
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from './supabase-config.js?v=20261207a';
 
 // e-mail de l'agence qui reçoit les demandes (adresse de test pour l'instant)
-export const AGENCY_EMAIL = 'mamefaatu@gmail.com';
+export const AGENCY_EMAIL = 'contact@reva.sn';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nf = new Intl.NumberFormat('fr-FR');
@@ -27,14 +23,6 @@ export async function sendDemande(d) {
   return 'db';
 }
 
-function mailtoOf(d) {
-  const body = [
-    `Bien : ${d.bien_titre} (réf. ${d.bien_ref})`, d.bien_url, '',
-    d.sujets.length ? `Je souhaite savoir : ${d.sujets.join(', ')}` : '', d.message || '', '',
-    `Nom : ${d.nom}`, d.telephone ? `Téléphone : ${d.telephone}` : '', d.email ? `E-mail : ${d.email}` : '', d.contact_pref ? `Préférence de contact : ${d.contact_pref}` : '',
-  ].filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n');
-  return `mailto:${AGENCY_EMAIL}?subject=${encodeURIComponent(`Demande d'information — ${d.bien_titre} (réf. ${d.bien_ref})`)}&body=${encodeURIComponent(body)}`;
-}
 
 let root = null, current = null, lastFocus = null;
 
@@ -87,72 +75,104 @@ function build() {
   root.querySelector('form').addEventListener('submit', submit);
 }
 
-export function openAsk(b, url) {
+export function openAsk(b, url, lead = null) {
+  if (!b && !lead) return;
   if (!root) build();
-  current = { b, url };
-  lastFocus = document.activeElement;
   const f = root.querySelector('form');
+  const btn = f.querySelector('.qa-send');
+  if (btn.disabled) return;
+  current = { b, url, lead };
+  lastFocus = document.activeElement;
+  f.reset();
+  // Ne plus conserver les coordonnées sur un navigateur partagé.
+  try { localStorage.removeItem('reva-contact'); } catch {}
   f.hidden = false;
   root.querySelector('.qa-done').hidden = true;
   f.querySelector('.qa-err').textContent = '';
-  f.querySelectorAll('input[name=sujet]').forEach((c) => (c.checked = false));
-  f.message.value = '';
-  // on garde nom / téléphone / e-mail déjà saisis (plusieurs biens d'affilée)
-  try { const me = JSON.parse(localStorage.getItem('reva-contact') || '{}'); ['nom', 'telephone', 'email'].forEach((k) => { if (!f[k].value && me[k]) f[k].value = me[k]; }); } catch { /* ignoré */ }
-  const price = b.prix ? `${b.lot ? 'dès ' : ''}${nf.format(b.prix)} F CFA` : b.prixM2 ? `dès ${nf.format(b.prixM2)} F CFA / m²` : 'Prix sur demande';
-  root.querySelector('.qa-bien').innerHTML = `${b.imgs?.[0] ? `<img src="${esc(b.imgs[0])}" alt="" />` : ''}<div><small>Réf. ${esc(b.id)} · ${esc(b.quartier || '')}</small><b>${esc(b.titre)}</b><span>${price}</span></div>`;
+  f.querySelectorAll('.bad').forEach(el => el.classList.remove('bad'));
+  const title = root.querySelector('#askTitle');
+  const intro = root.querySelector('.qa-lead');
+  const topics = root.querySelector('.qa-chips');
+  const bien = root.querySelector('.qa-bien');
+  if (lead) {
+    title.innerHTML = 'Transmettre <em>ma simulation.</em>';
+    intro.textContent = 'Vos résultats et vos coordonnées seront transmis à un conseiller REVA.';
+    topics.hidden = true;
+    bien.innerHTML = `<div style="width:100%"><small>REVA — FINANCEMENT</small><b>${esc(lead.type)}</b><span style="white-space:pre-line;max-height:160px;overflow:auto;overflow-wrap:anywhere">${esc(lead.summary)}</span></div>`;
+    f.elements.message.placeholder = 'Informations complémentaires sur votre projet…';
+    btn.innerHTML = MSG_ICON + ' Envoyer ma simulation';
+  } else {
+    title.innerHTML = 'Réserver <em>ce bien.</em>';
+    intro.textContent = 'Un conseiller REVA vous contactera pour confirmer la disponibilité et les modalités de réservation.';
+    topics.hidden = false;
+    const price = b.prix ? `${b.lot ? 'dès ' : ''}${nf.format(b.prix)} F CFA` : b.prixM2 ? `dès ${nf.format(b.prixM2)} F CFA / m²` : 'Prix sur demande';
+    bien.innerHTML = `${b.imgs?.[0] ? `<img src="${esc(b.imgs[0])}" alt="" />` : ''}<div><small>Réf. ${esc(b.id)} · ${esc(b.quartier || '')}</small><b>${esc(b.titre)}</b><span>${price}</span></div>`;
+    f.elements.message.placeholder = 'Précisez votre demande de réservation…';
+    btn.innerHTML = MSG_ICON + ' Envoyer ma demande de réservation';
+  }
   root.hidden = false;
+  root.querySelector('.qa-box').scrollTop = 0;
   document.documentElement.classList.add('qa-lock');
-  setTimeout(() => f.querySelector('input[name=sujet]').focus(), 60);
+  setTimeout(() => { if (!root.hidden) f.elements.nom.focus(); }, 60);
+}
+
+export function openSimulation(type, summary) {
+  openAsk(null, location.href, { type, summary });
 }
 
 function close() {
-  if (!root || root.hidden) return;
+  if (!root || root.hidden || root.querySelector('.qa-send').disabled) return;
   root.hidden = true;
+  root.querySelector('form').reset();
   document.documentElement.classList.remove('qa-lock');
+  current = null;
   lastFocus?.focus?.();
 }
 
 async function submit(e) {
   e.preventDefault();
   const f = e.currentTarget, err = f.querySelector('.qa-err');
-  if (f.site_web.value) return close(); // robot
-  const v = (n) => f[n].value.trim();
+  const btn = f.querySelector('.qa-send');
+  if (btn.disabled || !current) return;
+  if (f.elements.site_web.value) return close();
+  const v = n => f.elements.namedItem(n).value.trim();
+  const { b, url, lead } = current;
+  const message = lead ? [lead.summary, v('message') ? 'Message complémentaire :\n' + v('message') : ''].filter(Boolean).join('\n\n') : v('message') || null;
   const d = {
-    bien_ref: String(current.b.id), bien_titre: current.b.titre, bien_url: current.url,
+    bien_ref: b ? String(b.id) : null,
+    bien_titre: b ? b.titre : null,
+    bien_url: url || null,
     nom: v('nom'), telephone: v('telephone') || null, email: v('email') || null,
     contact_pref: f.querySelector('input[name=pref]:checked')?.value || null,
-    sujets: [
-  'Demande de réservation',
-  ...[...f.querySelectorAll('input[name=sujet]:checked')]
-    .map((c) => c.value)
-],
-    message: v('message') || null,
+    sujets: lead ? [lead.type] : ['Demande de réservation', ...[...f.querySelectorAll('input[name=sujet]:checked')].map(c => c.value)],
+    message, traite: false
   };
-  f.querySelectorAll('.bad').forEach((x) => x.classList.remove('bad'));
-  const bad = (n, m) => { f[n].classList.add('bad'); f[n].focus(); err.textContent = m; };
-  if (d.nom.length < 2) return bad('nom', 'Indiquez votre nom.');
-  if (!d.telephone && !d.email) return bad('telephone', 'Indiquez un téléphone ou un e-mail pour que nous puissions vous répondre.');
-  if (d.telephone && d.telephone.replace(/\D/g, '').length < 8) return bad('telephone', 'Numéro de téléphone incomplet.');
-  if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return bad('email', 'Adresse e-mail invalide.');
+  f.querySelectorAll('.bad').forEach(el => el.classList.remove('bad'));
+  const bad = (n, m) => { const el = f.elements.namedItem(n); el.classList.add('bad'); el.focus(); err.textContent = m; };
+  if (d.nom.length < 2 || d.nom.length > 120) return bad('nom', 'Indiquez votre nom complet.');
+  if (!d.telephone && !d.email) return bad('telephone', 'Indiquez un téléphone ou un e-mail.');
+  if (d.telephone && (d.telephone.replace(/\D/g, '').length < 8 || d.telephone.length > 40)) return bad('telephone', 'Numéro de téléphone invalide.');
+  if (d.email && (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email) || d.email.length > 160)) return bad('email', 'Adresse e-mail invalide.');
+  if (['Appel', 'WhatsApp'].includes(d.contact_pref) && !d.telephone) return bad('telephone', 'Indiquez un téléphone ou choisissez E-mail.');
+  if (d.contact_pref === 'E-mail' && !d.email) return bad('email', 'Indiquez votre adresse e-mail.');
+  if ((d.message || '').length > 3000) return bad('message', 'Votre message est trop long.');
   err.textContent = '';
-  localStorage.setItem('reva-contact', JSON.stringify({ nom: d.nom, telephone: d.telephone || '', email: d.email || '' }));
-  const btn = f.querySelector('.qa-send'), label = btn.innerHTML;
+  const label = btn.innerHTML;
   btn.disabled = true;
-  btn.textContent = 'Envoi…';
-  let viaMail = false;
-  try { await sendDemande(d); } catch (ex) {
-    console.warn('REVA : demande non enregistrée, envoi par e-mail.', ex);
-    viaMail = true;
-    location.href = mailtoOf(d);
+  btn.textContent = 'Transmission en cours…';
+  try {
+    await sendDemande(d);
+    f.hidden = true;
+    f.reset();
+    const done = root.querySelector('.qa-done');
+    done.querySelector('h2').textContent = 'Demande enregistrée';
+    done.querySelector('p').textContent = lead ? 'Merci ! Votre simulation a bien été enregistrée. Un conseiller REVA vous contactera.' : `Merci ! Votre demande de réservation concernant « ${b.titre} » a bien été enregistrée. Un conseiller vous contactera pour la confirmer.`;
+    done.hidden = false;
+    done.querySelector('button').focus();
+  } catch {
+    err.textContent = 'Impossible de confirmer la transmission. Veuillez réessayer ou contacter REVA.';
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = label;
   }
-  btn.disabled = false;
-  btn.innerHTML = label;
-  f.hidden = true;
-  const done = root.querySelector('.qa-done');
-  done.querySelector('p').textContent = viaMail
-    ? 'Votre messagerie s\'est ouverte avec votre demande pré-remplie : il vous reste à cliquer sur « Envoyer ».'
-    : `Merci ${d.nom.split(' ')[0]} ! Un conseiller REVA vous recontacte${d.contact_pref ? ` par ${{ Appel: 'téléphone', WhatsApp: 'WhatsApp', 'E-mail': 'e-mail' }[d.contact_pref]}` : ''} au sujet de « ${current.b.titre} ».`;
-  done.hidden = false;
-  done.querySelector('button').focus();
 }

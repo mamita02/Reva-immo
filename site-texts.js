@@ -31,6 +31,7 @@ export function fromHTML(html) {
 }
 /** applique une valeur à un élément (met aussi à jour le lien tel:/mailto:) */
 export function applyText(el, value) {
+  value = String(value).replace(/(?:\+?221[ \u00a0\u202f.-]*)?(?:77|78)[ \u00a0\u202f.-]*149[ \u00a0\u202f.-]*82[ \u00a0\u202f.-]*50(?!\d)/g, '+221 78 175 23 23'); // REVA mobile historique
   el.innerHTML = toHTML(value);
   if (el.tagName === 'A') {
     const href = el.getAttribute('href') || '';

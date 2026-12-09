@@ -6,10 +6,10 @@
    - Diaspora : convertisseur devise → F CFA relié au catalogue,
                 horloges Dakar / diaspora, sélection de biens, prise de RDV
    Vendez : demandes enregistrées dans Supabase (espace admin).
-   Diaspora : demandes par WhatsApp ou e-mail (inchangé).
+   Toutes les demandes et simulations validées sont enregistrées dans Supabase.
    ===================================================================== */
 import { BIENS } from './data/store.js?v=20261206g';
-import { sendDemande } from './demandes.js';
+import { sendDemande, openSimulation } from './demandes.js?v=20261209i';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -21,8 +21,7 @@ const _short = (n) => (n >= 1e9 ? `${+(n / 1e9).toFixed(2)} Md` : n >= 1e6 ? `${
 const fold = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 const median = (a) => { const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
-const PHONE = '221771498250';
-const MAIL = 'contact@reva.sn';
+const PHONE = '221781752323';
 const PAGE = document.body.dataset.page;
 const ALL = Object.entries(BIENS).flatMap(([cat, list]) => list.map((b) => ({ ...b, cat })));
 const byId = new Map(ALL.map((b) => [b.id, b]));
@@ -30,8 +29,6 @@ const CAT_URL = { ventes: 'ventes-directes.html', vefa: 'biens-en-vefa.html', te
 const PRICE_STEPS = [0, 5e6, 10e6, 20e6, 30e6, 50e6, 75e6, 100e6, 125e6, 150e6, 200e6, 250e6, 300e6, 400e6, 500e6, 750e6, 1e9];
 
 const toast = (msg) => { const t = $('#toast'); if (!t) return; t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600); };
-const openWA = (text) => window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-const mailto = (subject, body) => `mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
 /* =====================================================================
    COMMUN
@@ -141,13 +138,12 @@ function wizard(form, { onStep, onSubmit }) {
   return { show };
 }
 
-const doneScreen = (form, { title, text, mail }) => {
+const doneScreen = (form, { title, text }) => {
   form.innerHTML = `<div class="wiz-done">
     <div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <h3>${title}</h3><p>${text}</p>
     <div class="acts">
       <a class="btn btn-green" href="index.html">Retour à l'accueil</a>
-      <a class="btn btn-outline" href="${mail}">Envoyer aussi par e-mail</a>
     </div></div>`;
 };
 
@@ -244,7 +240,6 @@ function vendez() {
       doneScreen(form, {
         title: 'Demande enregistrée',
         text: `Merci ${esc(demande.nom.split(' ')[0])} ! Votre demande d'estimation a bien été enregistrée. Un conseiller REVA vous contactera pour la suite.`,
-        mail: mailto(`Estimation — ${d.type} à ${d.quartier}`, msg),
       });
 
       // WhatsApp reste facultatif après l'enregistrement.
@@ -444,7 +439,7 @@ function diaspora() {
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
   $('#rdv-tz').value = tz;
   wizard(form, {
-    onSubmit: (d) => {
+    onSubmit: async (d) => {
       const msg = [
         'Bonjour REVA, je vis à l\'étranger et je souhaite un rendez-vous visio.',
         `• Projet : ${d.projet}`, `• Budget : ${d.budget || '—'}`, `• Financement : ${d.fin || '—'}`,
@@ -452,11 +447,24 @@ function diaspora() {
         `• Créneau souhaité : ${d.creneau || '—'}${d.date ? ' — à partir du ' + new Date(d.date).toLocaleDateString('fr-FR') : ''}`,
         `• Canal : ${d.canal || '—'}`, '', `Nom : ${d.nom}`, `Téléphone : ${d.tel}`, d.email ? `E-mail : ${d.email}` : '', d.msg ? `\n${d.msg}` : '',
       ].filter(Boolean).join('\n');
-      openWA(msg);
+      const demande = {
+        bien_ref: null, bien_titre: null, bien_url: location.href,
+        nom: String(d.nom || '').trim(), telephone: String(d.tel || '').trim(),
+        email: String(d.email || '').trim() || null,
+        contact_pref: d.canal === 'Appel vidéo WhatsApp' ? 'WhatsApp' : d.canal === 'Google Meet / Zoom' && d.email ? 'E-mail' : 'Appel',
+        sujets: ['Rendez-vous Diaspora'], message: msg, traite: false
+      };
+      if (demande.nom.length < 2 || demande.nom.length > 120 ||
+          demande.telephone.replace(/\D/g, '').length < 8 || demande.telephone.length > 40 ||
+          (demande.email && (demande.email.length > 160 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(demande.email))) ||
+          demande.message.length > 3000) {
+        toast('Veuillez vérifier vos coordonnées et la longueur de votre message.');
+        return;
+      }
+      await sendDemande(demande);
       doneScreen(form, {
         title: 'Rendez-vous demandé',
-        text: `Merci ${esc(d.nom.split(' ')[0])} ! Votre demande s'est ouverte dans WhatsApp : validez l'envoi. Nous vous confirmons le créneau en tenant compte de votre fuseau horaire.`,
-        mail: mailto(`Diaspora — rendez-vous visio (${d.pays})`, msg),
+        text: `Merci ${esc(demande.nom.split(' ')[0])} ! Votre demande a bien été enregistrée. Un conseiller REVA vous contactera pour confirmer votre rendez-vous.`
       });
     },
   });
@@ -602,13 +610,24 @@ function pret() {
   /* ---------- envoi au conseiller ---------- */
   $('#send-mens').addEventListener('click', () => {
     const d = last.mens;
-    openWA(['Bonjour REVA, voici ma simulation de prêt immobilier :', `• Prix du bien : ${pf(d.prix)}`, `• Apport : ${pf(d.apport)}`, `• Montant à emprunter : ${pf(d.emp)}`,
-      `• Taux : ${pctTxt(d.taux)} sur ${d.ans} ans`, `• Mensualité estimée : ${pf(d.m)} / mois`, '', 'Pouvez-vous m\'aider à monter mon dossier ?'].join('\n'));
+    if (!d || ![d.prix,d.apport,d.fraisP,d.emp,d.taux,d.ans,d.m,d.tot].every(Number.isFinite)) return;
+    openSimulation('Simulation de prêt immobilier', [
+      `Prix du bien : ${pf(d.prix)}`, `Apport personnel : ${pf(d.apport)}`,
+      `Frais d’acquisition estimés : ${pf(d.prix * d.fraisP / 100)}`,
+      `Capital emprunté : ${pf(d.emp)}`, `Taux annuel : ${pctTxt(d.taux)}`, `Durée : ${d.ans} ans`,
+      `Mensualité estimée : ${pf(d.m)} / mois`, `Coût des intérêts : ${pf(Math.max(0, d.tot - d.emp))}`,
+      `Total remboursé : ${pf(d.tot)}`, '', 'Simulation indicative, sous réserve de validation bancaire.'
+    ].join('\n'));
   });
   $('#send-cap').addEventListener('click', () => {
     const d = last.cap;
-    openWA(['Bonjour REVA, voici ma capacité d\'emprunt estimée :', `• Revenus nets mensuels : ${pf(d.rev)}`, `• Crédits en cours : ${pf(d.ch)} / mois`, `• Apport : ${pf(d.apport)}`,
-      `• Mensualité max (${d.end} %) : ${pf(d.mMax)}`, `• Capacité estimée : ${pf(d.cap)} sur ${d.ans} ans à ${pctTxt(d.taux)}`, `• Budget d'achat : ${pf(d.budget)}`, '', 'Pouvez-vous étudier mon dossier ?'].join('\n'));
+    if (!d || ![d.rev,d.ch,d.apport,d.end,d.taux,d.ans,d.mMax,d.cap,d.budget].every(Number.isFinite)) return;
+    openSimulation('Simulation de capacité d’emprunt', [
+      `Revenus nets mensuels : ${pf(d.rev)}`, `Crédits en cours : ${pf(d.ch)} / mois`,
+      `Apport personnel : ${pf(d.apport)}`, `Taux d’endettement : ${d.end} %`, `Taux du prêt : ${pctTxt(d.taux)}`,
+      `Durée : ${d.ans} ans`, `Mensualité maximale : ${pf(d.mMax)}`, `Capacité d’emprunt : ${pf(d.cap)}`,
+      `Budget d’achat estimé : ${pf(d.budget)}`, '', 'Simulation indicative, sous réserve de validation bancaire.'
+    ].join('\n'));
   });
 }
 
@@ -685,8 +704,14 @@ function cofi() {
 
   $('#co-send').addEventListener('click', () => {
     const prix = +$('#k-prix').value, sum = people.reduce((a, p) => a + p.apport, 0);
-    openWA(['Bonjour REVA, nous souhaitons acheter à plusieurs.', `• Budget visé : ${pf(prix)}`, ...people.map((p) => `• ${p.nom} (${p.lieu}) : ${pf(p.apport)} — ${sum ? Math.round((p.apport / sum) * 100) : 0} %`),
-      prix > sum ? `• Reste à financer : ${pf(prix - sum)}` : '', '', 'Pouvez-vous nous accompagner ?'].filter(Boolean).join('\n'));
+    if (!Number.isFinite(prix) || !Number.isFinite(sum)) return;
+    openSimulation('Simulation de co-financement', [
+      `Budget du projet : ${pf(prix)}`, `Nombre de co-acquéreurs : ${people.length}`,
+      `Total des apports : ${pf(sum)}`, `Reste à financer : ${pf(Math.max(0, prix - sum))}`,
+      '', 'Répartition des apports :',
+      ...people.map((p, i) => `Co-acquéreur ${i + 1} — ${p.lieu} — Apport : ${pf(p.apport)} — Part des apports : ${sum ? Math.round(p.apport / sum * 1000) / 10 : 0} %`),
+      '', 'Répartition indicative à confirmer avec les parties et le notaire.'
+    ].join('\n'));
   });
 }
 

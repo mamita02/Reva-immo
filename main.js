@@ -1,3 +1,4 @@
+import { sendDemande } from './demandes.js?v=20261209i';
 import { BIENS } from './data/store.js?v=20261206g';
 
 /* =========================================================================
@@ -349,7 +350,44 @@ function countUp(el) {
   const tick = (now) => { const k = easeOut(clamp((now - t0) / dur)); el.textContent = Math.round(to * k) + suf; if (k < 1) requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
 }
-$('#form').addEventListener('submit', (e) => { e.preventDefault(); $('#formOk').classList.add('show'); e.target.reset(); });
+$('#form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.currentTarget, status = $('#formOk');
+  const button = form.querySelector('button[type="submit"]');
+  if (button.disabled) return;
+  const d = Object.fromEntries(new FormData(form));
+  const nom = String(d.nom || '').trim(), telephone = String(d.tel || '').trim(), email = String(d.email || '').trim();
+  const message = [`Projet : ${d.projet || '—'}`, `Budget : ${d.budget || '—'}`, '', String(d.message || '').trim()].join('\n');
+  const show = (msg, ok) => {
+    status.textContent = msg;
+    status.style.color = ok ? 'var(--green)' : '#9f2d25';
+    status.classList.add('show');
+  };
+  status.setAttribute('role', 'status');
+  if (nom.length < 2 || nom.length > 120) return show('Veuillez vérifier votre nom.', false);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 160) return show('Adresse e-mail invalide.', false);
+  if (telephone && (telephone.replace(/\D/g, '').length < 8 || telephone.length > 40)) return show('Téléphone invalide.', false);
+  if (message.length > 3000) return show('Votre message est trop long.', false);
+  const demande = {
+    bien_ref: null, bien_titre: null, bien_url: location.href,
+    nom, telephone: telephone || null, email, contact_pref: telephone ? 'Appel' : 'E-mail',
+    sujets: ['Contact depuis l’accueil', d.projet || 'Projet immobilier'], message, traite: false
+  };
+  const label = button.textContent;
+  button.disabled = true;
+  button.textContent = 'Envoi en cours…';
+  status.classList.remove('show');
+  try {
+    await sendDemande(demande);
+    form.reset();
+    show('Merci ! Votre demande a bien été enregistrée. Un conseiller REVA vous contactera.', true);
+  } catch {
+    show('Impossible de confirmer la transmission. Veuillez réessayer ou contacter REVA.', false);
+  } finally {
+    button.disabled = false;
+    button.textContent = label;
+  }
+});
 
 /* =========================================================================
    DÉMARRAGE

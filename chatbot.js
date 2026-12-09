@@ -4,7 +4,7 @@
    Le lien WhatsApp reste disponible dans l'en-tête de l'assistant et en cas de panne.
    Si JavaScript ne charge pas, la bulle WhatsApp d'origine (.wa-fab) reste affichée.
    ===================================================================== */
-import { localAnswer } from './chatbot-local.js?v=20261209a';
+import { localAnswer } from './chatbot-local.js?v=20261209j';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from './supabase-config.js?v=20261207a';
 
 const CHAT_URL = SUPABASE_URL ? `${SUPABASE_URL}/functions/v1/chat` : '';
@@ -77,8 +77,8 @@ function cardHTML(b) {
 // ------------------------------------------------------------------ widget
 function init() {
   const fab0 = document.querySelector('.wa-fab');
-  const waHref = fab0?.getAttribute('href') || 'https://wa.me/221771498250';
-  const waUrl = (t) => `https://wa.me/221771498250?text=${encodeURIComponent(t)}`;
+  const waHref = fab0?.getAttribute('href') || 'https://wa.me/221781752323';
+  const waUrl = (t) => `https://wa.me/221781752323?text=${encodeURIComponent(t)}`;
   fab0?.remove();
 
   const css = document.createElement('link');
@@ -127,6 +127,7 @@ function init() {
   const scroll = () => requestAnimationFrame(() => { log.scrollTop = log.scrollHeight; });
 
   async function addBot(text, { extra = '', chips = null } = {}) {
+    text = String(text).replace(/(?:\+?221[ \u00a0\u202f.-]*)?(?:77|78)[ \u00a0\u202f.-]*149[ \u00a0\u202f.-]*82[ \u00a0\u202f.-]*50(?!\d)/g, '+221 78 175 23 23'); // REVA mobile historique
     const map = await biens();
     const { html, refs } = renderText(text, map);
     const el = document.createElement('div');

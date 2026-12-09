@@ -31,7 +31,7 @@ const GLOBAL_PER_MIN = 12;  // garde-fou pour rester dans le quota gratuit
 const AGENCE = `
 REVA Immobilier — filiale d'Habiter.Biz, premier réseau sénégalais de l'immobilier. Spécialiste de la vente de biens au Sénégal, pour les résidents et la diaspora.
 Adresse : Fann Résidence, Immeuble Nelly, 2e étage, Dakar.
-Téléphone : +221 33 821 20 82 — Mobile / WhatsApp : +221 78 149 82 50 — E-mail : contact@reva.sn / contact@reva.sn.
+Téléphone : +221 33 821 20 82 — Mobile / WhatsApp : +221 78 175 23 23 — E-mail : contact@reva.sn / contact@reva.sn.
 
 Pages du site :
 - Ventes directes (appartements, villas, studios prêts à habiter) : ventes-directes.html
@@ -61,7 +61,7 @@ Règles :
 - Ne propose pas les biens dont le statut est « Vendu ».
 - Si aucun bien ne correspond, dis-le honnêtement et propose de laisser une demande ou de contacter un conseiller.
 - Pour les questions juridiques, fiscales ou de crédit précises (taux, éligibilité, frais exacts), donne l'information générale puis oriente vers un conseiller : tu ne fais pas de promesse.
-- Pour parler à un humain, organiser une visite ou négocier : propose WhatsApp au +221 78 149 82 50 ou le bouton « Parler à un conseiller ».
+- Pour parler à un humain, organiser une visite ou négocier : propose WhatsApp au +221 78 175 23 23 ou le bouton « Parler à un conseiller ».
 - Liens autorisés : uniquement les pages du site listées ci-dessous, au format [texte](page.html). Pas d'autre lien.
 - Ne demande jamais d'informations sensibles (pièce d'identité, coordonnées bancaires, mots de passe).
 - Si la question n'a aucun rapport avec l'immobilier ou REVA, recentre poliment la conversation.
@@ -156,7 +156,7 @@ Deno.serve(async (req) => {
   if (!GEMINI_KEY) return json({ error: "GEMINI_API_KEY manquante" }, 500, origin);
 
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "?";
-  if (limited(ip)) return json({ error: "limite", reply: "Beaucoup de questions en même temps 🙂 Réessayez dans un instant, ou écrivez-nous sur WhatsApp au +221 78 149 82 50." }, 429, origin);
+  if (limited(ip)) return json({ error: "limite", reply: "Beaucoup de questions en même temps 🙂 Réessayez dans un instant, ou écrivez-nous sur WhatsApp au +221 78 175 23 23." }, 429, origin);
 
   let body: { messages?: { role: string; text: string }[]; page?: string };
   try { body = await req.json(); } catch { return json({ error: "JSON invalide" }, 400, origin); }
@@ -205,10 +205,10 @@ Deno.serve(async (req) => {
       if (r.status === 404) { tried.push(`${model}: 404 introuvable`); console.error("Gemini", `404 modèle ${model} introuvable`); if (!detail) detail = `404 modèle ${model} introuvable`; r = null; continue; }
       break;
     }
-    const BUSY = "Notre assistant est très sollicité en ce moment 🙏 Réessayez dans quelques instants, ou écrivez directement à un conseiller sur WhatsApp au +221 78 149 82 50.";
+    const BUSY = "Notre assistant est très sollicité en ce moment 🙏 Réessayez dans quelques instants, ou écrivez directement à un conseiller sur WhatsApp au +221 78 175 23 23.";
     if (!r && busy) return json({ error: "surcharge", reply: BUSY, tried }, 503, origin);
     if (!r) return json({ error: "gemini", detail, tried }, 502, origin);
-    if (r.status === 429) return json({ error: "quota", reply: "Notre assistant est très sollicité en ce moment. Un conseiller peut vous répondre directement sur WhatsApp au +221 78 149 82 50." }, 429, origin);
+    if (r.status === 429) return json({ error: "quota", reply: "Notre assistant est très sollicité en ce moment. Un conseiller peut vous répondre directement sur WhatsApp au +221 78 175 23 23." }, 429, origin);
     if (!r.ok) {
       detail = `${r.status} ${errMsg(await r.text())}`;
       console.error("Gemini", detail);

@@ -15,7 +15,7 @@ const PAGE_NAME = { 'ventes-directes.html': 'Ventes directes', 'biens-en-vefa.ht
 const PRICE_STEPS = [0, 5e6, 10e6, 20e6, 30e6, 50e6, 75e6, 100e6, 125e6, 150e6, 200e6, 250e6, 300e6, 400e6, 500e6, 750e6, 1e9];
 const EUR = 655.957;
 
-const AGENCE = "**REVA Immobilier** — Fann Résidence, Immeuble Nelly, 2e étage, Dakar.\n- Téléphone : +221 33 821 20 82\n- Mobile / WhatsApp : +221 78 149 82 50\n- E-mail : contact@reva.sn";
+const AGENCE = "**REVA Immobilier** — Fann Résidence, Immeuble Nelly, 2e étage, Dakar.\n- Téléphone : +221 33 821 20 82\n- Mobile / WhatsApp : +221 78 175 23 23\n- E-mail : contact@reva.sn";
 
 const TYPES = [
   ['Studio', /\bstudios?\b/],
