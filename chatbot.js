@@ -4,19 +4,23 @@
    Le lien WhatsApp reste disponible dans l'en-tête de l'assistant et en cas de panne.
    Si JavaScript ne charge pas, la bulle WhatsApp d'origine (.wa-fab) reste affichée.
    ===================================================================== */
-import { localAnswer } from './chatbot-local.js?v=20261209j';
+import { localAnswer } from './chatbot-local.js?v=20261211a';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from './supabase-config.js?v=20261207a';
+import { EN, LANG, asset, t } from './i18n.js?v=20261211a';
 
 const CHAT_URL = SUPABASE_URL ? `${SUPABASE_URL}/functions/v1/chat` : '';
-const STORE_KEY = 'reva-chat-v1';
+const STORE_KEY = 'reva-chat-v1-' + ((document.documentElement.lang || 'fr').slice(0, 2));
 const MAX_LEN = 600;
 const PAGE_OF = { ventes: 'ventes-directes.html', vefa: 'biens-en-vefa.html', terrains: 'terrains.html' };
 
-const WELCOME = "Bonjour 👋 Je suis l'assistant de **REVA Immobilier**. Je peux vous aider à trouver un bien, à comprendre l'achat depuis l'étranger ou le financement. Que recherchez-vous ?";
-const CHIPS = ['Appartements disponibles à Dakar', 'Acheter depuis l’étranger', 'Terrains à vendre', 'Financer mon achat', 'Parler à un conseiller'];
+const WELCOME = EN
+  ? "Hello 👋 I'm the **REVA Real Estate** assistant. I can help you find a property, understand buying from abroad or financing. What are you looking for?"
+  : "Bonjour 👋 Je suis l'assistant de **REVA Immobilier**. Je peux vous aider à trouver un bien, à comprendre l'achat depuis l'étranger ou le financement. Que recherchez-vous ?";
+const CHIPS = EN ? ['Apartments available in Dakar', 'Buying from abroad', 'Land for sale', 'Financing my purchase', 'Talk to an advisor'] : ['Appartements disponibles à Dakar', 'Acheter depuis l’étranger', 'Terrains à vendre', 'Financer mon achat', 'Parler à un conseiller'];
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nf = new Intl.NumberFormat('fr-FR');
+const FROM = EN ? 'From ' : 'Dès ';
 
 const ICON = {
   chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7.5L7 20.5V17H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path class="dots" d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>',
@@ -30,15 +34,15 @@ const ICON = {
 // ------------------------------------------------------------------ catalogue (pour les fiches dans le chat)
 let biensP = null;
 function biens() {
-  if (!biensP) biensP = import('./data/store.js?v=20261206g').then(({ BIENS }) => {
+  if (!biensP) biensP = import('./data/store.js?v=20261211a').then(({ BIENS }) => {
     const map = new Map();
     for (const [cat, list] of Object.entries(BIENS)) for (const b of list) if (!map.has(String(b.id))) map.set(String(b.id), { ...b, page: PAGE_OF[cat] });
     return map;
   }).catch(() => new Map());
   return biensP;
 }
-const prixOf = (b) => b.prix ? `${b.lot ? 'Dès ' : ''}${nf.format(b.prix)} F CFA` : b.prixM2 ? `Dès ${nf.format(b.prixM2)} F CFA/m²` : 'Prix sur demande';
-const imgOf = (b) => (b.imgs && b.imgs[0]) || 'assets/biens/25527-1.webp';
+const prixOf = (b) => b.prix ? `${b.lot ? FROM : ''}${nf.format(b.prix)} F CFA` : b.prixM2 ? `${FROM}${nf.format(b.prixM2)} F CFA/m²` : (EN ? 'Price on request' : 'Prix sur demande');
+const imgOf = (b) => (b.imgs && b.imgs[0]) || asset('assets/biens/25527-1.webp');
 
 // ------------------------------------------------------------------ rendu du texte (sûr : tout est échappé)
 function renderText(text, map) {
@@ -47,7 +51,7 @@ function renderText(text, map) {
   s = s.replace(/\[\[\s*(\w+)\s*\]\]/g, (_, ref) => {
     const b = map.get(ref);
     if (b && !refs.includes(ref)) refs.push(ref);
-    return b ? `<b>${esc(b.titre)}</b>` : `réf. ${ref}`;
+    return b ? `<b>${esc(b.titre)}</b>` : `${EN ? 'ref.' : 'réf.'} ${ref}`;
   });
   s = s.replace(/\[([^\]]{1,80})\]\(([^)\s]{1,120})\)/g, (m, label, url) => {
     const ok = /^[a-z0-9-]+\.html(\?[\w%=|.&+-]*)?(#[\w-]+)?$/i.test(url) || /^https:\/\/wa\.me\/\d+/.test(url);
@@ -67,7 +71,7 @@ function renderText(text, map) {
 }
 
 function cardHTML(b) {
-  const meta = [b.type, b.surface ? `${nf.format(b.surface)} m²` : '', b.chambres ? `${b.chambres} ch.` : ''].filter(Boolean).join(' · ');
+  const meta = [t(b.type), b.surface ? `${nf.format(b.surface)} m²` : '', b.chambres ? `${b.chambres} ${EN ? 'bd.' : 'ch.'}` : ''].filter(Boolean).join(' · ');
   return `<a class="rc-card" href="${b.page}#bien-${encodeURIComponent(b.id)}">
     <img src="${esc(imgOf(b))}" alt="" loading="lazy" />
     <span class="rc-card-b"><b>${esc(b.titre)}</b><small>${esc(b.quartier || '')}${meta ? ` — ${esc(meta)}` : ''}</small><em>${esc(prixOf(b))}</em></span>
@@ -82,7 +86,7 @@ function init() {
   fab0?.remove();
 
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = 'chatbot.css?v=20261209a';
+  css.rel = 'stylesheet'; css.href = new URL('chatbot.css?v=20261211a', import.meta.url).href;
   document.head.appendChild(css);
 
   const fab = document.createElement('button');
@@ -105,7 +109,7 @@ function init() {
       <button class="rc-ic rc-reset" type="button" title="Nouvelle conversation" aria-label="Nouvelle conversation">${ICON.reset}</button>
       <button class="rc-ic rc-close" type="button" title="Fermer" aria-label="Fermer l’assistant">${ICON.close}</button>
     </header>
-    <div class="rc-log" aria-live="polite"></div>
+    <div class="rc-log" aria-live="polite" data-no-i18n></div>
     <form class="rc-form">
       <textarea rows="1" maxlength="${MAX_LEN}" placeholder="Écrivez votre question…" aria-label="Votre question"></textarea>
       <button type="submit" class="rc-send" aria-label="Envoyer">${ICON.send}</button>
@@ -153,15 +157,15 @@ function init() {
     for (const m of history) m.role === 'user' ? addUser(m.text) : await addBot(m.text);
   }
 
-  const fallback = (why) => `<div class="rc-fallback"><span>${why}</span><a class="rc-wa-btn" href="${esc(waUrl('Bonjour REVA, je vous contacte depuis votre site.'))}" target="_blank" rel="noopener">${ICON.wa} Écrire sur WhatsApp</a></div>`;
+  const fallback = (why) => `<div class="rc-fallback"><span>${why}</span><a class="rc-wa-btn" href="${esc(waUrl(EN ? 'Hello REVA, I am contacting you from your website.' : 'Bonjour REVA, je vous contacte depuis votre site.'))}" target="_blank" rel="noopener">${ICON.wa} ${EN ? 'Message us on WhatsApp' : 'Écrire sur WhatsApp'}</a></div>`;
 
   async function ask(text) {
     text = text.trim().slice(0, MAX_LEN);
     if (!text || busy) return;
     log.querySelectorAll('.rc-chips').forEach((c) => c.remove());
-    if (/^parler à un conseiller$/i.test(text)) {
+    if (/^(parler à un conseiller|talk to an advisor)$/i.test(text)) {
       addUser(text);
-      await addBot('Avec plaisir ! Un conseiller REVA vous répond directement sur WhatsApp.', { extra: fallback('') });
+      await addBot(EN ? 'With pleasure! A REVA advisor will answer you directly on WhatsApp.' : 'Avec plaisir ! Un conseiller REVA vous répond directement sur WhatsApp.', { extra: fallback('') });
       return;
     }
     busy = true; sendBtn.disabled = true;
@@ -171,7 +175,7 @@ function init() {
     // réponse de secours, sans IA (catalogue + questions fréquentes)
     const local = async (why) => {
       console.info('Assistant REVA : réponse de secours (' + why + ')');
-      const a = localAnswer(text, await biens());
+      const a = localAnswer(text, await biens(), LANG);
       typing(false);
       history.push({ role: 'assistant', text: a.text }); save();
       await addBot(a.text, { chips: a.chips, extra: a.wa ? fallback('') : '' });
@@ -183,7 +187,7 @@ function init() {
       const r = await fetch(CHAT_URL, {
         method: 'POST', signal: ctrl.signal,
         headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY },
-        body: JSON.stringify({ messages: history.slice(-12), page: location.pathname.split('/').pop() || 'index.html' }),
+        body: JSON.stringify({ messages: history.slice(-12), page: location.pathname.split('/').pop() || 'index.html', lang: LANG }),
       });
       clearTimeout(t);
       const data = await r.json().catch(() => ({}));

@@ -6,6 +6,10 @@
    ===================================================================== */
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './supabase-config.js?v=20261207a';
 
+// Pages anglaises (/en/) : on applique les textes enregistrés sous la clé « en:<clé> ».
+// Sans texte anglais enregistré, la page garde sa traduction d'origine.
+const PREFIX = /^en/i.test(document.documentElement.lang || '') ? 'en:' : '';
+
 const CACHE = 'reva-texts-v1';
 const escHTML = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -41,7 +45,7 @@ export function applyText(el, value) {
 }
 function applyAll(map, root = document) {
   root.querySelectorAll('[data-edit]').forEach((el) => {
-    const v = map[el.dataset.edit];
+    const v = map[PREFIX + el.dataset.edit];
     if (typeof v === 'string' && v.trim()) applyText(el, v);
   });
 }

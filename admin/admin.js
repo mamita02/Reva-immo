@@ -8,7 +8,8 @@
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../supabase-config.js?v=20261207a';
 import { BIENS as LOCAL } from '../data/biens.js?v=20261206c';
 import { toRows } from '../data/rows.js?v=20261206g';
-import { fromHTML, applyText } from '../site-texts.js?v=20261209j';
+import { autoTitleEN } from '../i18n.js?v=20261211a';
+import { fromHTML, applyText } from '../site-texts.js?v=20261211a';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -376,7 +377,8 @@ const E = {
     formErr(form);
     $$('.is-bad', form).forEach((x) => x.classList.remove('is-bad'));
     const set = (n, v) => { if (form[n]) form[n].value = v ?? ''; };
-    ['titre', 'type', 'quartier', 'adresse', 'extrait', 'ref'].forEach((n) => set(n, d[n]));
+    ['titre', 'type', 'quartier', 'adresse', 'extrait', 'ref', 'titre_en', 'extrait_en'].forEach((n) => set(n, d[n]));
+    form.titre_en.placeholder = d.titre ? `Vide = « ${autoTitleEN(d.titre)} »` : 'Vide = traduction automatique du titre';
     set('statut', d.statut || 'Disponible');
     set('etape', d.etape || '');
     ['prix', 'prix_m2', 'chambres', 'sdb', 'ordre'].forEach((n) => set(n, d[n] == null ? '' : fmt(d[n])));
@@ -458,6 +460,8 @@ const E = {
       type: v('type') || null, statut: v('statut'), etape: v('etape') || null, quartier: v('quartier') || null, adresse: v('adresse') || null,
       extrait: v('extrait') || null, lot: form.lot.checked, publie: form.publie.checked, imgs: this.imgs, equip: this.equip,
     };
+    // version anglaise : envoyée seulement si la base a les colonnes (script SQL traduction-anglais.sql)
+    for (const n of ['titre_en', 'extrait_en']) { const x = v(n); if (x || (this.cur && n in this.cur)) row[n] = x || null; }
     if (!row.categories.includes('vefa')) row.etape = null;
     if (!row.titre) bad('titre', 'Le titre est obligatoire.');
     if (!row.categories.length) errs.push('Choisissez au moins une catégorie (Ventes directes, VEFA ou Terrains).');
@@ -616,6 +620,8 @@ const T = {
   draft: {},        // modifications en cours (clé -> texte)
   defaults: {},     // textes d'origine du HTML (clé -> texte)
   page: PAGES[0][0],
+  lang: 'fr',       // 'en' : textes de la version anglaise, enregistrés sous « en:<clé> »
+  get pfx() { return this.lang === 'en' ? 'en:' : ''; },
   loaded: false,
   dirtyCount() { return Object.keys(this.draft).length; },
   value(k) { return k in this.draft ? this.draft[k] : k in this.saved ? this.saved[k] : this.defaults[k]; },
@@ -633,7 +639,11 @@ const T = {
     $('#tSave').disabled = $('#tCancel').disabled = !n;
     $('#tSave').textContent = n ? `Enregistrer (${n})` : 'Enregistrer';
     const per = {};
-    Object.keys(this.draft).forEach((k) => { const p = k.startsWith('footer.') ? '*' : k.split('.')[0]; per[p] = (per[p] || 0) + 1; });
+    Object.keys(this.draft).forEach((k) => {
+      if (k.startsWith('en:') !== (this.lang === 'en')) return;
+      k = k.replace(/^en:/, '');
+      const p = k.startsWith('footer.') ? '*' : k.split('.')[0]; per[p] = (per[p] || 0) + 1;
+    });
     $$('#tPages button').forEach((b) => {
       const p = b.dataset.page.replace('.html', '');
       b.classList.toggle('on', b.dataset.page === this.page);
@@ -643,11 +653,11 @@ const T = {
   load(file) {
     this.page = file;
     this.badges();
-    $('#tPageName').textContent = `Aperçu — ${PAGES.find(([f]) => f === file)[1]}`;
+    $('#tPageName').textContent = `Aperçu — ${PAGES.find(([f]) => f === file)[1]}${this.lang === 'en' ? ' (anglais)' : ''}`;
     $('#tList').innerHTML = '<p class="muted">Chargement de la page…</p>';
     const fr = $('#tFrame');
     fr.onload = () => this.bind(fr);
-    fr.src = `../${file}`;
+    fr.src = `../${this.lang === 'en' ? 'en/' : ''}${file}`;
   },
   els: {},
   bind(fr) {
@@ -664,13 +674,13 @@ const T = {
     doc.addEventListener('click', (e) => {
       const t = e.target.closest('[data-edit]');
       if (e.target.closest('a,button,[data-edit]')) { e.preventDefault(); e.stopPropagation(); }
-      if (t) this.focus(t.dataset.edit, false);
+      if (t) this.focus(this.pfx + t.dataset.edit, false);
     }, true);
     doc.addEventListener('submit', (e) => e.preventDefault(), true);
     this.els = {};
     const groups = [];
     $$('[data-edit]', doc).forEach((el) => {
-      const k = el.dataset.edit;
+      const k = this.pfx + el.dataset.edit;
       if (!(k in this.defaults)) this.defaults[k] = fromHTML(el.innerHTML);
       (this.els[k] = this.els[k] || []).push(el);
       if (this.els[k].length > 1) return;
@@ -693,7 +703,7 @@ const T = {
       return h ? esc(fromHTML(h.innerHTML).replace(/\*/g, '').replace(/\n/g, ' ')) : `Section ${i + 1}`;
     };
     $('#tList').innerHTML = groups.map((g, i) => `<h3 class="t-sec">${secName(g, i)}</h3>` + g.items.map((el) => {
-      const k = el.dataset.edit;
+      const k = this.pfx + el.dataset.edit;
       return `<div class="t-item" data-k="${esc(k)}"><div class="t-lab"><span>${label(el)}</span><button type="button" class="link" data-reset hidden>Rétablir l'original</button></div><textarea rows="1" spellcheck="true">${esc(this.value(k))}</textarea></div>`;
     }).join('')).join('');
     $$('#tList .t-item').forEach((it) => { this.state(it); this.fit($('textarea', it)); });
@@ -793,6 +803,12 @@ $('#tSearch').addEventListener('input', (e) => {
 });
 $('#tSave').addEventListener('click', () => T.save());
 $('#tCancel').addEventListener('click', () => T.cancel());
+$$('.t-langs button').forEach((b) => b.addEventListener('click', () => {
+  if (b.dataset.lang === T.lang) return;
+  $$('.t-langs button').forEach((x) => x.classList.toggle('on', x === b));
+  T.lang = b.dataset.lang;
+  T.load(T.page);
+}));
 $$('.t-sizes button').forEach((b) => b.addEventListener('click', () => {
   $$('.t-sizes button').forEach((x) => x.classList.toggle('on', x === b));
   $('#tFrame').style.width = b.dataset.w;

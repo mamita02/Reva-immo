@@ -3,8 +3,9 @@
    Filtres à facettes, tri, cartes avec galerie, visionneuse zoomable,
    fiche rapide avec carte Google Maps, favoris, liens partageables.
    ===================================================================== */
-import { BIENS } from './data/store.js?v=20261206g';
-import { MSG_ICON, openAsk } from './demandes.js?v=20261209i';
+import { BIENS } from './data/store.js?v=20261211a';
+import { MSG_ICON, openAsk } from './demandes.js?v=20261211a';
+import { asset } from './i18n.js?v=20261211a';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -206,15 +207,15 @@ function buildHero() {
 
       const photos = [
         {
-          src: 'assets/hero/ventes1.webp',
+          src: asset('assets/hero/ventes1.webp'),
           alt: 'Illustration d’un immeuble résidentiel'
         },
         {
-          src: 'assets/hero/ventes2.webp',
+          src: asset('assets/hero/ventes2.webp'),
           alt: 'Illustration d’une villa avec piscine'
         },
         {
-          src: 'assets/hero/ventes3.webp',
+          src: asset('assets/hero/ventes3.webp'),
           alt: 'Illustration d’un intérieur d’appartement'
         }
       ];
@@ -251,7 +252,7 @@ function buildHero() {
             ${b ? `data-open="${b.id}" style="cursor:pointer"` : ''}
           >
             <img
-              src="assets/hero/${CAT}-${i + 1}.webp"
+              src="${asset(`assets/hero/${CAT}-${i + 1}.webp`)}"
               alt="${esc(b?.titre || 'REVA Immobilier')}"
               ${i ? '' : 'fetchpriority="high"'}
             />
@@ -386,7 +387,7 @@ function buildHero() {
     qf.type.innerHTML =
       '<option value="">Tous les types</option>' +
       types.map(
-        (t) => `<option>${esc(t)}</option>`
+        (t) => `<option value="${esc(t)}">${esc(t)}</option>`
       ).join('');
 
     qf.budget.innerHTML =

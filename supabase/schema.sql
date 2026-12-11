@@ -40,6 +40,8 @@ create table if not exists public.biens (
   imgs        text[] not null default '{}',             -- photos, la 1re est la photo principale
   equip       text[] not null default '{}',             -- équipements
   extrait     text,                                     -- description
+  titre_en    text,                                     -- titre en anglais (site /en/, facultatif)
+  extrait_en  text,                                     -- description en anglais (facultatif)
   lien        text,
   ordre       integer not null default 0,               -- ordre d'affichage (plus petit = en premier)
   publie      boolean not null default true,            -- visible sur le site

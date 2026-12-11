@@ -15,6 +15,8 @@ import {
   SUPABASE_URL
 } from '../supabase-config.js?v=20261207a';
 
+import { EN, asset, autoTitleEN } from '../i18n.js?v=20261211a';
+
 export const CATS = ['ventes', 'vefa', 'terrains'];
 
 /** Structure vide du catalogue */
@@ -30,7 +32,7 @@ function emptyCatalogue() {
 export function fromRow(r) {
   const b = {
     id: r.ref,
-    titre: r.titre,
+    titre: EN ? (r.titre_en || autoTitleEN(r.titre)) : r.titre,
     quartier: r.quartier,
     adresse: r.adresse || r.quartier,
     type: r.type,
@@ -39,9 +41,9 @@ export function fromRow(r) {
     chambres: r.chambres,
     sdb: r.sdb,
     statut: r.statut || 'Disponible',
-    imgs: r.imgs || [],
+    imgs: (r.imgs || []).map(asset),
     equip: r.equip,
-    extrait: r.extrait,
+    extrait: EN ? (r.extrait_en || r.extrait) : r.extrait,
     lien: r.lien,
     lot: r.lot || undefined,
     etape: r.etape,
@@ -74,7 +76,16 @@ async function load() {
   // Mode local uniquement en l'absence de configuration
   if (!SUPABASE_URL && !SUPABASE_ANON_KEY) {
     console.info('REVA : mode démonstration locale.');
-    return LOCAL;
+    const out = emptyCatalogue();
+    for (const cat of CATS) {
+      out[cat] = (LOCAL[cat] || []).map((b) => ({
+        ...b,
+        titre: EN ? (b.titre_en || autoTitleEN(b.titre)) : b.titre,
+        extrait: EN ? (b.extrait_en || b.extrait) : b.extrait,
+        imgs: (b.imgs || []).map(asset)
+      }));
+    }
+    return out;
   }
 
   // Configuration incomplète

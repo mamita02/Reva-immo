@@ -1,0 +1,8 @@
+# REVA Immobilier
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /supabase/
+Disallow: /tools/
+
+Sitemap: https://www.reva.sn/sitemap.xml

@@ -158,7 +158,7 @@ Deno.serve(async (req) => {
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "?";
   if (limited(ip)) return json({ error: "limite", reply: "Beaucoup de questions en même temps 🙂 Réessayez dans un instant, ou écrivez-nous sur WhatsApp au +221 78 175 23 23." }, 429, origin);
 
-  let body: { messages?: { role: string; text: string }[]; page?: string };
+  let body: { messages?: { role: string; text: string }[]; page?: string; lang?: string };
   try { body = await req.json(); } catch { return json({ error: "JSON invalide" }, 400, origin); }
   const msgs = (body.messages ?? [])
     .filter((m) => m && typeof m.text === "string" && m.text.trim())
@@ -170,7 +170,11 @@ Deno.serve(async (req) => {
   let cat = "";
   try { cat = await catalogue(); } catch (e) { console.error(e); cat = "(catalogue momentanément indisponible : propose de consulter les pages du site ou un conseiller)"; }
   const page = String(body.page ?? "").slice(0, 60).replace(/[^\w.\-#/]/g, "");
-  const system = `${CONSIGNES}\n\nINFOS AGENCE :\n${AGENCE}\n\nPage consultée par le visiteur : ${page || "inconnue"}\n\nCATALOGUE (biens publiés, une ligne par bien) :\n${cat}`;
+  const lang = body.lang === "en" ? "en" : "fr";
+  const langue = lang === "en"
+    ? "LANGUE : le visiteur consulte la version ANGLAISE du site. Réponds en anglais (sauf s'il écrit dans une autre langue), en traduisant les types de biens (Appartement = apartment, Terrain = land/plot, Villa = villa…) ; garde les noms de quartiers et de résidences tels quels. Les liens restent au format [texte](page.html), avec un texte en anglais."
+    : "LANGUE : le visiteur consulte la version française du site.";
+  const system = `${CONSIGNES}\n\n${langue}\n\nINFOS AGENCE :\n${AGENCE}\n\nPage consultée par le visiteur : ${page || "inconnue"}\n\nCATALOGUE (biens publiés, une ligne par bien) :\n${cat}`;
 
   try {
     // essaie le modèle qui a marché la dernière fois, sinon la liste dans l'ordre

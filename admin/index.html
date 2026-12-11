@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="admin.css?v=20261209a" />
+  <link rel="stylesheet" href="admin.css?v=20261211a" />
 </head>
 <body>
   <div class="demo-banner" id="demoBanner" hidden>
@@ -112,6 +112,7 @@
           </div>
           <div class="t-preview">
             <div class="t-bar"><span id="tPageName">Aperçu</span>
+              <span class="t-langs" role="group" aria-label="Langue des textes"><button type="button" data-lang="fr" class="on" title="Textes du site en français">FR</button><button type="button" data-lang="en" title="Textes de la version anglaise (/en/)">EN</button></span>
               <span class="t-sizes"><button type="button" data-w="100%" class="on">Ordinateur</button><button type="button" data-w="390px">Mobile</button></span>
             </div>
             <div class="t-frame"><iframe id="tFrame" data-admin-preview title="Aperçu de la page"></iframe></div>
@@ -203,6 +204,12 @@
         </fieldset>
 
         <fieldset>
+          <legend>Version anglaise <small style="font-weight:400;text-transform:none;letter-spacing:0">(site /en/ — facultatif)</small></legend>
+          <label class="fld"><span>Titre en anglais</span><input name="titre_en" maxlength="140" placeholder="Vide = traduction automatique du titre" /></label>
+          <label class="fld"><span>Description en anglais</span><textarea name="extrait_en" rows="3" maxlength="2000" placeholder="Vide = la description française est affichée"></textarea></label>
+        </fieldset>
+
+        <fieldset>
           <legend>Publication</legend>
           <label class="check"><input type="checkbox" name="publie" checked /> Visible sur le site</label>
           <label class="fld"><span>Ordre d'affichage <small>(plus petit = affiché en premier)</small></span><input name="ordre" inputmode="numeric" data-num="int" /></label>
@@ -232,6 +239,6 @@
   <div class="loading" id="loading"><span></span></div>
 
   <script src="../vendor/supabase.js?v=2.120.0"></script>
-  <script type="module" src="admin.js?v=20261209j"></script>
+  <script type="module" src="admin.js?v=20261211a"></script>
 </body>
 </html>

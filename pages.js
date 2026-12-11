@@ -8,8 +8,9 @@
    Vendez : demandes enregistrées dans Supabase (espace admin).
    Toutes les demandes et simulations validées sont enregistrées dans Supabase.
    ===================================================================== */
-import { BIENS } from './data/store.js?v=20261206g';
-import { sendDemande, openSimulation } from './demandes.js?v=20261209i';
+import { BIENS } from './data/store.js?v=20261211a';
+import { sendDemande, openSimulation } from './demandes.js?v=20261211a';
+import { t } from './i18n.js?v=20261211a';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -639,9 +640,9 @@ function cofi() {
   const MAX = 6;
   const list = $('#co-list');
   let people = [
-    { nom: 'Vous', lieu: 'Dakar', apport: 36e6 },
-    { nom: 'Votre frère', lieu: 'Paris', apport: 31.5e6 },
-    { nom: 'Votre sœur', lieu: 'Montréal', apport: 22.5e6 },
+    { nom: t('Vous'), lieu: 'Dakar', apport: 36e6 },
+    { nom: t('Votre frère'), lieu: 'Paris', apport: 31.5e6 },
+    { nom: t('Votre sœur'), lieu: 'Montréal', apport: 22.5e6 },
   ];
   const LIEUX = ['Dakar', 'Thiès', 'Saint-Louis', 'Autre ville du Sénégal', 'Paris', 'Lyon', 'Milan', 'Madrid', 'Bruxelles', 'Londres', 'New York', 'Montréal', 'Autre pays'];
 
@@ -649,7 +650,7 @@ function cofi() {
     list.innerHTML = people.map((p, i) => `<div class="co-row" data-i="${i}">
       <i style="background:${COLORS[i]}"></i>
       <input class="who" value="${esc(p.nom)}" aria-label="Nom du co-acquéreur ${i + 1}" placeholder="Nom" />
-      <select class="lieu" aria-label="Lieu de résidence">${LIEUX.map((l) => `<option${l === p.lieu ? ' selected' : ''}>${l}</option>`).join('')}</select>
+      <select class="lieu" aria-label="Lieu de résidence">${LIEUX.map((l) => `<option value="${l}"${l === p.lieu ? ' selected' : ''}>${l}</option>`).join('')}</select>
       <span class="amt"><input class="ap" inputmode="numeric" value="${fmt(p.apport)}" aria-label="Apport" /><em>F CFA</em></span>
       <button type="button" aria-label="Retirer"${people.length <= 2 ? ' disabled style="visibility:hidden"' : ''}>×</button>
     </div>`).join('');
@@ -695,7 +696,7 @@ function cofi() {
   $('#co-add').addEventListener('click', () => {
     if (people.length >= MAX) return;
     const sum = people.reduce((a, p) => a + p.apport, 0);
-    people.push({ nom: `Co-acquéreur ${people.length + 1}`, lieu: 'Dakar', apport: Math.max(0, +$('#k-prix').value - sum) });
+    people.push({ nom: t(`Co-acquéreur ${people.length + 1}`), lieu: 'Dakar', apport: Math.max(0, +$('#k-prix').value - sum) });
     renderRows();
     $$('.co-row .who', list).at(-1).focus();
   });

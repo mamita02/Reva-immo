@@ -341,7 +341,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .dd-menu a::after { display: none; }
 .dd-menu a:hover { background: rgba(200, 167, 106, .12); color: var(--gold-light); }
 .dd:hover .dd-menu, .dd:focus-within .dd-menu { opacity: 1; visibility: visible; transform: none; }
-@media (max-width: 1200px) { .links { gap: 18px; font-size: 12.5px; } .lang { display: none; } }
+@media (max-width: 1200px) { .links { gap: 18px; font-size: 12.5px; } .lang { font-size: 10px; letter-spacing: .08em; } }
 
 /* ---------- section « Qui sommes-nous ? » : photo de la villa ---------- */
 .studio { background: #011a2a; min-height: 92vh; display: flex; align-items: center; }
@@ -428,6 +428,10 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .m-menu a.sub { font-size: 16px; padding-left: 18px; color: #b9c4c0; }
 .m-menu a.on { color: var(--gold-light); }
 .m-menu .close { position: absolute; top: 20px; right: 5vw; display: grid; }
+.m-menu .m-lang { display: flex; gap: 8px; margin-top: 18px; }
+.m-menu .m-lang > * { flex: 1; text-align: center; font-size: 14px; letter-spacing: .08em; padding: 10px 0; border-radius: 999px; border: 1px solid rgba(200, 167, 106, .35); }
+.m-menu .m-lang b { background: rgba(200, 167, 106, .16); color: var(--gold-light); font-weight: 600; }
+.m-menu .m-lang a { color: #d7ddd9; }
 .m-menu .m-cta { margin-top: 22px; border-bottom: none; justify-content: center; font-size: 15px; padding: 1em; color: #10292c; }
 body.lock { overflow: hidden; }
 @media (max-width: 980px) { .burger { display: grid; } }

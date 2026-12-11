@@ -1,0 +1,8 @@
+{
+  "name": "reva-tools",
+  "private": true,
+  "type": "module",
+  "description": "Outils REVA : génération des pages anglaises /en/ et des fichiers SEO",
+  "scripts": { "build-en": "node build-en.mjs" },
+  "dependencies": { "linkedom": "^0.18.15" }
+}

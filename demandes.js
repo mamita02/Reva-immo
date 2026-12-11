@@ -1,5 +1,6 @@
 /* REVA — Demandes et simulations : stockage Supabase, notification automatique côté serveur. */
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from './supabase-config.js?v=20261207a';
+import { EN, t } from './i18n.js?v=20261211a';
 
 // e-mail de l'agence qui reçoit les demandes (adresse de test pour l'instant)
 export const AGENCY_EMAIL = 'contact@reva.sn';
@@ -98,7 +99,7 @@ export function openAsk(b, url, lead = null) {
     title.innerHTML = 'Transmettre <em>ma simulation.</em>';
     intro.textContent = 'Vos résultats et vos coordonnées seront transmis à un conseiller REVA.';
     topics.hidden = true;
-    bien.innerHTML = `<div style="width:100%"><small>REVA — FINANCEMENT</small><b>${esc(lead.type)}</b><span style="white-space:pre-line;max-height:160px;overflow:auto;overflow-wrap:anywhere">${esc(lead.summary)}</span></div>`;
+    bien.innerHTML = `<div style="width:100%"><small>REVA — FINANCEMENT</small><b>${esc(lead.type)}</b><span data-no-i18n style="white-space:pre-line;max-height:160px;overflow:auto;overflow-wrap:anywhere">${esc(EN ? lead.summary.split('\n').map((l) => t(l)).join('\n') : lead.summary)}</span></div>`;
     f.elements.message.placeholder = 'Informations complémentaires sur votre projet…';
     btn.innerHTML = MSG_ICON + ' Envoyer ma simulation';
   } else {
