@@ -1,0 +1,53 @@
+# REVA Immobilier — configuration Apache (hébergement OVH)
+
+Options -Indexes
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+AddType text/javascript .js
+AddType video/mp4 .mp4
+AddType image/webp .webp
+AddType image/avif .avif
+
+RewriteEngine On
+
+# reva.sn (sans www) -> www.reva.sn  (adresse officielle du site, utilisée par le SEO)
+RewriteCond %{HTTP_HOST} ^reva\.sn$ [NC]
+RewriteRule ^(.*)$ https://www.reva.sn/$1 [R=301,L]
+
+# --- Forcer le HTTPS : à décommenter UNE FOIS le certificat SSL actif sur www.reva.sn ---
+# RewriteCond %{SERVER_PORT} 80
+# RewriteRule ^(.*)$ https://www.reva.sn/$1 [R=301,L]
+
+# Dossiers et fichiers internes : jamais servis au public
+RewriteRule ^(supabase|tools|\.git)(/|$) - [R=404,L]
+<FilesMatch "\.(md|sql|cjs|mjs|ts|json|lock|gitignore)$">
+  Require all denied
+</FilesMatch>
+
+# Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml application/xml text/plain
+</IfModule>
+
+# Cache navigateur (les fichiers CSS/JS ont déjà un ?v= qui change à chaque mise à jour)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType video/mp4 "access plus 1 month"
+  ExpiresByType application/xml "access plus 1 day"
+</IfModule>
+
+# Sécurité de base
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
