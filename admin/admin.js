@@ -23,6 +23,11 @@ const PAGES = [
   ['vendez.html', 'Vendez'], ['pret-immobilier.html', 'Prêt immobilier'], ['co-financement.html', 'Co-financement'], ['diaspora.html', 'Diaspora'],
 ];
 const DEMO = !SUPABASE_URL || !SUPABASE_ANON_KEY;
+// REVA_AUTH_UUID_V1
+const AUTH_REDIRECT = 'https://www.reva.sn/admin/';
+const initialAuthHash = new URLSearchParams(location.hash.slice(1));
+const initialAuthQuery = new URLSearchParams(location.search);
+const authLinkFailed = initialAuthHash.has('error') || initialAuthHash.has('error_code') || initialAuthQuery.has('error') || initialAuthQuery.has('error_code');
 /** chemin d'image utilisable depuis /admin/ (les photos d'origine sont en chemin relatif "assets/…") */
 const imgSrc = (u) => (/^(https?:|data:|blob:)/.test(u) ? u : `../${u}`);
 
@@ -51,10 +56,27 @@ function supabaseApi() {
     async session() { return ok(await sb.auth.getSession()).session; },
     async signIn(email, password) { return ok(await sb.auth.signInWithPassword({ email, password })).session; },
     async signOut() { await sb.auth.signOut(); },
-    async resetPassword(email) { ok(await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname })); },
-    async updatePassword(password) { ok(await sb.auth.updateUser({ password })); },
-    onRecovery(cb) { sb.auth.onAuthStateChange((ev) => { if (ev === 'PASSWORD_RECOVERY') cb(); }); },
-    async isAdmin(email) { return !!ok(await sb.from('admin_users').select('email').eq('email', email.toLowerCase()).maybeSingle()); },
+    async resetPassword(email) { ok(await sb.auth.resetPasswordForEmail(email, { redirectTo: AUTH_REDIRECT })); },
+    async currentUser() { return ok(await sb.auth.getUser()).user; },
+    async verifyCurrentPassword(password) {
+      const user = await this.currentUser();
+      if (!user?.id || !user.email || !(await this.isAdmin())) throw Error('Session administrateur non valide.');
+      const verified = ok(await sb.auth.signInWithPassword({ email: user.email, password }));
+      if (verified.user?.id !== user.id) throw Error('Session différente : reconnectez-vous.');
+      return verified.user;
+    },
+    async updateEmail(email, currentPassword) {
+      const user = await this.verifyCurrentPassword(currentPassword);
+      if (user.email.toLowerCase() === email.toLowerCase()) throw Error('Choisissez une adresse différente de votre adresse actuelle.');
+      ok(await sb.auth.updateUser({ email }, { emailRedirectTo: AUTH_REDIRECT }));
+    },
+    async updatePassword(password, currentPassword = null) {
+      if (currentPassword !== null) await this.verifyCurrentPassword(currentPassword);
+      else if (!(await this.isAdmin())) throw Error('Session de récupération non valide.');
+      ok(await sb.auth.updateUser({ password }));
+    },
+    onRecovery(cb) { sb.auth.onAuthStateChange((ev, session) => { if (ev === 'PASSWORD_RECOVERY' && session) cb(); }); },
+    async isAdmin() { return ok(await sb.rpc('is_admin')) === true; },
     async listBiens() { return ok(await sb.from('biens').select('*').order('ordre', { ascending: true }).order('ref', { ascending: false })); },
     async createBien(row) { return ok(await sb.from('biens').insert(row).select().single()); },
     async updateBien(ref, row) { return ok(await sb.from('biens').update(row).eq('ref', ref).select().single()); },
@@ -91,7 +113,9 @@ function demoApi() {
     async signIn() { return this.session(); },
     async signOut() {},
     async resetPassword() {},
-    async updatePassword() { await wait(); },
+    async currentUser() { return { email: 'demo@reva.sn' }; },
+    async updateEmail() { throw Error('Changement d’adresse indisponible en mode démonstration.'); },
+    async updatePassword() { throw Error('Changement de mot de passe indisponible en mode démonstration.'); },
     onRecovery() {},
     async isAdmin() { return true; },
     async listBiens() { await wait(); return read(KB, []).sort((a, b) => a.ordre - b.ordre || String(b.ref).localeCompare(String(a.ref))); },
@@ -194,21 +218,58 @@ $('#forgotForm').addEventListener('submit', async (e) => {
     } catch (err) { formErr(f, frError(err)); }
   });
 });
+$('#emailForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.currentTarget;
+  const next = f.elements.namedItem('newEmail').value.trim().toLowerCase();
+  const pw = f.elements.namedItem('currentPassword');
+  const info = $('#emailChangeInfo');
+  info.textContent = '';
+  formErr(f);
+  if (DEMO) return formErr(f, 'Cette action est indisponible en mode démonstration.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(next)) return formErr(f, 'Renseignez une adresse e-mail valide.');
+  if (next === f.elements.namedItem('currentEmail').value.toLowerCase()) return formErr(f, 'Choisissez une autre adresse e-mail.');
+  if (!pw.value) return formErr(f, 'Renseignez votre mot de passe actuel.');
+  await busy($('button[type=submit]', f), async () => {
+    try {
+      await api.updateEmail(next, pw.value);
+      f.elements.namedItem('newEmail').value = '';
+      info.textContent = 'Demande enregistrée. Consultez votre ancienne et votre nouvelle boîte e-mail et confirmez les liens reçus. Après confirmation, reconnectez-vous avec votre nouvelle adresse. Les droits administrateur restent inchangés.';
+      toast('Demande de changement d’adresse envoyée.');
+    } catch (err) { formErr(f, frError(err)); }
+    finally { pw.value = ''; }
+  });
+});
 function pwSubmit(form, after) {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = e.currentTarget;
     if (f.password.value.length < 8) return formErr(f, 'Le mot de passe doit contenir au moins 8 caractères.');
     if (f.password.value !== f.confirm.value) return formErr(f, 'Les deux mots de passe ne correspondent pas.');
+    const current = f.elements.namedItem('currentPassword');
+    if (current && !current.value) return formErr(f, 'Renseignez votre mot de passe actuel.');
+    if (!current && !recovering) return formErr(f, 'Lien de récupération non valide. Demandez un nouveau lien.');
     formErr(f);
     await busy($('button[type=submit]', f), async () => {
-      try { await api.updatePassword(f.password.value); f.reset(); toast('Mot de passe enregistré.'); await after?.(); } catch (err) { formErr(f, frError(err)); }
+      try {
+        await api.updatePassword(f.password.value, current ? current.value : null);
+        f.reset();
+        toast('Mot de passe enregistré.');
+        await after?.();
+      } catch (err) { formErr(f, frError(err)); }
+      finally { if (current) current.value = ''; }
     });
   });
 }
-pwSubmit($('#newPwForm'), async () => enter(await api.session()));
-pwSubmit($('#pwForm'));
 let recovering = false;
+pwSubmit($('#newPwForm'), async () => {
+  recovering = false;
+  await api.signOut();
+  history.replaceState(null, '', location.pathname);
+  showAuth('loginForm');
+  toast('Mot de passe enregistré. Connectez-vous avec votre nouveau mot de passe.');
+});
+pwSubmit($('#pwForm'));
 api.onRecovery(() => { recovering = true; showAuth('newPwForm'); });
 const logout = async () => {
   if (T.dirtyCount() && !(await confirmBox('Quitter sans enregistrer ?', 'Des textes modifiés ne sont pas encore enregistrés.', 'Quitter'))) return;
@@ -221,14 +282,18 @@ $('#logoutBtn2').addEventListener('click', logout);
 
 async function enter(session) {
   if (!session) return showAuth();
-  const email = session.user?.email || '';
-  if (!(await api.isAdmin(email).catch(() => false))) {
+  const user = await api.currentUser();
+  const email = user?.email || '';
+  if (!(await api.isAdmin().catch(() => false))) {
     await api.signOut();
     showAuth();
     formErr($('#loginForm'), "Ce compte n'a pas accès à l'administration.");
     return;
   }
   $('#userEmail').textContent = $('#userEmail2').textContent = email;
+  $('#emailForm').reset();
+  $('#emailForm').elements.namedItem('currentEmail').value = email;
+  $('#emailChangeInfo').textContent = '';
   $('#auth').hidden = true;
   $('#app').hidden = false;
   await B.load();
@@ -657,7 +722,7 @@ const T = {
     $('#tList').innerHTML = '<p class="muted">Chargement de la page…</p>';
     const fr = $('#tFrame');
     fr.onload = () => this.bind(fr);
-    fr.src = `../${this.lang === 'en' ? 'en/' : ''}${file}`;
+    fr.src = `../${this.lang === 'en' ? 'en/' : ''}${file === 'index.html' ? '' : file.replace(/\.html$/, '')}`;
   },
   els: {},
   bind(fr) {
@@ -822,8 +887,22 @@ $$('.t-sizes button').forEach((b) => b.addEventListener('click', () => {
   document.body.classList.toggle('demo', DEMO);
   try {
     // lien "mot de passe oublié" : Supabase ouvre la page avec #...type=recovery
-    if (/type=recovery/.test(location.hash) || recovering) showAuth('newPwForm');
-    else await enter(await api.session());
+    const session = await api.session();
+    if (authLinkFailed) {
+      history.replaceState(null, '', location.pathname);
+      showAuth('loginForm');
+      formErr($('#loginForm'), 'Lien expiré ou invalide. Demandez un nouveau lien ou reconnectez-vous.');
+    } else if (recovering) {
+      if (!session || !(await api.isAdmin())) {
+        recovering = false;
+        showAuth('loginForm');
+        formErr($('#loginForm'), 'Session de récupération non valide. Demandez un nouveau lien.');
+      } else showAuth('newPwForm');
+    } else if (initialAuthHash.get('type') === 'recovery') {
+      // Ne pas accepter un simple fragment URL comme preuve de récupération.
+      showAuth('loginForm');
+      formErr($('#loginForm'), 'Lien de récupération non valide. Demandez un nouveau lien.');
+    } else await enter(session);
   } catch (err) {
     showAuth();
     formErr($('#loginForm'), frError(err));

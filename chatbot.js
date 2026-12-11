@@ -11,7 +11,7 @@ import { EN, LANG, asset, t } from './i18n.js?v=20261211a';
 const CHAT_URL = SUPABASE_URL ? `${SUPABASE_URL}/functions/v1/chat` : '';
 const STORE_KEY = 'reva-chat-v1-' + ((document.documentElement.lang || 'fr').slice(0, 2));
 const MAX_LEN = 600;
-const PAGE_OF = { ventes: 'ventes-directes.html', vefa: 'biens-en-vefa.html', terrains: 'terrains.html' };
+const PAGE_OF = { ventes: 'ventes-directes', vefa: 'biens-en-vefa', terrains: 'terrains' };
 
 const WELCOME = EN
   ? "Hello 👋 I'm the **REVA Real Estate** assistant. I can help you find a property, understand buying from abroad or financing. What are you looking for?"
@@ -54,8 +54,14 @@ function renderText(text, map) {
     return b ? `<b>${esc(b.titre)}</b>` : `${EN ? 'ref.' : 'réf.'} ${ref}`;
   });
   s = s.replace(/\[([^\]]{1,80})\]\(([^)\s]{1,120})\)/g, (m, label, url) => {
-    const ok = /^[a-z0-9-]+\.html(\?[\w%=|.&+-]*)?(#[\w-]+)?$/i.test(url) || /^https:\/\/wa\.me\/\d+/.test(url);
-    return ok ? `<a href="${url}"${url.startsWith('https') ? ' target="_blank" rel="noopener"' : ''}>${label}</a>` : label;
+    // REVA URL PROPRES : liens IA compatibles (anciens et nouveaux).
+    const local = url.match(/^(index|ventes-directes|biens-en-vefa|terrains|vendez|diaspora|pret-immobilier|co-financement|qui-sommes-nous)(?:\.html)?(\?[\w%=|.&;+\-]*)?(#[\w-]+)?$/i);
+    if (local) {
+      const slug = local[1].toLowerCase();
+      const href = (slug === 'index' ? './' : slug) + (local[2] || '') + (local[3] || '');
+      return `<a href="${href}">${label}</a>`;
+    }
+    return /^https:\/\/wa\.me\/\d+(?:\?[\w%=|.&;+\-]*)?$/.test(url) ? `<a href="${url}" target="_blank" rel="noopener">${label}</a>` : label;
   });
   s = s.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
   // listes « - » et retours à la ligne
@@ -187,7 +193,7 @@ function init() {
       const r = await fetch(CHAT_URL, {
         method: 'POST', signal: ctrl.signal,
         headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY },
-        body: JSON.stringify({ messages: history.slice(-12), page: location.pathname.split('/').pop() || 'index.html', lang: LANG }),
+        body: JSON.stringify({ messages: history.slice(-12), page: location.pathname.split('/').pop() || './', lang: LANG }),
       });
       clearTimeout(t);
       const data = await r.json().catch(() => ({}));

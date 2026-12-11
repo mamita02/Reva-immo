@@ -62,7 +62,7 @@
         <a href="#textes" data-view="textes"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>Textes du site</a>
         <a href="#compte" data-view="compte"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Mon compte</a>
       </nav>
-      <a class="side-site" href="../index.html" target="_blank" rel="noopener">Voir le site ↗</a>
+      <a class="side-site" href="../" target="_blank" rel="noopener">Voir le site ↗</a>
       <div class="side-user"><small>Connecté</small><b id="userEmail">—</b><button class="link" id="logoutBtn" type="button">Se déconnecter</button></div>
     </aside>
 
@@ -123,8 +123,20 @@
       <!-- ---------- COMPTE ---------- -->
       <section class="view" id="view-compte" hidden>
         <header class="v-head"><div><p class="eyebrow">Sécurité</p><h1>Mon compte</h1></div></header>
-        <form id="pwForm" class="card stack narrow" novalidate>
+        <!-- REVA_AUTH_UUID_V1 -->
+        <form id="emailForm" class="card stack narrow" novalidate>
+          <h2>Changer d’adresse e-mail</h2>
+          <label class="fld"><span>Adresse actuelle</span><input type="email" name="currentEmail" readonly autocomplete="username" /></label>
+          <label class="fld"><span>Nouvelle adresse e-mail</span><input type="email" name="newEmail" required autocomplete="email" /></label>
+          <label class="fld"><span>Mot de passe actuel</span><input type="password" name="currentPassword" required autocomplete="current-password" /></label>
+          <p class="muted">Confirmez le changement via les liens de sécurité envoyés à vos adresses e-mail. L’adresse des notifications immobilières reste inchangée.</p>
+          <p class="form-err" role="alert"></p>
+          <p class="muted" id="emailChangeInfo" role="status" aria-live="polite"></p>
+          <button class="btn btn-gold" type="submit">Modifier mon adresse e-mail</button>
+        </form>
+        <form id="pwForm" class="card stack narrow" style="margin-top:16px" novalidate>
           <h2>Changer de mot de passe</h2>
+          <label class="fld"><span>Mot de passe actuel</span><input type="password" name="currentPassword" required autocomplete="current-password" /></label>
           <label class="fld"><span>Nouveau mot de passe</span><input type="password" name="password" autocomplete="new-password" minlength="8" required /></label>
           <label class="fld"><span>Confirmer</span><input type="password" name="confirm" autocomplete="new-password" minlength="8" required /></label>
           <p class="form-err" role="alert"></p>
@@ -239,6 +251,6 @@
   <div class="loading" id="loading"><span></span></div>
 
   <script src="../vendor/supabase.js?v=2.120.0"></script>
-  <script type="module" src="admin.js?v=20261211a"></script>
+  <script type="module" src="admin.js?v=20261211auth1"></script>
 </body>
 </html>

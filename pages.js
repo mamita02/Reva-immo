@@ -26,7 +26,7 @@ const PHONE = '221781752323';
 const PAGE = document.body.dataset.page;
 const ALL = Object.entries(BIENS).flatMap(([cat, list]) => list.map((b) => ({ ...b, cat })));
 const byId = new Map(ALL.map((b) => [b.id, b]));
-const CAT_URL = { ventes: 'ventes-directes.html', vefa: 'biens-en-vefa.html', terrains: 'terrains.html' };
+const CAT_URL = { ventes: 'ventes-directes', vefa: 'biens-en-vefa', terrains: 'terrains' };
 const PRICE_STEPS = [0, 5e6, 10e6, 20e6, 30e6, 50e6, 75e6, 100e6, 125e6, 150e6, 200e6, 250e6, 300e6, 400e6, 500e6, 750e6, 1e9];
 
 const toast = (msg) => { const t = $('#toast'); if (!t) return; t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600); };
@@ -144,7 +144,7 @@ const doneScreen = (form, { title, text }) => {
     <div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <h3>${title}</h3><p>${text}</p>
     <div class="acts">
-      <a class="btn btn-green" href="index.html">Retour à l'accueil</a>
+      <a class="btn btn-green" href="./">Retour à l'accueil</a>
     </div></div>`;
 };
 
@@ -576,7 +576,7 @@ function pret() {
     const w = $('#o-warn');
     w.classList.toggle('on', emp === 0);
     w.textContent = emp === 0 ? 'Votre apport couvre le prix et les frais : pas besoin d\'emprunter.' : '';
-    $('#see-mens').href = catLink('ventes-directes.html', prix);
+    $('#see-mens').href = catLink('ventes-directes', prix);
     last.mens = { prix, apport, taux, ans, fraisP, emp, m, tot };
   };
   linkNum('#s-prix', '#s-prix-n', calcMens);
