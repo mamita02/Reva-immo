@@ -1,5 +1,5 @@
-import { sendDemande } from './demandes.js?v=20261211a';
 import { BIENS } from './data/store.js?v=20261211a';
+import { sendDemande } from './demandes.js?v=20261211a';
 import { asset } from './i18n.js?v=20261211a';
 
 /* =========================================================================
@@ -89,6 +89,15 @@ const DEFAULT = (() => {
 })();
 
 
+// Accueil : 4 cartes catégories affichées par défaut dans le carrousel (photos du portefeuille REVA)
+const isVilla = (b) => fold(b.type) === 'villa';
+const CAT_CARDS = [
+  { kind: 'cat', label: 'Biens en VEFA', titre: 'Investir sur plan', desc: 'Appartements neufs, achetés sur plan avant leur livraison.', img: 'assets/biens/23503-1.webp', href: 'biens-en-vefa', n: ALL.filter((b) => b.cat === 'vefa').length },
+  { kind: 'cat', label: 'Ventes directes', titre: 'Prêts à habiter', desc: 'Appartements disponibles à Dakar.', img: 'assets/biens/25548-1.webp', href: 'ventes-directes', n: ALL.filter((b) => b.cat === 'ventes').length },
+  { kind: 'cat', label: 'Terrains', titre: 'Bâtir votre projet', desc: 'Parcelles à bâtir à Dakar et dans sa région.', img: 'assets/biens/25165-1.webp', href: 'terrains', n: ALL.filter((b) => b.cat === 'terrains' && !isVilla(b)).length },
+  { kind: 'cat', label: 'Villas', titre: 'Vivre en grand', desc: 'Maisons et villas à vendre au Sénégal.', img: 'assets/biens/24528-1.webp', href: 'ventes-directes?type=Villa', n: ALL.filter((b) => b.cat === 'ventes' && isVilla(b)).length },
+];
+
 /* ---------- carrousel 3D des biens ---------- */
 // Les cadres sont espacés de 30° quel que soit leur nombre ; l'anneau boucle sur la liste filtrée.
 // Rotation uniquement par glissement horizontal (souris, doigt, pavé tactile) — pas au scroll vertical.
@@ -99,6 +108,18 @@ let shown = [];
 function buildCarousel(list) {
   shown = list;
   ring.innerHTML = list.map((b, k) => {
+    if (b.kind === 'cat') return `
+    <article class="card" data-i="${k}">
+      <a class="card-zoom" href="${b.href}" draggable="false" style="cursor:pointer" aria-label="${esc(b.label)}">
+        <img src="${b.img}" alt="${esc(b.label)} — REVA Immobilier" draggable="false" loading="lazy" />
+      </a>
+      <div class="card-body">
+               <span class="num" style="font-size:14px;letter-spacing:.14em;font-weight:600">${String(k + 1).padStart(2, '0')} — ${esc(b.label)}</span>
+        <h3><a href="${b.href}" draggable="false">${esc(b.titre)}</a></h3>
+        <p>${esc(b.desc)}</p>
+        <div class="card-foot"><em>${b.n ? `${b.n} bien${b.n > 1 ? 's' : ''}` : ''}</em><a class="card-go" href="${b.href}" draggable="false">Voir les biens →</a></div>
+      </div>
+    </article>`;
     const specs = [b.surface && `${nf.format(b.surface)} m²`, b.chambres && `${b.chambres} chambres`, b.sdb && `${b.sdb} sdb`, !b.chambres && b.type].filter(Boolean).join(' · ');
     const price = b.prix ? `${b.lot ? 'dès ' : ''}${mill(b.prix)} F CFA` : 'Prix sur demande';
     const url = `${CATS[b.cat].page}#bien-${b.id}`;
@@ -257,14 +278,14 @@ function setupSearch() {
   const apply = () => {
     const words = fold(q.value).split(/\s+/).filter(Boolean);
     const B = bud.value === '' ? null : BUDGETS[+bud.value];
-    const list = !active() ? DEFAULT : ALL.filter((b) =>
+    const list = !active() ? CAT_CARDS : ALL.filter((b) =>
       (!cat.value || b.cat === cat.value) &&
       (!quart.value || b.quartier === quart.value) &&
       (!B || (b.prix && b.prix >= B[0] && b.prix < B[1])) &&
       words.every((w) => fold(`${b.titre} ${b.quartier} ${b.type} ${b.adresse || ''}`).includes(w)));
     buildCarousel(list.slice(0, CAROUSEL_MAX));
     const n = list.length;
-    res.textContent = !active() ? 'Une sélection de nos biens disponibles.'
+    res.textContent = !active() ? 'Nos quatre catégories de biens.'
       : n ? `${n} bien${n > 1 ? 's' : ''} correspond${n > 1 ? 'ent' : ''} à votre recherche${n > CAROUSEL_MAX ? ` (${CAROUSEL_MAX} affichés)` : ''}.` : 'Aucun bien ne correspond : élargissez votre recherche.';
     reset.hidden = !active();
     const u = new URLSearchParams();
