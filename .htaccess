@@ -18,6 +18,23 @@ RewriteRule ^(.*)$ https://www.reva.sn/$1 [R=301,L]
 # RewriteCond %{SERVER_PORT} 80
 # RewriteRule ^(.*)$ https://www.reva.sn/$1 [R=301,L]
 
+# Anciennes adresses du site WordPress -> nouvelles pages (301 : Google transfère le référencement)
+RewriteRule ^pret-immobilier/?$            https://www.reva.sn/pret-immobilier.html [R=301,L]
+RewriteRule ^financement/?$                https://www.reva.sn/pret-immobilier.html [R=301,L]
+RewriteRule ^co-financement/?$             https://www.reva.sn/co-financement.html [R=301,L]
+RewriteRule ^terrains/?$                   https://www.reva.sn/terrains.html [R=301,L]
+RewriteRule ^(ventes-directes|achetez)/?$  https://www.reva.sn/ventes-directes.html [R=301,L]
+RewriteRule ^(bien-en-vefa|projets-encours|projets-en-finition|projets-sur-plan)/?$ https://www.reva.sn/biens-en-vefa.html [R=301,L]
+RewriteRule ^residence-[a-z0-9-]+/?$       https://www.reva.sn/biens-en-vefa.html [R=301,L]
+RewriteRule ^vendez(-2)?/?$                https://www.reva.sn/vendez.html [R=301,L]
+RewriteRule ^diaspora/?$                   https://www.reva.sn/diaspora.html [R=301,L]
+RewriteRule ^qui-sommes-nous/?$            https://www.reva.sn/qui-sommes-nous.html [R=301,L]
+RewriteRule ^(accueil|home)/?$             https://www.reva.sn/ [R=301,L]
+# Pages de démonstration du thème WordPress et fichiers WordPress : supprimés définitivement (410)
+RewriteRule ^(page-d-exemple|bonjour-tout-le-monde|why-live-in-new-york-2|top-10-[a-z0-9-]+|the-top-5-[a-z0-9-]+|these-were-[a-z0-9-]+|madrid-[a-z0-9-]+|find-the-most-[a-z0-9-]+|getting-a-house-[a-z0-9-]+|buying-a-house-[a-z0-9-]+)/?$ - [G,L]
+RewriteRule ^(wp-admin|wp-content|wp-includes|wp-json|feed|comments/feed|author|category|tag)(/|$) - [G,L]
+RewriteRule ^(wp-login\.php|xmlrpc\.php|wp-sitemap.*\.xml|sitemap_index\.xml)$ - [G,L]
+
 # Dossiers et fichiers internes : jamais servis au public
 RewriteRule ^(supabase|tools|\.git)(/|$) - [R=404,L]
 <FilesMatch "\.(md|sql|cjs|mjs|ts|json|lock|gitignore)$">
