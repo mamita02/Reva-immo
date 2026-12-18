@@ -13,7 +13,7 @@ const phone = '221781752323';
 const display = '+221 78 175 23 23';
 const social = {
   Facebook: 'https://www.facebook.com/share/19FcY6fVL2/?mibextid=wwXIfr',
-  Instagram: 'https://www.instagram.com/revasenegal?avpt=NGVqbmoyc3B1anZ2',
+  Instagram: 'https://www.instagram.com/revaimmo/',
   LinkedIn: 'https://www.linkedin.com/company/reva-immobilier/',
   WhatsApp: `https://wa.me/${phone}`,
 };
